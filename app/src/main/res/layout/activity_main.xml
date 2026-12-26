@@ -54,6 +54,7 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/tv_version_badge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_badge_amber"
@@ -61,7 +62,7 @@
                     android:paddingTop="4dp"
                     android:paddingEnd="10dp"
                     android:paddingBottom="4dp"
-                    android:text="v5.0"
+                    android:text="v5.1 ↻"
                     android:textColor="#0F172A"
                     android:textSize="11sp"
                     android:textStyle="bold" />

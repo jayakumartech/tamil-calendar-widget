@@ -114,6 +114,12 @@ public class MainActivity extends Activity {
 
         int openTab = getIntent().getIntExtra("open_tab", 0);
         showTab(Math.max(0, Math.min(4, openTab)));
+
+        View versionBadge = findViewById(R.id.tv_version_badge);
+        if (versionBadge != null) {
+            versionBadge.setOnClickListener(v -> AppUpdater.checkForUpdate(this, true));
+        }
+        AppUpdater.checkForUpdate(this, false);
     }
 
     private void bindViews() {
