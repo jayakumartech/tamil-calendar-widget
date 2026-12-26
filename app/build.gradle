@@ -2,6 +2,9 @@ plugins {
     id("com.android.application")
 }
 
+def ksPath = System.getenv("KEYSTORE_FILE") ?: "/home/antigravity/.android-keys/tamil-rasi-release.jks"
+def ksFile = file(ksPath)
+
 android {
     namespace = "com.jayakumartech.tamilrasiwidget"
     compileSdk = 35
@@ -10,12 +13,31 @@ android {
         applicationId = "com.jayakumartech.tamilrasiwidget"
         minSdk = 26
         targetSdk = 35
-        versionCode = 11
-        versionName = "5.2"
+        versionCode = 12
+        versionName = "5.3"
+    }
+
+    signingConfigs {
+        if (ksFile.exists()) {
+            stableKey {
+                storeFile ksFile
+                storePassword System.getenv("KEYSTORE_PASSWORD") ?: "TamilRasi2027"
+                keyAlias System.getenv("KEY_ALIAS") ?: "tamilrasi"
+                keyPassword System.getenv("KEY_PASSWORD") ?: "TamilRasi2027"
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            if (ksFile.exists()) {
+                signingConfig signingConfigs.stableKey
+            }
+        }
         release {
+            if (ksFile.exists()) {
+                signingConfig signingConfigs.stableKey
+            }
             minifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

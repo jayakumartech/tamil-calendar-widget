@@ -24,17 +24,28 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * Checks GitHub Releases API for newer versions of TamilRasiWidget,
- * downloads the APK in-app with a progress indicator, and launches the Android installer.
+ * Checks GitHub Releases API automatically when the app opens.
+ * - 1 version behind: Soft update dialog (Update / Ignore).
+ * - 2+ versions behind (or newer major version): Forced update dialog (Update / Exit App).
  */
 public final class AppUpdater {
 
     private static final String LATEST_RELEASE_API =
             "https://api.github.com/repos/jayakumartech/tamil-calendar-widget/releases/latest";
 
+    private static long lastAutoCheckMs = 0L;
+    private static boolean dialogShowing = false;
+    private static final long AUTO_CHECK_COOLDOWN_MS = 60_000L; // 1 minute
+
     private AppUpdater() {}
 
     public static void checkForUpdate(final Activity activity, final boolean manual) {
+        long now = System.currentTimeMillis();
+        if (!manual && (dialogShowing || (now - lastAutoCheckMs < AUTO_CHECK_COOLDOWN_MS))) {
+            return;
+        }
+        lastAutoCheckMs = now;
+
         final Handler mainHandler = new Handler(Looper.getMainLooper());
         new Thread(() -> {
             HttpURLConnection conn = null;
@@ -94,23 +105,35 @@ public final class AppUpdater {
 
                 PackageInfo pInfo = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
                 String currentVersion = pInfo.versionName == null ? "0" : pInfo.versionName;
+                final int behindSteps = getVersionDiffSteps(tagName, currentVersion);
+
+                if (behindSteps <= 0) {
+                    if (manual) {
+                        mainHandler.post(() -> Toast.makeText(
+                                activity,
+                                "நீங்க ஏற்கனவே லேட்டஸ்ட் version (v" + currentVersion + ") பயன்படுத்துறீங்க ✓",
+                                Toast.LENGTH_SHORT
+                        ).show());
+                    }
+                    return;
+                }
+
+                final boolean forceUpdate = behindSteps >= 2;
+                String ignoredTag = WidgetPrefs.getIgnoredUpdateTag(activity);
+                if (!manual && !forceUpdate && tagName.equalsIgnoreCase(ignoredTag)) {
+                    // User already ignored this minor release; wait for next version or forced threshold.
+                    return;
+                }
+
                 final String finalTag = tagName;
                 final String finalNotes = releaseNotes;
                 final String finalApkUrl = apkUrl;
 
-                if (isNewerVersion(tagName, currentVersion)) {
-                    mainHandler.post(() -> {
-                        if (!activity.isFinishing()) {
-                            showUpdateDialog(activity, finalTag, currentVersion, finalNotes, finalApkUrl);
-                        }
-                    });
-                } else if (manual) {
-                    mainHandler.post(() -> Toast.makeText(
-                            activity,
-                            "நீங்க ஏற்கனவே லேட்டஸ்ட் version (v" + currentVersion + ") பயன்படுத்துறீங்க ✓",
-                            Toast.LENGTH_SHORT
-                    ).show());
-                }
+                mainHandler.post(() -> {
+                    if (!activity.isFinishing() && !dialogShowing) {
+                        showUpdateDialog(activity, finalTag, currentVersion, finalNotes, finalApkUrl, forceUpdate);
+                    }
+                });
             } catch (Exception e) {
                 if (manual) {
                     mainHandler.post(() -> Toast.makeText(
@@ -123,18 +146,32 @@ public final class AppUpdater {
         }).start();
     }
 
-    private static boolean isNewerVersion(String remoteTag, String localVersion) {
+    /**
+     * Returns positive step count if remote is newer than local:
+     * - Major version jump -> returns at least 2 (triggers forced update).
+     * - Minor version diff -> returns (remoteMinor - localMinor).
+     * - Patch diff -> returns (remotePatch - localPatch).
+     * - Same or older -> returns 0.
+     */
+    private static int getVersionDiffSteps(String remoteTag, String localVersion) {
         String r = remoteTag.replaceFirst("^[vV]", "").trim();
         String l = localVersion.replaceFirst("^[vV]", "").trim();
         String[] rp = r.split("\\.");
         String[] lp = l.split("\\.");
-        int len = Math.max(rp.length, lp.length);
-        for (int i = 0; i < len; i++) {
-            int rv = i < rp.length ? parseIntSafe(rp[i]) : 0;
-            int lv = i < lp.length ? parseIntSafe(lp[i]) : 0;
-            if (rv != lv) return rv > lv;
-        }
-        return false;
+
+        int rMaj = rp.length > 0 ? parseIntSafe(rp[0]) : 0;
+        int lMaj = lp.length > 0 ? parseIntSafe(lp[0]) : 0;
+        if (rMaj > lMaj) return Math.max(2, (rMaj - lMaj) * 10);
+        if (rMaj < lMaj) return 0;
+
+        int rMin = rp.length > 1 ? parseIntSafe(rp[1]) : 0;
+        int lMin = lp.length > 1 ? parseIntSafe(lp[1]) : 0;
+        if (rMin > lMin) return rMin - lMin;
+        if (rMin < lMin) return 0;
+
+        int rPatch = rp.length > 2 ? parseIntSafe(rp[2]) : 0;
+        int lPatch = lp.length > 2 ? parseIntSafe(lp[2]) : 0;
+        return Math.max(0, rPatch - lPatch);
     }
 
     private static int parseIntSafe(String s) {
@@ -145,18 +182,49 @@ public final class AppUpdater {
         }
     }
 
-    private static void showUpdateDialog(final Activity activity, String newTag, String currentVer,
-                                         String notes, final String apkUrl) {
-        new AlertDialog.Builder(activity)
-                .setTitle("🚀 புதிய அப்டேட் இருக்கு! (" + newTag + ")")
-                .setMessage("உங்கள் version: v" + currentVer + "\nபுதிய version: " + newTag + "\n\n" + notes)
-                .setPositiveButton("இப்பவே அப்டேட் செய்", (dialog, which) -> downloadAndInstall(activity, apkUrl))
-                .setNegativeButton("பின்னர்", null)
-                .show();
+    private static void showUpdateDialog(final Activity activity, final String newTag, String currentVer,
+                                         String notes, final String apkUrl, final boolean forceUpdate) {
+        dialogShowing = true;
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity)
+                .setCancelable(!forceUpdate);
+
+        if (forceUpdate) {
+            builder.setTitle("⚠️ கட்டாய அப்டேட் (" + newTag + ")")
+                    .setMessage("நீங்கள் பழைய version (v" + currentVer + ") பயன்படுத்துகிறீர்கள்.\n"
+                            + "புதிய version: " + newTag + "\n\n"
+                            + "ஆப்பைத் தொடர்ந்து பயன்படுத்த உடனே அப்டேட் செய்யவும்.\n\n"
+                            + notes)
+                    .setPositiveButton("இப்பவே அப்டேட் செய்", (dialog, which) -> {
+                        dialogShowing = false;
+                        downloadAndInstall(activity, apkUrl, true);
+                    })
+                    .setNegativeButton("வெளியேறு (Exit)", (dialog, which) -> {
+                        dialogShowing = false;
+                        activity.finishAffinity();
+                    });
+        } else {
+            builder.setTitle("🚀 புதிய அப்டேட் இருக்கு! (" + newTag + ")")
+                    .setMessage("உங்கள் version: v" + currentVer + "\nபுதிய version: " + newTag + "\n\n" + notes)
+                    .setPositiveButton("இப்பவே அப்டேட் செய்", (dialog, which) -> {
+                        dialogShowing = false;
+                        WidgetPrefs.setIgnoredUpdateTag(activity, "");
+                        downloadAndInstall(activity, apkUrl, false);
+                    })
+                    .setNegativeButton("இக்னோர் (Ignore)", (dialog, which) -> {
+                        dialogShowing = false;
+                        WidgetPrefs.setIgnoredUpdateTag(activity, newTag);
+                        Toast.makeText(activity, newTag + " இக்னோர் செய்யப்பட்டது.", Toast.LENGTH_SHORT).show();
+                    })
+                    .setOnCancelListener(d -> dialogShowing = false);
+        }
+
+        AlertDialog dialog = builder.create();
+        dialog.setCanceledOnTouchOutside(!forceUpdate);
+        dialog.show();
     }
 
     @SuppressWarnings("deprecation")
-    private static void downloadAndInstall(final Activity activity, final String apkUrl) {
+    private static void downloadAndInstall(final Activity activity, final String apkUrl, final boolean forceUpdate) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 && !activity.getPackageManager().canRequestPackageInstalls()) {
             Toast.makeText(
@@ -167,6 +235,9 @@ public final class AppUpdater {
             Intent permIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                     Uri.parse("package:" + activity.getPackageName()));
             activity.startActivity(permIntent);
+            if (forceUpdate) {
+                lastAutoCheckMs = 0L; // Re-prompt cleanly when returning from Settings
+            }
             return;
         }
 
@@ -218,6 +289,9 @@ public final class AppUpdater {
                 mainHandler.post(() -> {
                     progress.dismiss();
                     Toast.makeText(activity, "டவுன்லோட் தோல்வி. மீண்டும் முயற்சிக்கவும்.", Toast.LENGTH_LONG).show();
+                    if (forceUpdate) {
+                        lastAutoCheckMs = 0L;
+                    }
                 });
             } finally {
                 if (conn != null) conn.disconnect();

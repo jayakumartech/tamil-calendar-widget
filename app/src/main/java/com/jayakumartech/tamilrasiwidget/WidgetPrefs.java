@@ -39,6 +39,7 @@ public final class WidgetPrefs {
     private static final String KEY_MUH_THEME = "muh_widget_theme";
     private static final String KEY_MUH_LANGUAGE = "muh_widget_language";
     private static final String KEY_MUH_SHOW_LEGEND = "muh_widget_show_legend";
+    private static final String KEY_IGNORED_UPDATE = "ignored_update_tag";
 
     private WidgetPrefs() {}
 
@@ -150,6 +151,14 @@ public final class WidgetPrefs {
 
     public static void setMuhShowLegend(Context context, boolean show) {
         prefs(context).edit().putBoolean(KEY_MUH_SHOW_LEGEND, show).commit();
+    }
+
+    public static String getIgnoredUpdateTag(Context context) {
+        return prefs(context).getString(KEY_IGNORED_UPDATE, "");
+    }
+
+    public static void setIgnoredUpdateTag(Context context, String tag) {
+        prefs(context).edit().putString(KEY_IGNORED_UPDATE, tag == null ? "" : tag).commit();
     }
 
     public static int getThemeBackgroundRes(String theme) {

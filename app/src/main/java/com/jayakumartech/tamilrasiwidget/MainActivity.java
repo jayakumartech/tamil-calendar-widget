@@ -126,6 +126,12 @@ public class MainActivity extends Activity {
         AppUpdater.checkForUpdate(this, false);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        AppUpdater.checkForUpdate(this, false);
+    }
+
     private void bindViews() {
         mainScroll = findViewById(R.id.main_scroll);
         panelToday = findViewById(R.id.panel_today);
