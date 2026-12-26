@@ -6,6 +6,62 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
+    <!-- Authentic Temple Maroon Top Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_maroon"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="12dp">
+
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_launcher" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="தமிழ் காலண்டர்"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="பஞ்சாங்கம் • ரிமைண்டர் • ராசி • விட்ஜெட்"
+                android:textColor="#FDE68A"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_version_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_amber"
+            android:paddingStart="9dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="4dp"
+            android:text="v6.0 ↻"
+            android:textColor="#451A03"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
     <!-- Scrollable Tab Content Area -->
     <ScrollView
         android:id="@+id/main_scroll"
@@ -18,237 +74,149 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="14dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="12dp">
-
-            <!-- Clean Compact Header -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="தமிழ் காலண்டர்"
-                        android:textColor="#FFFFFF"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="2 Widgets • 8 Themes • 2027 முகூர்த்த கேலண்டர்"
-                        android:textColor="#A5B4FC"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tv_version_badge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_badge_amber"
-                    android:paddingStart="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="4dp"
-                    android:text="v5.3 ↻"
-                    android:textColor="#0F172A"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+            android:padding="13dp">
 
             <!-- ==================== TAB 1: TODAY (இன்று) ==================== -->
             <LinearLayout
                 android:id="@+id/panel_today"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
                 android:orientation="vertical"
                 android:visibility="visible">
 
-                <include
-                    android:id="@+id/preview_widget"
-                    layout="@layout/widget_tamil_rasi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-                <Button
-                    android:id="@+id/btn_add_widget"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_button_primary"
-                    android:text="✨ ஹோம் ஸ்கிரீனில் சேர் (Main Widget)"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <!-- 1st Widget Independent Settings -->
+                <!-- Authentic Tamil Wall-Calendar Daily Tear-Sheet Hero Card -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_settings_card"
+                    android:background="@drawable/bg_card_highlight"
                     android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="🎨 Main Widget செட்டிங்ஸ்"
-                        android:textColor="#FDE68A"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <Spinner
-                        android:id="@+id/spinner_rasi"
-                        android:layout_width="match_parent"
-                        android:layout_height="44dp"
-                        android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_input_field"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:popupBackground="#1E1B4B"
-                        android:spinnerMode="dialog" />
-
-                    <TextView
-                        android:id="@+id/tv_lucky_info"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="அதிர்ஷ்ட நிறம்: சிவப்பு • அதிர்ஷ்ட எண்: 9"
-                        android:textColor="#CBD5E1"
-                        android:textSize="11sp" />
-
-                    <!-- 8 Themes Row 1 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:orientation="horizontal">
-
-                        <Button android:id="@+id/btn_theme_royal" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_royal" android:text="Royal" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_theme_sunset" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_sunset" android:text="Sunset" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_theme_ocean" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_ocean" android:text="Ocean" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_theme_emerald" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_emerald" android:text="Emerald" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <!-- 8 Themes Row 2 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:orientation="horizontal">
-
-                        <Button android:id="@+id/btn_theme_crimson" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_crimson" android:text="Crimson" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_theme_midnight" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_midnight" android:text="Midnight" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_theme_glass" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_glass" android:text="Glass" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_theme_gold" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_gold" android:text="Gold" android:textAllCaps="false" android:textColor="#FDE68A" android:textSize="10sp" android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <CheckBox
-                        android:id="@+id/chk_auto_night"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="இரவில் (6 PM - 6 AM) தானாக Glass theme"
-                        android:textColor="#CBD5E1"
-                        android:textSize="11sp" />
-
-                    <CheckBox
-                        android:id="@+id/chk_use_24h"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="24-மணி நேர கடிகாரம் (24-Hour Clock)"
-                        android:textColor="#CBD5E1"
-                        android:textSize="11sp" />
+                    android:padding="15dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <TextView
+                        <LinearLayout
+                            android:layout_width="76dp"
+                            android:layout_height="82dp"
+                            android:background="@drawable/bg_row_item"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tv_hero_month"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="டிசம்"
+                                android:textColor="#9A1B32"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_hero_day"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:includeFontPadding="false"
+                                android:text="26"
+                                android:textColor="#7F1D1D"
+                                android:textSize="34sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_hero_year"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="2026"
+                                android:textColor="#6B7280"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
                             android:layout_weight="1"
-                            android:text="🌐 Main Widget மொழி:"
-                            android:textColor="#E0E7FF"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
+                            android:orientation="vertical">
 
-                        <Button android:id="@+id/btn_lang_ta" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_row_item" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="தமிழ்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_lang_en" android:layout_width="wrap_content" android:layout_height="32dp" android:background="@drawable/bg_row_item" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="English" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/tv_hero_weekday"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="சனிக்கிழமை"
+                                android:textColor="#1F2937"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_panchang_tamil_date"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="மார்கழி 11 • வளர்பிறை"
+                                android:textColor="#9A1B32"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_panchang_nokku"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="நோக்கு நாள்: சமநோக்கு நாள்"
+                                android:textColor="#4B5563"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tv_panchang_sun"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="🌅 06:24 AM  •  🌇 05:48 PM"
+                                android:textColor="#B45309"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
                     </LinearLayout>
-                </LinearLayout>
 
-                <!-- Daily Panchangam Card -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card_highlight"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="📅 இன்றைய முழு பஞ்சாங்கம்"
-                        android:textColor="#FDE68A"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tv_panchang_tamil_date"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="தமிழ் தேதி: மார்கழி 11 • வளர்பிறை"
-                        android:textColor="#FFFFFF"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tv_panchang_nokku"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="நோக்கு நாள்: சமநோக்கு நாள்"
-                        android:textColor="#C4B5FD"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/tv_panchang_sun"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="🌅 உதயம்: 06:24 AM  •  🌇 அஸ்தமனம்: 05:48 PM"
-                        android:textColor="#FDE68A"
-                        android:textSize="11sp" />
-
+                    <!-- Side-by-side Nalla Neram (Emerald) & Rahu (Crimson) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="12dp"
                         android:orientation="horizontal">
 
-                        <TextView android:id="@+id/tv_panchang_nalla" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_pill_emerald" android:gravity="center" android:paddingTop="8dp" android:paddingBottom="8dp" android:text="நல்ல நேரம்\n07:45 - 08:45" android:textColor="#A7F3D0" android:textSize="11sp" android:textStyle="bold" />
-                        <TextView android:id="@+id/tv_panchang_ketta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_pill_rose" android:gravity="center" android:paddingTop="8dp" android:paddingBottom="8dp" android:text="ராகு காலம்\n09:00 - 10:30" android:textColor="#FECDD3" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tv_panchang_nalla"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_emerald"
+                            android:gravity="center"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp"
+                            android:text="நல்ல நேரம்\n07:45 - 08:45"
+                            android:textColor="#047857"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_panchang_ketta"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_rose"
+                            android:gravity="center"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp"
+                            android:text="ராகு காலம்\n09:00 - 10:30"
+                            android:textColor="#B91C1C"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <TextView
@@ -259,7 +227,7 @@
                         android:background="@drawable/bg_row_item"
                         android:padding="9dp"
                         android:text=""
-                        android:textColor="#86EFAC"
+                        android:textColor="#065F46"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -271,7 +239,7 @@
                         android:background="@drawable/bg_row_item"
                         android:padding="9dp"
                         android:text=""
-                        android:textColor="#CBD5E1"
+                        android:textColor="#374151"
                         android:textSize="11sp" />
 
                     <TextView
@@ -282,7 +250,7 @@
                         android:background="@drawable/bg_cal_cell_muhurtham"
                         android:padding="9dp"
                         android:text=""
-                        android:textColor="#FDE68A"
+                        android:textColor="#92400E"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -290,11 +258,23 @@
                         android:id="@+id/tv_lunar_countdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
+                        android:layout_marginTop="6dp"
                         android:gravity="center"
                         android:text=""
-                        android:textColor="#BAE6FD"
+                        android:textColor="#1E40AF"
                         android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btn_share_today"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:text="📤 இன்றைய பஞ்சாங்கத்தைப் பகிரவும் (Share)"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -310,8 +290,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📜 திருக்குறள் &amp; பழமொழி"
-                        android:textColor="#FDE68A"
+                        android:text="📜 இன்றைய திருக்குறள் &amp; பழமொழி"
+                        android:textColor="#9A1B32"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -322,7 +302,7 @@
                         android:layout_marginTop="6dp"
                         android:lineSpacingExtra="3dp"
                         android:text=""
-                        android:textColor="#FFFFFF"
+                        android:textColor="#1F2937"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -332,7 +312,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text=""
-                        android:textColor="#CBD5E1"
+                        android:textColor="#4B5563"
                         android:textSize="11sp" />
 
                     <TextView
@@ -343,12 +323,12 @@
                         android:background="@drawable/bg_row_item"
                         android:padding="8dp"
                         android:text=""
-                        android:textColor="#C4B5FD"
+                        android:textColor="#7C2D12"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Personal Note -->
+                <!-- Main Widget Live Preview & Independent Settings -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -360,60 +340,84 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📝 எனது முக்கிய குறிப்பு"
-                        android:textColor="#BAE6FD"
+                        android:layout_marginBottom="8dp"
+                        android:text="🎨 Main Home Screen Widget"
+                        android:textColor="#9A1B32"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
-                    <LinearLayout
+                    <include
+                        android:id="@+id/preview_widget"
+                        layout="@layout/widget_tamil_rasi"
                         android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <Spinner
+                        android:id="@+id/spinner_rasi"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_input_field"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:popupBackground="#FFFFFF"
+                        android:spinnerMode="dialog" />
+
+                    <TextView
+                        android:id="@+id/tv_lucky_info"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_marginTop="5dp"
+                        android:text=""
+                        android:textColor="#4B5563"
+                        android:textSize="11sp" />
 
-                        <EditText
-                            android:id="@+id/et_user_note"
-                            android:layout_width="0dp"
-                            android:layout_height="42dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_input_field"
-                            android:hint="ஒரு வரி reminder..."
-                            android:inputType="text"
-                            android:maxLines="1"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="12dp"
-                            android:textColor="#FFFFFF"
-                            android:textColorHint="#94A3B8"
-                            android:textSize="12sp" />
-
-                        <Button
-                            android:id="@+id/btn_save_note"
-                            android:layout_width="wrap_content"
-                            android:layout_height="42dp"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_button_primary"
-                            android:paddingStart="14dp"
-                            android:paddingEnd="14dp"
-                            android:text="Save"
-                            android:textAllCaps="false"
-                            android:textColor="#FFFFFF"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_theme_royal" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_royal" android:text="Royal" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_theme_sunset" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_sunset" android:text="Sunset" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_theme_ocean" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_ocean" android:text="Ocean" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_theme_emerald" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_emerald" android:text="Emerald" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                     </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_theme_crimson" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_crimson" android:text="Crimson" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_theme_midnight" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_midnight" android:text="Midnight" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_theme_glass" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_glass" android:text="Glass" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_theme_gold" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_gold" android:text="Gold" android:textAllCaps="false" android:textColor="#FDE68A" android:textSize="10sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <CheckBox android:id="@+id/chk_auto_night" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="இரவில் (6 PM - 6 AM) தானாக Glass theme" android:textColor="#374151" android:textSize="11sp" />
+                    <CheckBox android:id="@+id/chk_use_24h" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24-மணி நேர கடிகாரம் (24-Hour Clock)" android:textColor="#374151" android:textSize="11sp" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="🌐 Widget மொழி:" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_lang_ta" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_row_item" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="தமிழ்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_lang_en" android:layout_width="wrap_content" android:layout_height="32dp" android:background="@drawable/bg_row_item" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="English" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btn_add_widget"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:text="ஹோம் ஸ்கிரீனில் சேர் (Add Main Widget)"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ==================== TAB 2: MONTH & 2ND WIDGET ==================== -->
+            <!-- ==================== TAB 2: MULTI-YEAR CALENDAR (2024-2030) & 2ND WIDGET ==================== -->
             <LinearLayout
                 android:id="@+id/panel_month"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <!-- Interactive Monthly Calendar Grid -->
+                <!-- Multi-Year Calendar Grid -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -421,24 +425,38 @@
                     android:orientation="vertical"
                     android:padding="13dp">
 
+                    <!-- Year Switcher (2024 - 2030) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <Button android:id="@+id/btn_cal_prev" android:layout_width="38dp" android:layout_height="34dp" android:background="@drawable/bg_row_item" android:text="◀" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-                        <TextView android:id="@+id/tv_cal_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="ஜனவரி 2027" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_cal_next" android:layout_width="38dp" android:layout_height="34dp" android:background="@drawable/bg_row_item" android:text="▶" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_year_prev" android:layout_width="36dp" android:layout_height="30dp" android:background="@drawable/bg_row_item" android:text="«" android:textColor="#9A1B32" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_cal_year" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="2026" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_year_next" android:layout_width="36dp" android:layout_height="30dp" android:background="@drawable/bg_row_item" android:text="»" android:textColor="#9A1B32" android:textSize="13sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Month Switcher -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <Button android:id="@+id/btn_cal_prev" android:layout_width="38dp" android:layout_height="34dp" android:background="@drawable/bg_row_item" android:text="◀" android:textColor="#1F2937" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_cal_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="டிசம்பர் 2026" android:textColor="#1F2937" android:textSize="16sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_cal_next" android:layout_width="38dp" android:layout_height="34dp" android:background="@drawable/bg_row_item" android:text="▶" android:textColor="#1F2937" android:textSize="12sp" android:textStyle="bold" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="6dp"
                         android:gravity="center"
-                        android:text="🟡 வளர்பிறை   🔵 தேய்பிறை   🩷 பண்டிகை"
-                        android:textColor="#CBD5E1"
+                        android:text="🟡 வளர்பிறை   🔵 தேய்பிறை   🩷 பண்டிகை   (2024–2030)"
+                        android:textColor="#6B7280"
                         android:textSize="10sp" />
 
                     <LinearLayout
@@ -447,13 +465,13 @@
                         android:layout_marginTop="8dp"
                         android:orientation="horizontal">
 
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="ஞா" android:textColor="#FDA4AF" android:textSize="11sp" android:textStyle="bold" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="தி" android:textColor="#C4B5FD" android:textSize="11sp" android:textStyle="bold" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="செ" android:textColor="#C4B5FD" android:textSize="11sp" android:textStyle="bold" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="பு" android:textColor="#C4B5FD" android:textSize="11sp" android:textStyle="bold" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="வி" android:textColor="#C4B5FD" android:textSize="11sp" android:textStyle="bold" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="வெ" android:textColor="#C4B5FD" android:textSize="11sp" android:textStyle="bold" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="ச" android:textColor="#93C5FD" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="ஞா" android:textColor="#B91C1C" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="தி" android:textColor="#374151" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="செ" android:textColor="#374151" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="பு" android:textColor="#374151" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="வி" android:textColor="#374151" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="வெ" android:textColor="#374151" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="ச" android:textColor="#1D4ED8" android:textSize="11sp" android:textStyle="bold" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -464,7 +482,7 @@
                         android:orientation="vertical" />
                 </LinearLayout>
 
-                <!-- Selected Day Detail Card -->
+                <!-- Selected Day Detail Card + Quick Reminder Button -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -473,11 +491,22 @@
                     android:orientation="vertical"
                     android:padding="13dp">
 
-                    <TextView android:id="@+id/tv_selected_day_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="தேர்ந்தெடுத்த நாள்" android:textColor="#FDE68A" android:textSize="14sp" android:textStyle="bold" />
-                    <TextView android:id="@+id/tv_selected_day_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:lineSpacingExtra="3dp" android:text="" android:textColor="#F1F5F9" android:textSize="12sp" />
+                    <TextView android:id="@+id/tv_selected_day_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="தேர்ந்தெடுத்த நாள்" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_selected_day_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:lineSpacingExtra="3dp" android:text="" android:textColor="#1F2937" android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btn_quick_remind_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="38dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_row_item"
+                        android:text="🔔 இந்த நாளுக்கு ரிமைண்டர் சேர்"
+                        android:textAllCaps="false"
+                        android:textColor="#9A1B32"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- 2nd Widget (2027 Muhurtham-Only) LIVE PREVIEW & INDEPENDENT OPTIONS -->
+                <!-- 2nd Widget (Muhurtham-Only) LIVE PREVIEW & INDEPENDENT OPTIONS -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -486,22 +515,8 @@
                     android:orientation="vertical"
                     android:padding="14dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="📆 2nd Widget: சுபமுகூர்த்த நாட்கள்"
-                        android:textColor="#FDE68A"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginBottom="8dp"
-                        android:text="⭕ வளர்பிறை (ரவுண்ட்)   •   ▫ தேய்பிறை (சாதாரணம்)"
-                        android:textColor="#CBD5E1"
-                        android:textSize="10sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📆 2nd Widget: சுபமுகூர்த்த நாட்கள்" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_marginBottom="8dp" android:text="⭕ வளர்பிறை (ரவுண்ட்)   •   ▫ தேய்பிறை (சாதாரணம்)" android:textColor="#6B7280" android:textSize="10sp" />
 
                     <include
                         android:id="@+id/preview_muh_widget"
@@ -509,81 +524,28 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content" />
 
-                    <TextView
-                        android:id="@+id/tv_muh_2027_summary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_cal_cell_muhurtham"
-                        android:gravity="center"
-                        android:padding="8dp"
-                        android:text="2027 மொத்தம்: -- • வளர்: -- • தேய்: --"
-                        android:textColor="#FDE68A"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_muh_2027_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_cal_cell_muhurtham" android:gravity="center" android:padding="8dp" android:text="" android:textColor="#92400E" android:textSize="11sp" android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:text="2nd Widget தனி நிறம் (Independent Theme):"
-                        android:textColor="#CBD5E1"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <!-- 2nd Widget 8 Themes Row 1 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:orientation="horizontal">
-
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
                         <Button android:id="@+id/btn_muh_royal" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_royal" android:text="Royal" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                         <Button android:id="@+id/btn_muh_sunset" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_sunset" android:text="Sunset" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                         <Button android:id="@+id/btn_muh_ocean" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_ocean" android:text="Ocean" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                         <Button android:id="@+id/btn_muh_emerald" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_emerald" android:text="Emerald" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                     </LinearLayout>
 
-                    <!-- 2nd Widget 8 Themes Row 2 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:orientation="horizontal">
-
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
                         <Button android:id="@+id/btn_muh_crimson" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_crimson" android:text="Crimson" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                         <Button android:id="@+id/btn_muh_midnight" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_midnight" android:text="Midnight" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                         <Button android:id="@+id/btn_muh_glass" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_glass" android:text="Glass" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                         <Button android:id="@+id/btn_muh_gold" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_gold" android:text="Gold" android:textAllCaps="false" android:textColor="#FDE68A" android:textSize="10sp" android:textStyle="bold" />
                     </LinearLayout>
 
-                    <CheckBox
-                        android:id="@+id/chk_muh_legend"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="கீழே வளர்பிறை / தேய்பிறை Legend காட்டு"
-                        android:textColor="#CBD5E1"
-                        android:textSize="11sp" />
+                    <CheckBox android:id="@+id/chk_muh_legend" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="கீழே Legend காட்டு" android:textColor="#374151" android:textSize="11sp" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="🌐 2nd Widget மொழி:"
-                            android:textColor="#E0E7FF"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-
-                        <Button android:id="@+id/btn_muh_lang_ta" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_row_item" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="தமிழ்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_muh_lang_en" android:layout_width="wrap_content" android:layout_height="32dp" android:background="@drawable/bg_row_item" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="English" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="🌐 2nd Widget மொழி:" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_muh_lang_ta" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_row_item" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="தமிழ்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_muh_lang_en" android:layout_width="wrap_content" android:layout_height="32dp" android:background="@drawable/bg_row_item" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="English" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
                     </LinearLayout>
 
                     <Button
@@ -592,7 +554,7 @@
                         android:layout_height="44dp"
                         android:layout_marginTop="10dp"
                         android:background="@drawable/bg_button_primary"
-                        android:text="📆 2027 கேலண்டர் விட்ஜெட் சேர் (Add 2nd Widget)"
+                        android:text="📆 2027 முகூர்த்த விட்ஜெட் சேர் (Add 2nd Widget)"
                         android:textAllCaps="false"
                         android:textColor="#FFFFFF"
                         android:textSize="12sp"
@@ -605,43 +567,22 @@
                 android:id="@+id/panel_viratham"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card_highlight"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎉 வரவிருக்கும் பண்டிகை &amp; முகூர்த்தம்" android:textColor="#FDE68A" android:textSize="14sp" android:textStyle="bold" />
-                    <TextView android:id="@+id/tv_next_festival" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_cal_cell_festival" android:padding="10dp" android:text="" android:textColor="#FBCFE8" android:textSize="13sp" android:textStyle="bold" />
-                    <TextView android:id="@+id/tv_upcoming_muhurthams" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="4dp" android:text="" android:textColor="#E2E8F0" android:textSize="12sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card_highlight" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎉 வரவிருக்கும் பண்டிகை &amp; முகூர்த்தம்" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_next_festival" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_cal_cell_festival" android:padding="10dp" android:text="" android:textColor="#9D174D" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_upcoming_muhurthams" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="4dp" android:text="" android:textColor="#1F2937" android:textSize="12sp" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_settings_card"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2027 முழு பட்டியல்" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="horizontal">
-
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2027 முழு பட்டியல்" android:textColor="#1F2937" android:textSize="14sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
                         <Button android:id="@+id/btn_filter_all" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_nav_active" android:text="அனைத்தும்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_filter_fest" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="பண்டிகைகள்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_filter_vir" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="விரதங்கள்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_filter_fest" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="பண்டிகைகள்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_filter_vir" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="விரதங்கள்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
                     </LinearLayout>
-
                     <LinearLayout android:id="@+id/ll_events_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" />
                 </LinearLayout>
             </LinearLayout>
@@ -651,93 +592,93 @@
                 android:id="@+id/panel_rasi"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_settings_card"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✨ 12 ராசி பலன்" android:textColor="#FDE68A" android:textSize="15sp" android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="horizontal">
-
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✨ 12 ராசி பலன்" android:textColor="#9A1B32" android:textSize="15sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
                         <Button android:id="@+id/btn_rasi_daily" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_nav_active" android:text="இன்று" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_rasi_weekly" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="இந்த வாரம்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_rasi_monthly" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="இந்த மாதம்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_rasi_weekly" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="இந்த வாரம்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_rasi_monthly" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="இந்த மாதம்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
                     </LinearLayout>
-
                     <LinearLayout android:id="@+id/ll_all_rasis" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ==================== TAB 5: TOOLS ==================== -->
+            <!-- ==================== TAB 5: REMINDERS & TOOLS ==================== -->
             <LinearLayout
                 android:id="@+id/panel_tools"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card_highlight"
-                    android:orientation="vertical"
-                    android:padding="14dp">
+                <!-- Real Reminders Card -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card_highlight" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔔 ரிமைண்டர் மேலாளர் (Reminders)" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎂 வயது கணக்கிடுதல் (Age Calculator)" android:textColor="#FDE68A" android:textSize="14sp" android:textStyle="bold" />
-                    <Button android:id="@+id/btn_pick_dob" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input_field" android:text="பிறந்த தேதியைத் தேர்வு செய்யவும்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-                    <TextView android:id="@+id/tv_age_result" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="உங்கள் வயது &amp; அடுத்த பிறந்தநாள் countdown இங்கே காட்டும்." android:textColor="#E2E8F0" android:textSize="12sp" android:textStyle="bold" />
-                </LinearLayout>
+                    <EditText
+                        android:id="@+id/et_reminder_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_input_field"
+                        android:hint="எ.கா: அம்மா பிறந்தநாள், கோயில் பூஜை..."
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:textColor="#1F2937"
+                        android:textColorHint="#9CA3AF"
+                        android:textSize="12sp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_settings_card"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📅 இரு தேதிகளின் வித்தியாசம்" android:textColor="#BAE6FD" android:textSize="14sp" android:textStyle="bold" />
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
-                        <Button android:id="@+id/btn_date1" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_input_field" android:text="முதல் தேதி" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" />
-                        <Button android:id="@+id/btn_date2" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_input_field" android:text="இரண்டாம் தேதி" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" />
+                        <Button android:id="@+id/btn_rem_date" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_input_field" android:text="தேதி" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_rem_time" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_input_field" android:text="நேரம்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
                     </LinearLayout>
-                    <TextView android:id="@+id/tv_diff_result" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="இரண்டு தேதிகளைத் தேர்வு செய்யுங்கள்." android:textColor="#A7F3D0" android:textSize="12sp" android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btn_add_reminder"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:text="🔔 ரிமைண்டர் சேவ் செய்"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout android:id="@+id/ll_reminders_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_settings_card"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🦎 பல்லி விழும் பலன்" android:textColor="#FDE68A" android:textSize="14sp" android:textStyle="bold" />
-                    <TextView android:id="@+id/tv_palli_palan" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="4dp" android:text="" android:textColor="#E2E8F0" android:textSize="12sp" />
+                <!-- Age Calculator -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎂 வயது கணக்கிடுதல் (Age Calculator)" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <Button android:id="@+id/btn_pick_dob" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input_field" android:text="பிறந்த தேதியைத் தேர்வு செய்யவும்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="12sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_age_result" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="உங்கள் வயது &amp; அடுத்த பிறந்தநாள் countdown." android:textColor="#374151" android:textSize="12sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_settings_card"
-                    android:orientation="vertical"
-                    android:padding="14dp">
+                <!-- Date Difference -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📅 இரு தேதிகளின் வித்தியாசம்" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_date1" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_input_field" android:text="முதல் தேதி" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" />
+                        <Button android:id="@+id/btn_date2" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_input_field" android:text="இரண்டாம் தேதி" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/tv_diff_result" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="இரண்டு தேதிகளைத் தேர்வு செய்யுங்கள்." android:textColor="#047857" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌙 கனவு பலன்" android:textColor="#C4B5FD" android:textSize="14sp" android:textStyle="bold" />
-                    <TextView android:id="@+id/tv_kanavu_palan" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="4dp" android:text="" android:textColor="#E2E8F0" android:textSize="12sp" />
+                <!-- Palli & Kanavu Palan -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🦎 பல்லி விழும் பலன்" android:textColor="#9A1B32" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_palli_palan" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="" android:textColor="#374151" android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌙 கனவு பலன்" android:textColor="#9A1B32" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_kanavu_palan" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="" android:textColor="#374151" android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -747,12 +688,12 @@
                 android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:text="ஆஃப்லைன் குறிப்புகள் • முக்கிய நிகழ்வுகளுக்கு உள்ளூர் பஞ்சாங்கத்தைப் பார்க்கவும்."
-                android:textColor="#64748B"
+                android:textColor="#9CA3AF"
                 android:textSize="10sp" />
         </LinearLayout>
     </ScrollView>
 
-    <!-- Floating Pill Bottom Navigation Bar -->
+    <!-- Elevated Warm White Bottom Navigation Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="58dp"
@@ -766,10 +707,10 @@
         android:padding="5dp">
 
         <Button android:id="@+id/tab_today" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@drawable/bg_nav_active" android:text="இன்று" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
-        <Button android:id="@+id/tab_month" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@android:color/transparent" android:text="மாதம்" android:textAllCaps="false" android:textColor="#94A3B8" android:textSize="11sp" android:textStyle="bold" />
-        <Button android:id="@+id/tab_viratham" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@android:color/transparent" android:text="விரதம்" android:textAllCaps="false" android:textColor="#94A3B8" android:textSize="11sp" android:textStyle="bold" />
-        <Button android:id="@+id/tab_rasi" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@android:color/transparent" android:text="ராசி" android:textAllCaps="false" android:textColor="#94A3B8" android:textSize="11sp" android:textStyle="bold" />
-        <Button android:id="@+id/tab_tools" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@android:color/transparent" android:text="Tools" android:textAllCaps="false" android:textColor="#94A3B8" android:textSize="11sp" android:textStyle="bold" />
+        <Button android:id="@+id/tab_month" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@android:color/transparent" android:text="மாதம்" android:textAllCaps="false" android:textColor="#6B7280" android:textSize="11sp" android:textStyle="bold" />
+        <Button android:id="@+id/tab_viratham" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@android:color/transparent" android:text="விரதம்" android:textAllCaps="false" android:textColor="#6B7280" android:textSize="11sp" android:textStyle="bold" />
+        <Button android:id="@+id/tab_rasi" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@android:color/transparent" android:text="ராசி" android:textAllCaps="false" android:textColor="#6B7280" android:textSize="11sp" android:textStyle="bold" />
+        <Button android:id="@+id/tab_tools" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="@android:color/transparent" android:text="Tools" android:textAllCaps="false" android:textColor="#6B7280" android:textSize="11sp" android:textStyle="bold" />
     </LinearLayout>
 
 </LinearLayout>
