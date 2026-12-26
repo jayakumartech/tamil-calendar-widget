@@ -1,0 +1,35 @@
+plugins {
+    id("com.android.application")
+}
+
+android {
+    namespace = "com.jayakumartech.tamilrasiwidget"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.jayakumartech.tamilrasiwidget"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 6
+        versionName = "2.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Pure Android framework: tiny APK, fast build, zero third-party bloat.
+}

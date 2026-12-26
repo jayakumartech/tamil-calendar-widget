@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">தமிழ் ராசி விட்ஜெட்</string>
+    <string name="widget_name">தமிழ் கேலண்டர் &amp; ராசி பலன்</string>
+    <string name="widget_desc">நேரம், தமிழ் தினசரி கேலண்டர் மற்றும் உங்கள் ராசி பலன் கொண்ட கலர்ஃபுல் விட்ஜெட்.</string>
+    <string name="muhurtham_widget_name">2027 சுபமுகூர்த்த கேலண்டர்</string>
+    <string name="muhurtham_widget_desc">2027 மாத வாரியான சுபமுகூர்த்த நாட்கள் (வளர்பிறை &amp; தேய்பிறை) விட்ஜெட்.</string>
+</resources>

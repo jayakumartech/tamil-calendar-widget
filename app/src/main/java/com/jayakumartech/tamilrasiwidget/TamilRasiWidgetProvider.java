@@ -1,0 +1,145 @@
+package com.jayakumartech.tamilrasiwidget;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.BatteryManager;
+import android.widget.RemoteViews;
+
+import java.util.Calendar;
+import java.util.Locale;
+
+public class TamilRasiWidgetProvider extends AppWidgetProvider {
+
+    public static final String ACTION_REFRESH = "com.jayakumartech.tamilrasiwidget.ACTION_REFRESH";
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+        for (int appWidgetId : appWidgetIds) {
+            updateWidget(context, appWidgetManager, appWidgetId);
+        }
+    }
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        super.onReceive(context, intent);
+        String action = intent.getAction();
+        if (ACTION_REFRESH.equals(action)
+                || Intent.ACTION_DATE_CHANGED.equals(action)
+                || Intent.ACTION_TIME_CHANGED.equals(action)
+                || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
+            updateAllWidgets(context);
+        }
+    }
+
+    public static void updateAllWidgets(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        ComponentName component = new ComponentName(context, TamilRasiWidgetProvider.class);
+        int[] ids = manager.getAppWidgetIds(component);
+        for (int id : ids) {
+            updateWidget(context, manager, id);
+        }
+    }
+
+    public static int getBatteryPercent(Context context) {
+        try {
+            IntentFilter filter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+            Intent status = context.getApplicationContext().registerReceiver(null, filter);
+            if (status != null) {
+                int level = status.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+                int scale = status.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+                if (level >= 0 && scale > 0) {
+                    return Math.round((level * 100f) / scale);
+                }
+            }
+        } catch (Exception ignored) {}
+        return -1;
+    }
+
+    public static void updateWidget(Context context, AppWidgetManager manager, int appWidgetId) {
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_tamil_rasi);
+
+        Calendar cal = Calendar.getInstance();
+        boolean en = WidgetPrefs.isEnglish(context);
+        boolean use24h = WidgetPrefs.isUse24Hour(context);
+
+        String dayName = en ? RasiData.getEnglishDayShort(cal) : RasiData.getTamilDayShort(cal);
+        String monthName = en ? RasiData.getEnglishMonthShort(cal) : RasiData.getTamilMonthShort(cal);
+        int dayNum = cal.get(Calendar.DAY_OF_MONTH);
+
+        PanchangamData.DayInfo dayInfo = PanchangamData.getDayInfo(cal);
+
+        views.setCharSequence(R.id.widget_clock, "setFormat12Hour", use24h ? "HH:mm" : "h:mm");
+        views.setCharSequence(R.id.widget_clock, "setFormat24Hour", use24h ? "HH:mm" : "h:mm");
+        views.setCharSequence(R.id.widget_period, "setFormat12Hour", use24h ? "" : "a");
+        views.setCharSequence(R.id.widget_period, "setFormat24Hour", use24h ? "" : "a");
+
+        String dateLine = dayName + " • " + dayNum + " " + monthName + " • " + dayInfo.tamilMonthDate;
+        views.setTextViewText(R.id.widget_date_line, dateLine);
+        views.setTextViewText(R.id.widget_cal_month, monthName);
+        views.setTextViewText(R.id.widget_cal_day, String.format(Locale.US, "%02d", dayNum));
+
+        String shortNokku = dayInfo.nokkuNaal.replace(" நாள்", "");
+        views.setTextViewText(R.id.widget_nokku_badge, shortNokku);
+
+        int batt = getBatteryPercent(context);
+        views.setTextViewText(R.id.widget_battery_badge, batt >= 0 ? ("🔋 " + batt + "%") : "🔋 --");
+
+        if (en) {
+            views.setTextViewText(R.id.widget_nalla_neram, "Good: " + dayInfo.nallaNeram);
+            views.setTextViewText(R.id.widget_ketta_neram, "Rahu: " + dayInfo.kettaNeram);
+            String muh = dayInfo.isMuhurthamToday
+                    ? ("Muhurtham Today ✓ • Next in " + dayInfo.daysToNextMuhurtham + "d")
+                    : ("No Muhurtham • Next in " + dayInfo.daysToNextMuhurtham + "d");
+            views.setTextViewText(R.id.widget_muhurtham_status, muh);
+        } else {
+            views.setTextViewText(R.id.widget_nalla_neram, "நல்ல: " + dayInfo.nallaNeram);
+            views.setTextViewText(R.id.widget_ketta_neram, "கெட்ட: " + dayInfo.kettaNeram);
+            views.setTextViewText(R.id.widget_muhurtham_status, dayInfo.muhurthamShortText);
+        }
+
+        String defaultKey = WidgetPrefs.getDefaultRasi(context);
+        String theme = WidgetPrefs.getEffectiveTheme(context);
+        RasiData.Rasi rasi = RasiData.getByKey(defaultKey);
+
+        int idx = RasiData.getDailyIndex(cal, rasi.messages.length);
+        int trendIdx = RasiData.getDailyIndex(cal, rasi.trends.length);
+        int luckyNum = RasiData.getDailyLuckyNumber(rasi, cal);
+
+        views.setInt(R.id.widget_root, "setBackgroundResource", WidgetPrefs.getThemeBackgroundRes(theme));
+        views.setTextViewText(R.id.widget_rasi_icon, rasi.icon);
+        String rasiLabel = en ? RasiData.getEnglishRasiName(rasi.key) : rasi.name;
+        views.setTextViewText(R.id.widget_rasi_name, rasiLabel + " ★");
+        views.setTextViewText(R.id.widget_lucky_chip, (en ? "No. " : "எண் ") + luckyNum);
+        views.setTextViewText(R.id.widget_rasi_trend, rasi.trends[trendIdx]);
+        views.setTextViewText(R.id.widget_rasi_text, rasi.messages[idx]);
+
+        // Tap anywhere on widget -> open MainActivity
+        Intent launchIntent = new Intent(context, MainActivity.class);
+        launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent launchPending = PendingIntent.getActivity(
+                context,
+                appWidgetId,
+                launchIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+        views.setOnClickPendingIntent(R.id.widget_root, launchPending);
+
+        // Tap calendar leaf -> instant refresh (battery %, date, theme, Rasi)
+        Intent refreshIntent = new Intent(context, TamilRasiWidgetProvider.class);
+        refreshIntent.setAction(ACTION_REFRESH);
+        PendingIntent refreshPending = PendingIntent.getBroadcast(
+                context,
+                1000 + appWidgetId,
+                refreshIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+        views.setOnClickPendingIntent(R.id.widget_cal_leaf, refreshPending);
+
+        manager.updateAppWidget(appWidgetId, views);
+    }
+}
