@@ -12,6 +12,11 @@ public final class PanchangamData {
         public final String nallaNeram;
         public final String kettaNeram;
         public final String yamagandam;
+        public final String guligai;
+        public final String gowriMorning;
+        public final String gowriEvening;
+        public final String sunrise;
+        public final String sunset;
         public final String nokkuNaal;
         public final boolean isMuhurthamToday;
         public final int daysToNextMuhurtham;
@@ -22,18 +27,27 @@ public final class PanchangamData {
         public final String lunarText;
         public final String kuralLine;
         public final String kuralMeaning;
+        public final String proverb;
 
         public DayInfo(String tamilMonthDate, String paksham,
-                       String nallaNeram, String kettaNeram, String yamagandam, String nokkuNaal,
+                       String nallaNeram, String kettaNeram, String yamagandam,
+                       String guligai, String gowriMorning, String gowriEvening,
+                       String sunrise, String sunset, String nokkuNaal,
                        boolean isMuhurthamToday, int daysToNextMuhurtham,
                        String muhurthamShortText, String muhurthamDetailText,
                        List<String> upcomingMuhurthams, String nextFestivalText,
-                       String lunarText, String kuralLine, String kuralMeaning) {
+                       String lunarText, String kuralLine, String kuralMeaning,
+                       String proverb) {
             this.tamilMonthDate = tamilMonthDate;
             this.paksham = paksham;
             this.nallaNeram = nallaNeram;
             this.kettaNeram = kettaNeram;
             this.yamagandam = yamagandam;
+            this.guligai = guligai;
+            this.gowriMorning = gowriMorning;
+            this.gowriEvening = gowriEvening;
+            this.sunrise = sunrise;
+            this.sunset = sunset;
             this.nokkuNaal = nokkuNaal;
             this.isMuhurthamToday = isMuhurthamToday;
             this.daysToNextMuhurtham = daysToNextMuhurtham;
@@ -44,6 +58,7 @@ public final class PanchangamData {
             this.lunarText = lunarText;
             this.kuralLine = kuralLine;
             this.kuralMeaning = kuralMeaning;
+            this.proverb = proverb;
         }
     }
 
@@ -78,6 +93,46 @@ public final class PanchangamData {
         "01:30 - 03:00"
     };
 
+    private static final String[] GULIGAI = {
+        "03:00 - 04:30", // ஞாயிறு
+        "01:30 - 03:00", // திங்கள்
+        "12:00 - 01:30", // செவ்வாய்
+        "10:30 - 12:00", // புதன்
+        "09:00 - 10:30", // வியாழன்
+        "07:30 - 09:00", // வெள்ளி
+        "06:00 - 07:30"  // சனி
+    };
+
+    private static final String[] GOWRI_MORNING = {
+        "10:45 - 11:45", // ஞாயிறு
+        "09:15 - 10:15", // திங்கள்
+        "10:45 - 11:45", // செவ்வாய்
+        "06:15 - 07:15", // புதன்
+        "07:45 - 08:45", // வியாழன்
+        "06:15 - 07:15", // வெள்ளி
+        "10:45 - 11:45"  // சனி
+    };
+
+    private static final String[] GOWRI_EVENING = {
+        "01:30 - 02:30", // ஞாயிறு
+        "06:30 - 07:30", // திங்கள்
+        "04:30 - 05:30", // செவ்வாய்
+        "06:30 - 07:30", // புதன்
+        "06:30 - 07:30", // வியாழன்
+        "06:30 - 07:30", // வெள்ளி
+        "04:30 - 05:30"  // சனி
+    };
+
+    // Approximate Tamil Nadu sunrise/sunset by month (Jan..Dec)
+    private static final String[] SUNRISE_BY_MONTH = {
+        "06:35 AM", "06:31 AM", "06:17 AM", "05:57 AM", "05:45 AM", "05:44 AM",
+        "05:51 AM", "05:56 AM", "05:56 AM", "05:57 AM", "06:08 AM", "06:24 AM"
+    };
+    private static final String[] SUNSET_BY_MONTH = {
+        "06:03 PM", "06:18 PM", "06:21 PM", "06:21 PM", "06:28 PM", "06:38 PM",
+        "06:40 PM", "06:29 PM", "06:09 PM", "05:49 PM", "05:41 PM", "05:48 PM"
+    };
+
     private static final String[] NOKKU_CYCLE = {
         "மேல்நோக்கு நாள்", "மேல்நோக்கு நாள்", "சமநோக்கு நாள்",
         "கீழ்நோக்கு நாள்", "சமநோக்கு நாள்", "கீழ்நோக்கு நாள்",
@@ -90,9 +145,7 @@ public final class PanchangamData {
         "சமநோக்கு நாள்", "மேல்நோக்கு நாள்", "சமநோக்கு நாள்"
     };
 
-    // Approximate Gregorian start dates for Tamil solar months: {month (1-12), day, name}
-    private static final int[] TA_START_MONTH = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
-    private static final int[] TA_START_DAY   = {14, 13, 14, 14, 15, 15, 17, 17, 17, 18, 17, 16};
+    private static final int[] TA_START_DAY = {14, 13, 14, 14, 15, 15, 17, 17, 17, 18, 17, 16};
     private static final String[] TA_MONTH_NAMES = {
         "தை", "மாசி", "பங்குனி", "சித்திரை", "வைகாசி", "ஆனி",
         "ஆடி", "ஆவணி", "புரட்டாசி", "ஐப்பசி", "கார்த்திகை", "மார்கழி"
@@ -115,7 +168,6 @@ public final class PanchangamData {
         20271202, 20271206, 20271210, 20271215
     };
 
-    // Upcoming Tamil festivals (YYYYMMDD)
     private static final int[] FESTIVAL_DATES = {
         20270101, 20270115, 20270116, 20270122, 20270306,
         20270414, 20270815, 20270904, 20271010, 20271029, 20271225
@@ -125,7 +177,6 @@ public final class PanchangamData {
         "தமிழ் புத்தாண்டு", "சுதந்திர தினம்", "விநாயகர் சதுர்த்தி", "ஆயுத பூஜை", "தீபாவளி", "கிறிஸ்துமஸ்"
     };
 
-    // Inspiring daily Thirukkural rotation
     private static final String[] KURAL_LINES = {
         "எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார் திண்ணியர் ஆகப் பெறின்.",
         "தெய்வத்தான் ஆகாது எனினும் முயற்சிதன் மெய்வருத்தக் கூலி தரும்.",
@@ -141,13 +192,30 @@ public final class PanchangamData {
         "இனிய சொற்கள் இருக்கும்போது கடுஞ்சொல் பேசுவதைத் தவிர்க்க வேண்டும்."
     };
 
+    private static final String[] PROVERBS = {
+        "முயற்சி திருவினையாக்கும்.",
+        "அகத்தின் அழகு முகத்தில் தெரியும்.",
+        "ஆழம் தெரியாமல் காலை விடாதே.",
+        "சிறு துரும்பும் பல் குத்த உதவும்.",
+        "நேரம் பொன் போன்றது; அதைச் சரியாகப் பயன்படுத்து.",
+        "காலம் அறிந்து செயல்பட்டால் வெற்றி நிச்சயம்.",
+        "அறிவே ஆற்றல்; பணிவே பெருமை."
+    };
+
     private PanchangamData() {}
 
     public static DayInfo getDayInfo(Calendar cal) {
         int dowIdx = Math.max(0, Math.min(6, cal.get(Calendar.DAY_OF_WEEK) - 1));
+        int monthIdx = Math.max(0, Math.min(11, cal.get(Calendar.MONTH)));
+
         String nalla = NALLA_NERAM[dowIdx];
         String ketta = RAHU_KAALAM[dowIdx];
         String yama = YAMAGANDAM[dowIdx];
+        String guligai = GULIGAI[dowIdx];
+        String gowriM = GOWRI_MORNING[dowIdx];
+        String gowriE = GOWRI_EVENING[dowIdx];
+        String sunrise = SUNRISE_BY_MONTH[monthIdx];
+        String sunset = SUNSET_BY_MONTH[monthIdx];
 
         int cycleDay = Math.abs(cal.get(Calendar.YEAR) * 366 + cal.get(Calendar.DAY_OF_YEAR)) % NOKKU_CYCLE.length;
         String nokku = NOKKU_CYCLE[cycleDay];
@@ -209,11 +277,13 @@ public final class PanchangamData {
         String nextFestival = getNextFestivalText(todayMillis);
         String lunarText = getLunarCountdownText(cal);
         int kIdx = Math.abs(cal.get(Calendar.DAY_OF_YEAR)) % KURAL_LINES.length;
+        int pIdx = Math.abs(cal.get(Calendar.DAY_OF_YEAR)) % PROVERBS.length;
 
         return new DayInfo(
-                tamilMonthDate, paksham, nalla, ketta, yama, nokku,
-                isToday, daysToNext, shortText, detailText,
-                upcoming, nextFestival, lunarText, KURAL_LINES[kIdx], KURAL_MEANINGS[kIdx]
+                tamilMonthDate, paksham, nalla, ketta, yama, guligai, gowriM, gowriE,
+                sunrise, sunset, nokku, isToday, daysToNext, shortText, detailText,
+                upcoming, nextFestival, lunarText, KURAL_LINES[kIdx], KURAL_MEANINGS[kIdx],
+                PROVERBS[pIdx]
         );
     }
 
@@ -235,7 +305,7 @@ public final class PanchangamData {
     }
 
     private static String getTamilMonthDate(Calendar cal) {
-        int m = cal.get(Calendar.MONTH) + 1; // 1..12
+        int m = cal.get(Calendar.MONTH) + 1;
         int d = cal.get(Calendar.DAY_OF_MONTH);
         int idx = m - 1;
         int startDay = TA_START_DAY[idx];
@@ -254,7 +324,6 @@ public final class PanchangamData {
     }
 
     private static String getApproximatePaksham(Calendar cal) {
-        // Approximate synodic lunar cycle (29.53 days) from known reference new moon (2026-12-09)
         Calendar ref = Calendar.getInstance();
         ref.set(2026, Calendar.DECEMBER, 9, 0, 0, 0);
         ref.set(Calendar.MILLISECOND, 0);

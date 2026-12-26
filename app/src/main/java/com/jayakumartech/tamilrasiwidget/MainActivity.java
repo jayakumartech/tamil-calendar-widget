@@ -13,7 +13,9 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Spinner;
+import android.widget.TextClock;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,10 +24,23 @@ import java.util.Locale;
 
 public class MainActivity extends Activity {
 
+    private ScrollView mainScroll;
+    private View panelToday;
+    private View panelMonth;
+    private View panelViratham;
+    private View panelRasi;
+    private View panelTools;
+
+    private Button tabToday;
+    private Button tabMonth;
+    private Button tabViratham;
+    private Button tabRasi;
+    private Button tabTools;
+
     private View previewRoot;
+    private TextClock previewClock;
+    private TextClock previewPeriod;
     private TextView previewDateLine;
-    private android.widget.TextClock previewClock;
-    private android.widget.TextClock previewPeriod;
     private TextView previewCalMonth;
     private TextView previewCalDay;
     private TextView previewNokkuBadge;
@@ -41,7 +56,9 @@ public class MainActivity extends Activity {
 
     private TextView tvPanchangTamilDate;
     private TextView tvPanchangNokku;
+    private TextView tvPanchangSun;
     private TextView tvPanchangNalla;
+    private TextView tvPanchangGowri;
     private TextView tvPanchangKetta;
     private TextView tvPanchangYama;
     private TextView tvPanchangMuhurtham;
@@ -52,6 +69,7 @@ public class MainActivity extends Activity {
     private LinearLayout llMuh2027Months;
     private TextView tvKuralLine;
     private TextView tvKuralMeaning;
+    private TextView tvProverb;
     private TextView tvLuckyInfo;
     private LinearLayout llAllRasis;
     private EditText etUserNote;
@@ -77,6 +95,19 @@ public class MainActivity extends Activity {
         selectedRasiKey = WidgetPrefs.getDefaultRasi(this);
         selectedTheme = WidgetPrefs.getTheme(this);
 
+        mainScroll = findViewById(R.id.main_scroll);
+        panelToday = findViewById(R.id.panel_today);
+        panelMonth = findViewById(R.id.panel_month);
+        panelViratham = findViewById(R.id.panel_viratham);
+        panelRasi = findViewById(R.id.panel_rasi);
+        panelTools = findViewById(R.id.panel_tools);
+
+        tabToday = findViewById(R.id.tab_today);
+        tabMonth = findViewById(R.id.tab_month);
+        tabViratham = findViewById(R.id.tab_viratham);
+        tabRasi = findViewById(R.id.tab_rasi);
+        tabTools = findViewById(R.id.tab_tools);
+
         // <include android:id="@+id/preview_widget"/> overrides included root id
         View preview = findViewById(R.id.preview_widget);
         previewRoot = preview;
@@ -98,7 +129,9 @@ public class MainActivity extends Activity {
 
         tvPanchangTamilDate = findViewById(R.id.tv_panchang_tamil_date);
         tvPanchangNokku = findViewById(R.id.tv_panchang_nokku);
+        tvPanchangSun = findViewById(R.id.tv_panchang_sun);
         tvPanchangNalla = findViewById(R.id.tv_panchang_nalla);
+        tvPanchangGowri = findViewById(R.id.tv_panchang_gowri);
         tvPanchangKetta = findViewById(R.id.tv_panchang_ketta);
         tvPanchangYama = findViewById(R.id.tv_panchang_yama);
         tvPanchangMuhurtham = findViewById(R.id.tv_panchang_muhurtham);
@@ -109,6 +142,7 @@ public class MainActivity extends Activity {
         llMuh2027Months = findViewById(R.id.ll_muh_2027_months);
         tvKuralLine = findViewById(R.id.tv_kural_line);
         tvKuralMeaning = findViewById(R.id.tv_kural_meaning);
+        tvProverb = findViewById(R.id.tv_proverb);
         tvLuckyInfo = findViewById(R.id.tv_lucky_info);
         llAllRasis = findViewById(R.id.ll_all_rasis);
         etUserNote = findViewById(R.id.et_user_note);
@@ -123,6 +157,7 @@ public class MainActivity extends Activity {
         btnLangTa = findViewById(R.id.btn_lang_ta);
         btnLangEn = findViewById(R.id.btn_lang_en);
 
+        setupTabs();
         setupRasiSpinner();
         setupThemeButtons();
         setupNoteBox();
@@ -130,6 +165,35 @@ public class MainActivity extends Activity {
         setupMuhurtham2027Card();
         renderAllRasis();
         renderPreview();
+    }
+
+    private void setupTabs() {
+        tabToday.setOnClickListener(v -> showTab(0));
+        tabMonth.setOnClickListener(v -> showTab(1));
+        tabViratham.setOnClickListener(v -> showTab(2));
+        tabRasi.setOnClickListener(v -> showTab(3));
+        tabTools.setOnClickListener(v -> showTab(4));
+        showTab(0);
+    }
+
+    private void showTab(int index) {
+        panelToday.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
+        panelMonth.setVisibility(index == 1 ? View.VISIBLE : View.GONE);
+        panelViratham.setVisibility(index == 2 ? View.VISIBLE : View.GONE);
+        panelRasi.setVisibility(index == 3 ? View.VISIBLE : View.GONE);
+        panelTools.setVisibility(index == 4 ? View.VISIBLE : View.GONE);
+
+        int active = Color.parseColor("#FDE68A");
+        int inactive = Color.parseColor("#94A3B8");
+        tabToday.setTextColor(index == 0 ? active : inactive);
+        tabMonth.setTextColor(index == 1 ? active : inactive);
+        tabViratham.setTextColor(index == 2 ? active : inactive);
+        tabRasi.setTextColor(index == 3 ? active : inactive);
+        tabTools.setTextColor(index == 4 ? active : inactive);
+
+        if (mainScroll != null) {
+            mainScroll.scrollTo(0, 0);
+        }
     }
 
     private void setupRasiSpinner() {
@@ -385,9 +449,11 @@ public class MainActivity extends Activity {
 
         tvPanchangTamilDate.setText("தமிழ் தேதி: " + dayInfo.tamilMonthDate + " • " + dayInfo.paksham);
         tvPanchangNokku.setText("நோக்கு நாள்: " + dayInfo.nokkuNaal);
+        tvPanchangSun.setText("🌅 உதயம்: " + dayInfo.sunrise + "  •  🌇 அஸ்தமனம்: " + dayInfo.sunset);
         tvPanchangNalla.setText("நல்ல நேரம்: " + dayInfo.nallaNeram);
-        tvPanchangKetta.setText("கெட்ட நேரம் (ராகு காலம்): " + dayInfo.kettaNeram);
-        tvPanchangYama.setText("எமகண்டம்: " + dayInfo.yamagandam);
+        tvPanchangGowri.setText("கௌரி நல்ல நேரம்: காலை " + dayInfo.gowriMorning + " • மாலை " + dayInfo.gowriEvening);
+        tvPanchangKetta.setText("ராகு காலம் (கெட்ட): " + dayInfo.kettaNeram);
+        tvPanchangYama.setText("எமகண்டம்: " + dayInfo.yamagandam + "  •  குளிகை: " + dayInfo.guligai);
         tvPanchangMuhurtham.setText(dayInfo.muhurthamDetailText);
         tvNextFestival.setText(dayInfo.nextFestivalText);
         tvLunarCountdown.setText(dayInfo.lunarText);
@@ -401,6 +467,7 @@ public class MainActivity extends Activity {
 
         tvKuralLine.setText("“" + dayInfo.kuralLine + "”");
         tvKuralMeaning.setText("பொருள்: " + dayInfo.kuralMeaning);
+        tvProverb.setText("💡 பழமொழி: " + dayInfo.proverb);
 
         RasiData.Rasi rasi = RasiData.getByKey(selectedRasiKey);
         int idx = RasiData.getDailyIndex(cal, rasi.messages.length);
