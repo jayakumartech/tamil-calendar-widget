@@ -45,6 +45,9 @@ public final class WidgetPrefs {
     private static final String KEY_DAILY_ALERT_MIN = "daily_alert_min";
     private static final String KEY_WEATHER_CITY = "weather_city_index";
     private static final String KEY_WEATHER_CACHE = "weather_cache_text";
+    private static final String KEY_COUNTDOWN_TITLE = "custom_countdown_title";
+    private static final String KEY_COUNTDOWN_MILLIS = "custom_countdown_millis";
+    private static final String KEY_APP_DARK_MODE = "app_dark_mode";
 
     private WidgetPrefs() {}
 
@@ -203,6 +206,36 @@ public final class WidgetPrefs {
 
     public static void setWeatherCache(Context context, String text) {
         prefs(context).edit().putString(KEY_WEATHER_CACHE, text).commit();
+    }
+
+    public static String getCountdownTitle(Context context) {
+        return prefs(context).getString(KEY_COUNTDOWN_TITLE, "");
+    }
+
+    public static long getCountdownMillis(Context context) {
+        return prefs(context).getLong(KEY_COUNTDOWN_MILLIS, 0L);
+    }
+
+    public static void setCountdown(Context context, String title, long millis) {
+        prefs(context).edit()
+                .putString(KEY_COUNTDOWN_TITLE, title == null ? "" : title.trim())
+                .putLong(KEY_COUNTDOWN_MILLIS, millis)
+                .commit();
+    }
+
+    public static void clearCountdown(Context context) {
+        prefs(context).edit()
+                .remove(KEY_COUNTDOWN_TITLE)
+                .remove(KEY_COUNTDOWN_MILLIS)
+                .commit();
+    }
+
+    public static boolean isAppDarkMode(Context context) {
+        return prefs(context).getBoolean(KEY_APP_DARK_MODE, false);
+    }
+
+    public static void setAppDarkMode(Context context, boolean dark) {
+        prefs(context).edit().putBoolean(KEY_APP_DARK_MODE, dark).commit();
     }
 
     public static int getThemeBackgroundRes(String theme) {

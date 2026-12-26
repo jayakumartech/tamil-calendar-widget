@@ -35,12 +35,14 @@ public class MainActivity extends Activity {
     private static final int MIN_YEAR = 2024;
     private static final int MAX_YEAR = 2030;
 
+    private View rootLayout;
+    private TextView btnDarkMode;
     private ScrollView mainScroll;
     private View panelToday, panelMonth, panelViratham, panelRasi, panelTools;
     private Button tabToday, tabMonth, tabViratham, tabRasi, tabTools;
 
     // Daily tear-sheet hero
-    private TextView tvHeroMonth, tvHeroDay, tvHeroYear, tvHeroWeekday;
+    private TextView tvHeroMonth, tvHeroDay, tvHeroYear, tvHeroWeekday, tvHeroCountdown;
 
     // Live 1st widget preview views
     private View previewRoot;
@@ -87,6 +89,10 @@ public class MainActivity extends Activity {
     private String rasiPeriod = "daily";
 
     // Reminders & Tools tab views
+    private EditText etCountdownTitle;
+    private Button btnCountdownDate;
+    private TextView tvCountdownStatus;
+    private Calendar pendingCountdownCal;
     private CheckBox chkDailyAlert;
     private Button btnAlertTime;
     private EditText etReminderTitle;
@@ -121,7 +127,15 @@ public class MainActivity extends Activity {
         pendingReminderCal.set(Calendar.MINUTE, 0);
         pendingReminderCal.set(Calendar.SECOND, 0);
 
+        pendingCountdownCal = Calendar.getInstance();
+        pendingCountdownCal.add(Calendar.DAY_OF_MONTH, 10);
+        pendingCountdownCal.set(Calendar.HOUR_OF_DAY, 0);
+        pendingCountdownCal.set(Calendar.MINUTE, 0);
+        pendingCountdownCal.set(Calendar.SECOND, 0);
+        pendingCountdownCal.set(Calendar.MILLISECOND, 0);
+
         bindViews();
+        setupDarkModeToggle();
         setupTabs();
         setupRasiSpinner();
         setupCitySpinner();
@@ -132,6 +146,7 @@ public class MainActivity extends Activity {
         setupSecondWidgetSettings();
         setupVirathamFilters();
         setupRasiFilters();
+        setupCountdownSection();
         setupRemindersSection();
         setupToolsTab();
 
@@ -158,6 +173,8 @@ public class MainActivity extends Activity {
     }
 
     private void bindViews() {
+        rootLayout = findViewById(R.id.root_layout);
+        btnDarkMode = findViewById(R.id.btn_dark_mode);
         mainScroll = findViewById(R.id.main_scroll);
         panelToday = findViewById(R.id.panel_today);
         panelMonth = findViewById(R.id.panel_month);
@@ -175,6 +192,7 @@ public class MainActivity extends Activity {
         tvHeroDay = findViewById(R.id.tv_hero_day);
         tvHeroYear = findViewById(R.id.tv_hero_year);
         tvHeroWeekday = findViewById(R.id.tv_hero_weekday);
+        tvHeroCountdown = findViewById(R.id.tv_hero_countdown);
 
         View preview = findViewById(R.id.preview_widget);
         previewRoot = preview;
@@ -273,6 +291,9 @@ public class MainActivity extends Activity {
         btnRasiWeekly = findViewById(R.id.btn_rasi_weekly);
         btnRasiMonthly = findViewById(R.id.btn_rasi_monthly);
 
+        etCountdownTitle = findViewById(R.id.et_countdown_title);
+        btnCountdownDate = findViewById(R.id.btn_countdown_date);
+        tvCountdownStatus = findViewById(R.id.tv_countdown_status);
         chkDailyAlert = findViewById(R.id.chk_daily_alert);
         btnAlertTime = findViewById(R.id.btn_alert_time);
         etReminderTitle = findViewById(R.id.et_reminder_title);
@@ -287,6 +308,22 @@ public class MainActivity extends Activity {
         tvDiffResult = findViewById(R.id.tv_diff_result);
         tvPalliPalan = findViewById(R.id.tv_palli_palan);
         tvKanavuPalan = findViewById(R.id.tv_kanavu_palan);
+    }
+
+    private void setupDarkModeToggle() {
+        applyAppDarkMode(WidgetPrefs.isAppDarkMode(this));
+        btnDarkMode.setOnClickListener(v -> {
+            boolean next = !WidgetPrefs.isAppDarkMode(this);
+            WidgetPrefs.setAppDarkMode(this, next);
+            applyAppDarkMode(next);
+            Toast.makeText(this, next ? "🌙 Dark Mode ஆன்" : "☀️ Light Mode ஆன்", Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void applyAppDarkMode(boolean dark) {
+        btnDarkMode.setText(dark ? "☀️" : "🌙");
+        rootLayout.setBackgroundColor(dark ? Color.parseColor("#181316") : Color.parseColor("#FAF5ED"));
+        mainScroll.setAlpha(dark ? 0.94f : 1.0f);
     }
 
     private void setupTabs() {
@@ -335,6 +372,10 @@ public class MainActivity extends Activity {
             send.putExtra(Intent.EXTRA_TEXT, shareText);
             startActivity(Intent.createChooser(send, "பஞ்சாங்கத்தைப் பகிரவும்"));
         });
+
+        findViewById(R.id.btn_share_image).setOnClickListener(v ->
+                CardShareHelper.shareTodayCard(this, selectedRasiKey)
+        );
     }
 
     private void setupMainWidgetSettings() {
@@ -640,6 +681,78 @@ public class MainActivity extends Activity {
         if (isThei) sb.append("\n🔵 தேய்பிறை சுபமுகூர்த்த நாள்!");
         if (fest != null) sb.append("\n").append(fest.icon).append(" ").append(fest.title);
         tvSelectedDayDetails.setText(sb.toString());
+    }
+
+    private void setupCountdownSection() {
+        String existingTitle = WidgetPrefs.getCountdownTitle(this);
+        long existingMs = WidgetPrefs.getCountdownMillis(this);
+        if (!existingTitle.isEmpty() && existingMs > 0) {
+            etCountdownTitle.setText(existingTitle);
+            pendingCountdownCal.setTimeInMillis(existingMs);
+        }
+        updateCountdownDateButton();
+        renderCountdown();
+
+        btnCountdownDate.setOnClickListener(v -> new DatePickerDialog(this, (p, y, m, d) -> {
+            pendingCountdownCal.set(y, m, d, 0, 0, 0);
+            pendingCountdownCal.set(Calendar.MILLISECOND, 0);
+            updateCountdownDateButton();
+        }, pendingCountdownCal.get(Calendar.YEAR),
+                pendingCountdownCal.get(Calendar.MONTH),
+                pendingCountdownCal.get(Calendar.DAY_OF_MONTH)).show());
+
+        findViewById(R.id.btn_countdown_save).setOnClickListener(v -> {
+            String title = etCountdownTitle.getText().toString().trim();
+            if (title.isEmpty()) {
+                Toast.makeText(this, "நிகழ்வின் பெயரை எழுதுங்க.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            WidgetPrefs.setCountdown(this, title, pendingCountdownCal.getTimeInMillis());
+            renderCountdown();
+            Toast.makeText(this, "🎂 Countdown சேவ் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
+        });
+
+        findViewById(R.id.btn_countdown_clear).setOnClickListener(v -> {
+            WidgetPrefs.clearCountdown(this);
+            etCountdownTitle.setText("");
+            renderCountdown();
+            Toast.makeText(this, "Countdown நீக்கப்பட்டது.", Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void updateCountdownDateButton() {
+        int d = pendingCountdownCal.get(Calendar.DAY_OF_MONTH);
+        int m = pendingCountdownCal.get(Calendar.MONTH) + 1;
+        int y = pendingCountdownCal.get(Calendar.YEAR);
+        btnCountdownDate.setText(String.format(Locale.US, "📅 %02d/%02d/%04d", d, m, y));
+    }
+
+    private void renderCountdown() {
+        String title = WidgetPrefs.getCountdownTitle(this);
+        long ms = WidgetPrefs.getCountdownMillis(this);
+        if (title.isEmpty() || ms <= 0) {
+            tvCountdownStatus.setText("இன்னும் சிறப்பு நாள் சேர்க்கவில்லை.");
+            tvHeroCountdown.setVisibility(View.GONE);
+            return;
+        }
+        Calendar today = Calendar.getInstance();
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+
+        long diffDays = Math.round((ms - today.getTimeInMillis()) / 86400000.0);
+        String msg;
+        if (diffDays == 0) {
+            msg = "🎉 இன்று: " + title + "!";
+        } else if (diffDays > 0) {
+            msg = "🎂 " + title + " — இன்னும் " + diffDays + " நாளில்";
+        } else {
+            msg = "📌 " + title + " — " + Math.abs(diffDays) + " நாள் முடிந்தது";
+        }
+        tvCountdownStatus.setText(msg);
+        tvHeroCountdown.setText(msg);
+        tvHeroCountdown.setVisibility(View.VISIBLE);
     }
 
     private void setupRemindersSection() {
