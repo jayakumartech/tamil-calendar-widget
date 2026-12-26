@@ -46,7 +46,18 @@ public final class FestivalData {
         new EventItem(2027, 9, 29, "தீபாவளி", "festival", "🪔"),
         new EventItem(2027, 10, 13, "கந்த சஷ்டி", "festival", "🦚"),
         new EventItem(2027, 11, 13, "திருக்கார்த்திகை தீபம்", "festival", "🪔"),
-        new EventItem(2027, 11, 25, "கிறிஸ்துமஸ்", "festival", "🎄")
+        new EventItem(2027, 11, 25, "கிறிஸ்துமஸ்", "festival", "🎄"),
+        new EventItem(2028, 0, 1, "ஆங்கிலப் புத்தாண்டு", "festival", "🎊"),
+        new EventItem(2028, 0, 15, "தைப் பொங்கல்", "festival", "🌾"),
+        new EventItem(2028, 0, 16, "மாட்டுப் பொங்கல்", "festival", "🐄"),
+        new EventItem(2028, 0, 26, "குடியரசு தினம்", "festival", "🇮🇳"),
+        new EventItem(2028, 1, 23, "மகா சிவராத்திரி", "festival", "🕉️"),
+        new EventItem(2028, 3, 14, "தமிழ் புத்தாண்டு", "festival", "🌸"),
+        new EventItem(2028, 7, 15, "சுதந்திர தினம்", "festival", "🇮🇳"),
+        new EventItem(2028, 7, 23, "விநாயகர் சதுர்த்தி", "festival", "🐘"),
+        new EventItem(2028, 8, 28, "ஆயுத பூஜை", "festival", "🛠️"),
+        new EventItem(2028, 9, 17, "தீபாவளி", "festival", "🪔"),
+        new EventItem(2028, 11, 25, "கிறிஸ்துமஸ்", "festival", "🎄")
     };
 
     private FestivalData() {}

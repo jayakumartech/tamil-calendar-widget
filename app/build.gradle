@@ -13,8 +13,8 @@ android {
         applicationId = "com.jayakumartech.tamilrasiwidget"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "6.5"
+        versionCode = 18
+        versionName = "7.0"
     }
 
     signingConfigs {

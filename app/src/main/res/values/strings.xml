@@ -5,4 +5,6 @@
     <string name="widget_desc">நேரம், தமிழ் தினசரி கேலண்டர் மற்றும் உங்கள் ராசி பலன் கொண்ட கலர்ஃபுல் விட்ஜெட்.</string>
     <string name="muhurtham_widget_name">2027 சுபமுகூர்த்த கேலண்டர்</string>
     <string name="muhurtham_widget_desc">2027 மாத வாரியான சுபமுகூர்த்த நாட்கள் (வளர்பிறை &amp; தேய்பிறை) விட்ஜெட்.</string>
+    <string name="countdown_widget_name">சிறப்பு நாள் Countdown (2×1)</string>
+    <string name="countdown_widget_desc">உங்கள் பிறந்தநாள் அல்லது முக்கிய நிகழ்வுக்கு Countdown காட்டும் சிறிய விட்ஜெட்.</string>
 </resources>

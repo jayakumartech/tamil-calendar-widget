@@ -68,7 +68,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="9dp"
             android:paddingBottom="4dp"
-            android:text="v6.5 ↻"
+            android:text="v7.0 ↻"
             android:textColor="#451A03"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -734,6 +734,7 @@
                         <Button android:id="@+id/btn_countdown_clear" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="4dp" android:background="@drawable/bg_row_item" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="✕" android:textAllCaps="false" android:textColor="#B91C1C" android:textSize="12sp" android:textStyle="bold" />
                     </LinearLayout>
                     <TextView android:id="@+id/tv_countdown_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="" android:textColor="#047857" android:textSize="12sp" android:textStyle="bold" />
+                    <Button android:id="@+id/btn_add_cd_widget" android:layout_width="match_parent" android:layout_height="38dp" android:layout_marginTop="6dp" android:background="@drawable/bg_row_item" android:text="🏠 Countdown Widget சேர் (2×1)" android:textAllCaps="false" android:textColor="#9A1B32" android:textSize="11sp" android:textStyle="bold" />
                 </LinearLayout>
 
                 <!-- Real Reminders Card -->
@@ -773,6 +774,32 @@
                         android:textStyle="bold" />
 
                     <LinearLayout android:id="@+id/ll_reminders_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- திருமணப் பொருத்தம் (10 Porutham Checker) -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card_highlight" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💍 திருமணப் பொருத்தம் (10 பொருத்தம்)" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="பெண் நட்சத்திரம்:" android:textColor="#4B5563" android:textSize="11sp" android:textStyle="bold" />
+                    <Spinner android:id="@+id/spinner_bride_star" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:background="@drawable/bg_input_field" android:paddingStart="10dp" android:paddingEnd="10dp" android:popupBackground="#FFFFFF" android:spinnerMode="dialog" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="ஆண் நட்சத்திரம்:" android:textColor="#4B5563" android:textSize="11sp" android:textStyle="bold" />
+                    <Spinner android:id="@+id/spinner_groom_star" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:background="@drawable/bg_input_field" android:paddingStart="10dp" android:paddingEnd="10dp" android:popupBackground="#FFFFFF" android:spinnerMode="dialog" />
+                    <Button android:id="@+id/btn_check_porutham" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp" android:background="@drawable/bg_button_primary" android:text="பொருத்தம் பார்க்க" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_porutham_result" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="2dp" android:text="" android:textColor="#1F2937" android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Simple Monthly Expense Tracker -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💰 மாதாந்திர வரவு / செலவு கணக்கு" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_expense_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/bg_row_item" android:gravity="center" android:padding="8dp" android:text="வரவு: ₹0 • செலவு: ₹0 • இருப்பு: ₹0" android:textColor="#1F2937" android:textSize="11sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <EditText android:id="@+id/et_expense_amount" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_input_field" android:hint="தொகை ₹" android:inputType="number" android:paddingStart="10dp" android:paddingEnd="10dp" android:textColor="#1F2937" android:textColorHint="#9CA3AF" android:textSize="12sp" />
+                        <EditText android:id="@+id/et_expense_note" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="4dp" android:layout_weight="1.4" android:background="@drawable/bg_input_field" android:hint="விவரம் (பால், சம்பளம்...)" android:inputType="text" android:maxLines="1" android:paddingStart="10dp" android:paddingEnd="10dp" android:textColor="#1F2937" android:textColorHint="#9CA3AF" android:textSize="12sp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_add_income" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_pill_emerald" android:text="+ வரவு" android:textAllCaps="false" android:textColor="#047857" android:textSize="12sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_add_expense" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_pill_rose" android:text="- செலவு" android:textAllCaps="false" android:textColor="#B91C1C" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/ll_expense_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
                 </LinearLayout>
 
                 <!-- Age Calculator -->

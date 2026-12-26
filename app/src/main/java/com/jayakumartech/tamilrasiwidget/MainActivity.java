@@ -104,6 +104,12 @@ public class MainActivity extends Activity {
     private TextView tvAgeResult, tvDiffResult, tvPalliPalan, tvKanavuPalan;
     private Calendar diffDate1, diffDate2;
 
+    // v7.0 Porutham & Expense Tracker views
+    private Spinner spinnerBrideStar, spinnerGroomStar;
+    private TextView tvPoruthamResult, tvExpenseSummary;
+    private EditText etExpenseAmount, etExpenseNote;
+    private LinearLayout llExpenseList;
+
     private String selectedRasiKey;
     private String selectedTheme;
     private String selectedMuhTheme;
@@ -148,6 +154,8 @@ public class MainActivity extends Activity {
         setupRasiFilters();
         setupCountdownSection();
         setupRemindersSection();
+        setupPoruthamSection();
+        setupExpenseSection();
         setupToolsTab();
 
         renderPreview();
@@ -308,6 +316,14 @@ public class MainActivity extends Activity {
         tvDiffResult = findViewById(R.id.tv_diff_result);
         tvPalliPalan = findViewById(R.id.tv_palli_palan);
         tvKanavuPalan = findViewById(R.id.tv_kanavu_palan);
+
+        spinnerBrideStar = findViewById(R.id.spinner_bride_star);
+        spinnerGroomStar = findViewById(R.id.spinner_groom_star);
+        tvPoruthamResult = findViewById(R.id.tv_porutham_result);
+        tvExpenseSummary = findViewById(R.id.tv_expense_summary);
+        etExpenseAmount = findViewById(R.id.et_expense_amount);
+        etExpenseNote = findViewById(R.id.et_expense_note);
+        llExpenseList = findViewById(R.id.ll_expense_list);
     }
 
     private void setupDarkModeToggle() {
@@ -388,6 +404,7 @@ public class MainActivity extends Activity {
                 chkAutoNight.setChecked(false);
                 renderPreview();
                 TamilRasiWidgetProvider.updateAllWidgets(this);
+                CountdownWidgetProvider.updateAllWidgets(this);
                 Toast.makeText(this, "Main Widget: " + label + " அப்டேட் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
             });
         }
@@ -709,6 +726,7 @@ public class MainActivity extends Activity {
             }
             WidgetPrefs.setCountdown(this, title, pendingCountdownCal.getTimeInMillis());
             renderCountdown();
+            CountdownWidgetProvider.updateAllWidgets(this);
             Toast.makeText(this, "🎂 Countdown சேவ் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
         });
 
@@ -716,7 +734,19 @@ public class MainActivity extends Activity {
             WidgetPrefs.clearCountdown(this);
             etCountdownTitle.setText("");
             renderCountdown();
+            CountdownWidgetProvider.updateAllWidgets(this);
             Toast.makeText(this, "Countdown நீக்கப்பட்டது.", Toast.LENGTH_SHORT).show();
+        });
+
+        findViewById(R.id.btn_add_cd_widget).setOnClickListener(v -> {
+            CountdownWidgetProvider.updateAllWidgets(this);
+            AppWidgetManager manager = AppWidgetManager.getInstance(this);
+            ComponentName provider = new ComponentName(this, CountdownWidgetProvider.class);
+            if (manager.isRequestPinAppWidgetSupported()) {
+                manager.requestPinAppWidget(provider, null, null);
+            } else {
+                Toast.makeText(this, "Widgets-ல 'சிறப்பு நாள் Countdown (2×1)' சேருங்க!", Toast.LENGTH_LONG).show();
+            }
         });
     }
 
@@ -973,6 +1003,121 @@ public class MainActivity extends Activity {
             row.setLayoutParams(lp);
             llAllRasis.addView(row);
         }
+    }
+
+    private void setupPoruthamSection() {
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(
+                this, android.R.layout.simple_spinner_item, PoruthamHelper.NAKSHATRAS
+        ) {
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                TextView tv = (TextView) super.getView(position, convertView, parent);
+                tv.setTextColor(Color.parseColor("#1F2937"));
+                tv.setTextSize(13f);
+                return tv;
+            }
+
+            @Override
+            public View getDropDownView(int position, View convertView, ViewGroup parent) {
+                TextView tv = (TextView) super.getDropDownView(position, convertView, parent);
+                tv.setTextColor(Color.parseColor("#1F2937"));
+                tv.setBackgroundColor(Color.WHITE);
+                tv.setPadding(28, 22, 28, 22);
+                tv.setTextSize(14f);
+                return tv;
+            }
+        };
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerBrideStar.setAdapter(adapter);
+        spinnerGroomStar.setAdapter(adapter);
+        spinnerBrideStar.setPrompt("பெண் நட்சத்திரம்");
+        spinnerGroomStar.setPrompt("ஆண் நட்சத்திரம்");
+
+        findViewById(R.id.btn_check_porutham).setOnClickListener(v -> {
+            int b = spinnerBrideStar.getSelectedItemPosition();
+            int g = spinnerGroomStar.getSelectedItemPosition();
+            tvPoruthamResult.setText(PoruthamHelper.check(b, g));
+        });
+    }
+
+    private void setupExpenseSection() {
+        findViewById(R.id.btn_add_income).setOnClickListener(v -> addExpenseItem(true));
+        findViewById(R.id.btn_add_expense).setOnClickListener(v -> addExpenseItem(false));
+        renderExpensesList();
+    }
+
+    private void addExpenseItem(boolean isIncome) {
+        String amtStr = etExpenseAmount.getText().toString().trim();
+        if (amtStr.isEmpty()) {
+            Toast.makeText(this, "தொகையை உள்ளிடவும்.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        int amount;
+        try {
+            amount = Integer.parseInt(amtStr);
+        } catch (Exception e) {
+            Toast.makeText(this, "சரியான தொகையை உள்ளிடவும்.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String note = etExpenseNote.getText().toString().trim();
+        if (note.isEmpty()) note = isIncome ? "வரவு" : "செலவு";
+        ExpenseHelper.addEntry(this, isIncome, amount, note);
+        etExpenseAmount.setText("");
+        etExpenseNote.setText("");
+        renderExpensesList();
+    }
+
+    private void renderExpensesList() {
+        llExpenseList.removeAllViews();
+        Calendar now = Calendar.getInstance();
+        int curY = now.get(Calendar.YEAR);
+        int curM = now.get(Calendar.MONTH);
+        int incomeTotal = 0;
+        int expenseTotal = 0;
+
+        List<ExpenseHelper.Entry> all = ExpenseHelper.loadAll(this);
+        int shown = 0;
+        for (ExpenseHelper.Entry e : all) {
+            if (e.year == curY && e.month == curM) {
+                if (e.isIncome) incomeTotal += e.amount;
+                else expenseTotal += e.amount;
+            }
+            if (shown < 10) {
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setBackgroundResource(R.drawable.bg_row_item);
+                row.setPadding(18, 10, 10, 10);
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                rlp.setMargins(0, 0, 0, 6);
+                row.setLayoutParams(rlp);
+
+                TextView tv = new TextView(this);
+                tv.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                tv.setText((e.isIncome ? "+ ₹" : "- ₹") + e.amount + "  •  " + e.note);
+                tv.setTextColor(Color.parseColor(e.isIncome ? "#047857" : "#B91C1C"));
+                tv.setTextSize(12f);
+
+                Button del = new Button(this);
+                del.setText("✕");
+                del.setTextColor(Color.parseColor("#6B7280"));
+                del.setBackgroundColor(Color.TRANSPARENT);
+                del.setLayoutParams(new LinearLayout.LayoutParams(dp(34), dp(34)));
+                final int id = e.id;
+                del.setOnClickListener(v -> {
+                    ExpenseHelper.deleteEntry(this, id);
+                    renderExpensesList();
+                });
+
+                row.addView(tv);
+                row.addView(del);
+                llExpenseList.addView(row);
+                shown++;
+            }
+        }
+        int balance = incomeTotal - expenseTotal;
+        tvExpenseSummary.setText("வரவு: ₹" + incomeTotal + "  •  செலவு: ₹" + expenseTotal + "  •  இருப்பு: ₹" + balance);
     }
 
     private void setupToolsTab() {
