@@ -51,7 +51,11 @@ public class MainActivity extends Activity {
     private Button[] mainThemeButtons;
     private Button btnLangTa, btnLangEn;
 
-    // Month tab & 2nd widget independent controls
+    // Month tab & 2nd widget independent controls + live preview
+    private View muhPreviewRoot, muhPreviewRow1, muhPreviewPrev, muhPreviewNext;
+    private TextView muhPreviewMonth, muhPreviewSummary, muhPreviewLegend;
+    private View[] muhPreviewSlots;
+    private TextView[] muhPreviewNums, muhPreviewDows;
     private TextView tvCalTitle, tvSelectedDayTitle, tvSelectedDayDetails, tvMuh2027Summary;
     private LinearLayout llCalendarGrid;
     private Button[] muhThemeButtons;
@@ -184,6 +188,30 @@ public class MainActivity extends Activity {
         btnLangTa = findViewById(R.id.btn_lang_ta);
         btnLangEn = findViewById(R.id.btn_lang_en);
 
+        View muhPreview = findViewById(R.id.preview_muh_widget);
+        muhPreviewRoot = muhPreview;
+        muhPreviewPrev = muhPreview.findViewById(R.id.muh_btn_prev);
+        muhPreviewNext = muhPreview.findViewById(R.id.muh_btn_next);
+        muhPreviewMonth = muhPreview.findViewById(R.id.muh_month_name);
+        muhPreviewSummary = muhPreview.findViewById(R.id.muh_summary_line);
+        muhPreviewLegend = muhPreview.findViewById(R.id.muh_legend_line);
+        muhPreviewRow1 = muhPreview.findViewById(R.id.md_row_1);
+        muhPreviewSlots = new View[]{
+            muhPreview.findViewById(R.id.md_slot_0), muhPreview.findViewById(R.id.md_slot_1),
+            muhPreview.findViewById(R.id.md_slot_2), muhPreview.findViewById(R.id.md_slot_3),
+            muhPreview.findViewById(R.id.md_slot_4), muhPreview.findViewById(R.id.md_slot_5)
+        };
+        muhPreviewNums = new TextView[]{
+            muhPreview.findViewById(R.id.md_num_0), muhPreview.findViewById(R.id.md_num_1),
+            muhPreview.findViewById(R.id.md_num_2), muhPreview.findViewById(R.id.md_num_3),
+            muhPreview.findViewById(R.id.md_num_4), muhPreview.findViewById(R.id.md_num_5)
+        };
+        muhPreviewDows = new TextView[]{
+            muhPreview.findViewById(R.id.md_dow_0), muhPreview.findViewById(R.id.md_dow_1),
+            muhPreview.findViewById(R.id.md_dow_2), muhPreview.findViewById(R.id.md_dow_3),
+            muhPreview.findViewById(R.id.md_dow_4), muhPreview.findViewById(R.id.md_dow_5)
+        };
+
         tvCalTitle = findViewById(R.id.tv_cal_title);
         tvSelectedDayTitle = findViewById(R.id.tv_selected_day_title);
         tvSelectedDayDetails = findViewById(R.id.tv_selected_day_details);
@@ -295,6 +323,19 @@ public class MainActivity extends Activity {
                 + "  •  🟡 வளர்பிறை: " + Muhurtham2027Data.getTotalValarCount()
                 + "  •  🔵 தேய்பிறை: " + Muhurtham2027Data.getTotalTheiCount());
 
+        muhPreviewPrev.setOnClickListener(v -> {
+            int cur = WidgetPrefs.getMuhurthamMonth(this);
+            WidgetPrefs.setMuhurthamMonth(this, (cur + 11) % 12);
+            renderMuhPreview();
+            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
+        });
+        muhPreviewNext.setOnClickListener(v -> {
+            int cur = WidgetPrefs.getMuhurthamMonth(this);
+            WidgetPrefs.setMuhurthamMonth(this, (cur + 1) % 12);
+            renderMuhPreview();
+            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
+        });
+
         for (int i = 0; i < WidgetPrefs.ALL_THEME_KEYS.length; i++) {
             final String key = WidgetPrefs.ALL_THEME_KEYS[i];
             final String label = muhThemeButtons[i].getText().toString();
@@ -302,6 +343,7 @@ public class MainActivity extends Activity {
                 selectedMuhTheme = key;
                 WidgetPrefs.setMuhTheme(this, key);
                 updateMuhThemeAlpha();
+                renderMuhPreview();
                 MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
                 Toast.makeText(this, "2nd Widget: " + label + " அப்டேட் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
             });
@@ -310,17 +352,20 @@ public class MainActivity extends Activity {
         chkMuhLegend.setChecked(WidgetPrefs.isMuhShowLegend(this));
         chkMuhLegend.setOnCheckedChangeListener((btn, checked) -> {
             WidgetPrefs.setMuhShowLegend(this, checked);
+            renderMuhPreview();
             MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
         });
 
         btnMuhLangTa.setOnClickListener(v -> {
             WidgetPrefs.setMuhLanguage(this, WidgetPrefs.LANG_TA);
             updateMuhLangAlpha();
+            renderMuhPreview();
             MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
         });
         btnMuhLangEn.setOnClickListener(v -> {
             WidgetPrefs.setMuhLanguage(this, WidgetPrefs.LANG_EN);
             updateMuhLangAlpha();
+            renderMuhPreview();
             MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
         });
 
@@ -337,6 +382,52 @@ public class MainActivity extends Activity {
 
         updateMuhThemeAlpha();
         updateMuhLangAlpha();
+        renderMuhPreview();
+    }
+
+    private void renderMuhPreview() {
+        int monthIndex = WidgetPrefs.getMuhurthamMonth(this);
+        Muhurtham2027Data.MonthInfo m = Muhurtham2027Data.getMonth(monthIndex);
+        boolean en = WidgetPrefs.isMuhEnglish(this);
+        boolean showLegend = WidgetPrefs.isMuhShowLegend(this);
+
+        if (muhPreviewRoot != null) {
+            muhPreviewRoot.setBackgroundResource(WidgetPrefs.getThemeBackgroundRes(selectedMuhTheme));
+        }
+        if (en) {
+            muhPreviewMonth.setText(m.enName + " 2027");
+            muhPreviewSummary.setText("Muhurtham: " + m.getTotal() + "  •  Valar: " + m.getValarCount() + "  •  Thei: " + m.getTheiCount());
+            muhPreviewLegend.setText("⭕ Valarpirai (Circled)    ▫ Theipirai (Plain)");
+        } else {
+            muhPreviewMonth.setText(m.taName + " 2027");
+            muhPreviewSummary.setText("முகூர்த்தம்: " + m.getTotal() + "  •  வளர்: " + m.getValarCount() + "  •  தேய்: " + m.getTheiCount());
+            muhPreviewLegend.setText("⭕ வளர்பிறை (ரவுண்ட்)    ▫ தேய்பிறை (சாதாரணம்)");
+        }
+        muhPreviewLegend.setVisibility(showLegend ? View.VISIBLE : View.GONE);
+
+        List<MuhurthamCalendarWidgetProvider.DayEntry> entries =
+                MuhurthamCalendarWidgetProvider.getSortedEntries(monthIndex);
+        muhPreviewRow1.setVisibility(entries.size() > 3 ? View.VISIBLE : View.GONE);
+
+        for (int i = 0; i < 6; i++) {
+            if (i < entries.size()) {
+                MuhurthamCalendarWidgetProvider.DayEntry e = entries.get(i);
+                muhPreviewSlots[i].setVisibility(View.VISIBLE);
+                muhPreviewNums[i].setText(String.valueOf(e.day));
+                muhPreviewDows[i].setText(en ? e.enDow : e.taDow);
+                if (e.isValarpirai) {
+                    muhPreviewNums[i].setBackgroundResource(R.drawable.bg_muh_circle_valar);
+                    muhPreviewNums[i].setTextColor(Color.parseColor("#FEF08A"));
+                    muhPreviewDows[i].setTextColor(Color.parseColor("#FEF08A"));
+                } else {
+                    muhPreviewNums[i].setBackgroundResource(R.drawable.bg_muh_plain_thei);
+                    muhPreviewNums[i].setTextColor(Color.parseColor("#F1F5F9"));
+                    muhPreviewDows[i].setTextColor(Color.parseColor("#CBD5E1"));
+                }
+            } else {
+                muhPreviewSlots[i].setVisibility(View.INVISIBLE);
+            }
+        }
     }
 
     private void updateMuhThemeAlpha() {

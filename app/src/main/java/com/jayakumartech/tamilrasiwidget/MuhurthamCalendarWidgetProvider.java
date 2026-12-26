@@ -10,34 +10,64 @@ import android.graphics.Color;
 import android.view.View;
 import android.widget.RemoteViews;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
+import java.util.List;
 
 public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
 
     public static final String ACTION_PREV_MONTH = "com.jayakumartech.tamilrasiwidget.ACTION_MUH_PREV";
     public static final String ACTION_NEXT_MONTH = "com.jayakumartech.tamilrasiwidget.ACTION_MUH_NEXT";
 
-    private static final int[] CELL_IDS = {
-        R.id.mc_0,  R.id.mc_1,  R.id.mc_2,  R.id.mc_3,  R.id.mc_4,  R.id.mc_5,  R.id.mc_6,
-        R.id.mc_7,  R.id.mc_8,  R.id.mc_9,  R.id.mc_10, R.id.mc_11, R.id.mc_12, R.id.mc_13,
-        R.id.mc_14, R.id.mc_15, R.id.mc_16, R.id.mc_17, R.id.mc_18, R.id.mc_19, R.id.mc_20,
-        R.id.mc_21, R.id.mc_22, R.id.mc_23, R.id.mc_24, R.id.mc_25, R.id.mc_26, R.id.mc_27,
-        R.id.mc_28, R.id.mc_29, R.id.mc_30, R.id.mc_31, R.id.mc_32, R.id.mc_33, R.id.mc_34,
-        R.id.mc_35, R.id.mc_36, R.id.mc_37, R.id.mc_38, R.id.mc_39, R.id.mc_40, R.id.mc_41
-    };
+    public static final class DayEntry implements Comparable<DayEntry> {
+        public final int day;
+        public final boolean isValarpirai;
+        public final String taDow;
+        public final String enDow;
 
-    private static final int[] ROW_IDS = {
-        R.id.mc_row_0, R.id.mc_row_1, R.id.mc_row_2,
-        R.id.mc_row_3, R.id.mc_row_4, R.id.mc_row_5
-    };
+        public DayEntry(int day, boolean isValarpirai, String taDow, String enDow) {
+            this.day = day;
+            this.isValarpirai = isValarpirai;
+            this.taDow = taDow;
+            this.enDow = enDow;
+        }
 
+        @Override
+        public int compareTo(DayEntry o) {
+            return Integer.compare(this.day, o.day);
+        }
+    }
+
+    private static final int[] SLOT_IDS = {
+        R.id.md_slot_0, R.id.md_slot_1, R.id.md_slot_2,
+        R.id.md_slot_3, R.id.md_slot_4, R.id.md_slot_5
+    };
+    private static final int[] NUM_IDS = {
+        R.id.md_num_0, R.id.md_num_1, R.id.md_num_2,
+        R.id.md_num_3, R.id.md_num_4, R.id.md_num_5
+    };
     private static final int[] DOW_IDS = {
-        R.id.muh_dow_0, R.id.muh_dow_1, R.id.muh_dow_2,
-        R.id.muh_dow_3, R.id.muh_dow_4, R.id.muh_dow_5, R.id.muh_dow_6
+        R.id.md_dow_0, R.id.md_dow_1, R.id.md_dow_2,
+        R.id.md_dow_3, R.id.md_dow_4, R.id.md_dow_5
     };
 
-    private static final String[] DOW_TA = {"ஞா", "தி", "செ", "பு", "வி", "வெ", "ச"};
-    private static final String[] DOW_EN = {"S", "M", "T", "W", "T", "F", "S"};
+    public static List<DayEntry> getSortedEntries(int monthIndex) {
+        Muhurtham2027Data.MonthInfo m = Muhurtham2027Data.getMonth(monthIndex);
+        List<DayEntry> entries = new ArrayList<>();
+        Calendar c = Calendar.getInstance();
+
+        for (int d : m.valarpiraiDays) {
+            c.set(2027, m.monthIndex, d, 0, 0, 0);
+            entries.add(new DayEntry(d, true, RasiData.getTamilDayShort(c), RasiData.getEnglishDayShort(c)));
+        }
+        for (int d : m.theipiraiDays) {
+            c.set(2027, m.monthIndex, d, 0, 0, 0);
+            entries.add(new DayEntry(d, false, RasiData.getTamilDayShort(c), RasiData.getEnglishDayShort(c)));
+        }
+        Collections.sort(entries);
+        return entries;
+    }
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -90,49 +120,39 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
         if (en) {
             views.setTextViewText(R.id.muh_month_name, m.enName + " 2027");
             views.setTextViewText(R.id.muh_summary_line,
-                    "Total: " + m.getTotal() + "  •  Valar: " + m.getValarCount() + "  •  Thei: " + m.getTheiCount());
-            views.setTextViewText(R.id.muh_legend_line, "🟡 Valarpirai    🔵 Theipirai");
-            for (int i = 0; i < 7; i++) views.setTextViewText(DOW_IDS[i], DOW_EN[i]);
+                    "Muhurtham: " + m.getTotal() + "  •  Valar: " + m.getValarCount() + "  •  Thei: " + m.getTheiCount());
+            views.setTextViewText(R.id.muh_legend_line, "⭕ Valarpirai (Circled)    ▫ Theipirai (Plain)");
         } else {
             views.setTextViewText(R.id.muh_month_name, m.taName + " 2027");
             views.setTextViewText(R.id.muh_summary_line,
-                    "மொத்தம்: " + m.getTotal() + "  •  வளர்: " + m.getValarCount() + "  •  தேய்: " + m.getTheiCount());
-            views.setTextViewText(R.id.muh_legend_line, "🟡 வளர்பிறை    🔵 தேய்பிறை");
-            for (int i = 0; i < 7; i++) views.setTextViewText(DOW_IDS[i], DOW_TA[i]);
+                    "முகூர்த்தம்: " + m.getTotal() + "  •  வளர்: " + m.getValarCount() + "  •  தேய்: " + m.getTheiCount());
+            views.setTextViewText(R.id.muh_legend_line, "⭕ வளர்பிறை (ரவுண்ட்)    ▫ தேய்பிறை (சாதாரணம்)");
         }
-
         views.setViewVisibility(R.id.muh_legend_line, showLegend ? View.VISIBLE : View.GONE);
 
-        // Populate 7-column calendar grid for 2027 month
-        Calendar cal = Calendar.getInstance();
-        cal.set(2027, monthIndex, 1, 0, 0, 0);
-        int firstDow = cal.get(Calendar.DAY_OF_WEEK) - 1; // 0=Sun..6=Sat
-        int maxDays = cal.getActualMaximum(Calendar.DAY_OF_MONTH);
-        boolean needRow5 = (firstDow + maxDays) > 35;
-        views.setViewVisibility(ROW_IDS[5], needRow5 ? View.VISIBLE : View.GONE);
+        List<DayEntry> entries = getSortedEntries(monthIndex);
+        views.setViewVisibility(R.id.md_row_1, entries.size() > 3 ? View.VISIBLE : View.GONE);
 
-        for (int i = 0; i < 42; i++) {
-            int day = i - firstDow + 1;
-            if (day < 1 || day > maxDays) {
-                views.setTextViewText(CELL_IDS[i], "");
-                views.setInt(CELL_IDS[i], "setBackgroundResource", android.R.color.transparent);
-            } else {
-                views.setTextViewText(CELL_IDS[i], String.valueOf(day));
-                boolean isValar = containsDay(m.valarpiraiDays, day);
-                boolean isThei = containsDay(m.theipiraiDays, day);
+        for (int i = 0; i < 6; i++) {
+            if (i < entries.size()) {
+                DayEntry e = entries.get(i);
+                views.setViewVisibility(SLOT_IDS[i], View.VISIBLE);
+                views.setTextViewText(NUM_IDS[i], String.valueOf(e.day));
+                views.setTextViewText(DOW_IDS[i], en ? e.enDow : e.taDow);
 
-                if (isValar) {
-                    views.setInt(CELL_IDS[i], "setBackgroundResource", R.drawable.bg_cal_cell_muhurtham);
-                    views.setTextColor(CELL_IDS[i], Color.parseColor("#FEF08A"));
-                } else if (isThei) {
-                    views.setInt(CELL_IDS[i], "setBackgroundResource", R.drawable.bg_cal_cell_thei);
-                    views.setTextColor(CELL_IDS[i], Color.parseColor("#BAE6FD"));
+                if (e.isValarpirai) {
+                    // Circled golden ring for Valarpirai
+                    views.setInt(NUM_IDS[i], "setBackgroundResource", R.drawable.bg_muh_circle_valar);
+                    views.setTextColor(NUM_IDS[i], Color.parseColor("#FEF08A"));
+                    views.setTextColor(DOW_IDS[i], Color.parseColor("#FEF08A"));
                 } else {
-                    views.setInt(CELL_IDS[i], "setBackgroundResource", android.R.color.transparent);
-                    int col = i % 7;
-                    int color = col == 0 ? Color.parseColor("#FDA4AF") : Color.parseColor("#D9FFFFFF");
-                    views.setTextColor(CELL_IDS[i], color);
+                    // Uncircled plain style for Theipirai
+                    views.setInt(NUM_IDS[i], "setBackgroundResource", R.drawable.bg_muh_plain_thei);
+                    views.setTextColor(NUM_IDS[i], Color.parseColor("#F1F5F9"));
+                    views.setTextColor(DOW_IDS[i], Color.parseColor("#CBD5E1"));
                 }
+            } else {
+                views.setViewVisibility(SLOT_IDS[i], View.INVISIBLE);
             }
         }
 
@@ -154,7 +174,7 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
         );
         views.setOnClickPendingIntent(R.id.muh_btn_next, nextPending);
 
-        // Tap center -> open MainActivity directly on Month tab
+        // Tap center -> open MainActivity directly on Month tab (2nd Widget section)
         Intent launchIntent = new Intent(context, MainActivity.class);
         launchIntent.putExtra("open_tab", 1);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -165,13 +185,5 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
         views.setOnClickPendingIntent(R.id.muh_header_area, launchPending);
 
         manager.updateAppWidget(appWidgetId, views);
-    }
-
-    private static boolean containsDay(int[] arr, int target) {
-        if (arr == null) return false;
-        for (int v : arr) {
-            if (v == target) return true;
-        }
-        return false;
     }
 }
