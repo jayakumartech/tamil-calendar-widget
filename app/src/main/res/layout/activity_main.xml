@@ -56,7 +56,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="9dp"
             android:paddingBottom="4dp"
-            android:text="v6.1 ↻"
+            android:text="v6.2 ↻"
             android:textColor="#451A03"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -613,6 +613,23 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
+
+                <!-- Daily Morning Panchangam & Rasi Alert Card -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌅 தினசரி காலை Alert (Daily Notification)" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <CheckBox
+                        android:id="@+id/chk_daily_alert"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="தினமும் காலை நல்ல நேரம் + ராசி பலன் காட்டு"
+                        android:textColor="#1F2937"
+                        android:textSize="12sp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_alert_time" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_input_field" android:text="⏰ 7:00 AM" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="12sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_alert_test" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_button_primary" android:text="Test Alert" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <!-- Real Reminders Card -->
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card_highlight" android:orientation="vertical" android:padding="14dp">

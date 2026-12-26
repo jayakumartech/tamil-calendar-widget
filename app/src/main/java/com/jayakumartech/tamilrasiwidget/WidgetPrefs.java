@@ -40,6 +40,9 @@ public final class WidgetPrefs {
     private static final String KEY_MUH_LANGUAGE = "muh_widget_language";
     private static final String KEY_MUH_SHOW_LEGEND = "muh_widget_show_legend";
     private static final String KEY_IGNORED_UPDATE = "ignored_update_tag";
+    private static final String KEY_DAILY_ALERT_ENABLED = "daily_alert_enabled";
+    private static final String KEY_DAILY_ALERT_HOUR = "daily_alert_hour";
+    private static final String KEY_DAILY_ALERT_MIN = "daily_alert_min";
 
     private WidgetPrefs() {}
 
@@ -159,6 +162,29 @@ public final class WidgetPrefs {
 
     public static void setIgnoredUpdateTag(Context context, String tag) {
         prefs(context).edit().putString(KEY_IGNORED_UPDATE, tag == null ? "" : tag).commit();
+    }
+
+    public static boolean isDailyAlertEnabled(Context context) {
+        return prefs(context).getBoolean(KEY_DAILY_ALERT_ENABLED, false);
+    }
+
+    public static void setDailyAlertEnabled(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_DAILY_ALERT_ENABLED, enabled).commit();
+    }
+
+    public static int getDailyAlertHour(Context context) {
+        return prefs(context).getInt(KEY_DAILY_ALERT_HOUR, 7);
+    }
+
+    public static int getDailyAlertMinute(Context context) {
+        return prefs(context).getInt(KEY_DAILY_ALERT_MIN, 0);
+    }
+
+    public static void setDailyAlertTime(Context context, int hour, int minute) {
+        prefs(context).edit()
+                .putInt(KEY_DAILY_ALERT_HOUR, hour)
+                .putInt(KEY_DAILY_ALERT_MIN, minute)
+                .commit();
     }
 
     public static int getThemeBackgroundRes(String theme) {

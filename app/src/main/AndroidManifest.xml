@@ -60,5 +60,9 @@
             android:name=".ReminderReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".DailyAlertReceiver"
+            android:exported="false" />
+
     </application>
 </manifest>

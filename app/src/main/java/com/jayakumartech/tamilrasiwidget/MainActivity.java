@@ -87,6 +87,8 @@ public class MainActivity extends Activity {
     private String rasiPeriod = "daily";
 
     // Reminders & Tools tab views
+    private CheckBox chkDailyAlert;
+    private Button btnAlertTime;
     private EditText etReminderTitle;
     private Button btnRemDate, btnRemTime;
     private LinearLayout llRemindersList;
@@ -269,6 +271,8 @@ public class MainActivity extends Activity {
         btnRasiWeekly = findViewById(R.id.btn_rasi_weekly);
         btnRasiMonthly = findViewById(R.id.btn_rasi_monthly);
 
+        chkDailyAlert = findViewById(R.id.chk_daily_alert);
+        btnAlertTime = findViewById(R.id.btn_alert_time);
         etReminderTitle = findViewById(R.id.et_reminder_title);
         btnRemDate = findViewById(R.id.btn_rem_date);
         btnRemTime = findViewById(R.id.btn_rem_time);
@@ -637,6 +641,38 @@ public class MainActivity extends Activity {
     }
 
     private void setupRemindersSection() {
+        updateAlertTimeButton();
+        chkDailyAlert.setChecked(WidgetPrefs.isDailyAlertEnabled(this));
+        chkDailyAlert.setOnCheckedChangeListener((btn, checked) -> {
+            if (checked && Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 202);
+            }
+            WidgetPrefs.setDailyAlertEnabled(this, checked);
+            if (checked) {
+                DailyAlertReceiver.scheduleNext(this);
+                Toast.makeText(this, "🌅 காலை Alert ஆன் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
+            } else {
+                DailyAlertReceiver.cancel(this);
+                Toast.makeText(this, "காலை Alert ஆஃப் செய்யப்பட்டது.", Toast.LENGTH_SHORT).show();
+            }
+        });
+        btnAlertTime.setOnClickListener(v -> new TimePickerDialog(this, (p, h, min) -> {
+            WidgetPrefs.setDailyAlertTime(this, h, min);
+            updateAlertTimeButton();
+            if (WidgetPrefs.isDailyAlertEnabled(this)) {
+                DailyAlertReceiver.scheduleNext(this);
+            }
+        }, WidgetPrefs.getDailyAlertHour(this), WidgetPrefs.getDailyAlertMinute(this), false).show());
+        findViewById(R.id.btn_alert_test).setOnClickListener(v -> {
+            if (Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 203);
+            }
+            DailyAlertReceiver.showMorningNotification(this);
+            Toast.makeText(this, "Test notification அனுப்பப்பட்டது!", Toast.LENGTH_SHORT).show();
+        });
+
         updateReminderButtons();
 
         btnRemDate.setOnClickListener(v -> new DatePickerDialog(this, (p, y, m, d) -> {
@@ -671,6 +707,14 @@ public class MainActivity extends Activity {
             renderRemindersList();
             Toast.makeText(this, "🔔 ரிமைண்டர் சேவ் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
         });
+    }
+
+    private void updateAlertTimeButton() {
+        int h = WidgetPrefs.getDailyAlertHour(this);
+        int min = WidgetPrefs.getDailyAlertMinute(this);
+        String ampm = h >= 12 ? "PM" : "AM";
+        int h12 = h % 12 == 0 ? 12 : h % 12;
+        btnAlertTime.setText(String.format(Locale.US, "⏰ %d:%02d %s", h12, min, ampm));
     }
 
     private void updateReminderButtons() {
