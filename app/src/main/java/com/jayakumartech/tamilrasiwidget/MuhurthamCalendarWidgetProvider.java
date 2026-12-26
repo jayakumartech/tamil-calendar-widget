@@ -152,7 +152,7 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
                     views.setTextColor(DOW_IDS[i], Color.parseColor("#CBD5E1"));
                 }
             } else {
-                views.setViewVisibility(SLOT_IDS[i], View.INVISIBLE);
+                views.setViewVisibility(SLOT_IDS[i], View.GONE);
             }
         }
 

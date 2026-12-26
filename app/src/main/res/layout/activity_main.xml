@@ -56,7 +56,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="9dp"
             android:paddingBottom="4dp"
-            android:text="v6.0 ↻"
+            android:text="v6.1 ↻"
             android:textColor="#451A03"
             android:textSize="10sp"
             android:textStyle="bold" />

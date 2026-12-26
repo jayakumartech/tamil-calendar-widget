@@ -31,7 +31,11 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         if (ACTION_REFRESH.equals(action)
                 || Intent.ACTION_DATE_CHANGED.equals(action)
                 || Intent.ACTION_TIME_CHANGED.equals(action)
-                || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
+                || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+                || Intent.ACTION_POWER_CONNECTED.equals(action)
+                || Intent.ACTION_POWER_DISCONNECTED.equals(action)
+                || Intent.ACTION_BATTERY_LOW.equals(action)
+                || Intent.ACTION_BATTERY_OKAY.equals(action)) {
             updateAllWidgets(context);
         }
     }
@@ -53,17 +57,42 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
 
     public static int getBatteryPercent(Context context) {
         try {
+            BatteryManager bm = (BatteryManager) context.getSystemService(Context.BATTERY_SERVICE);
+            if (bm != null) {
+                int cap = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+                if (cap >= 0 && cap <= 100) {
+                    return cap;
+                }
+            }
+        } catch (Exception ignored) {}
+        try {
             IntentFilter filter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
             Intent status = context.getApplicationContext().registerReceiver(null, filter);
             if (status != null) {
                 int level = status.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
                 int scale = status.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
                 if (level >= 0 && scale > 0) {
-                    return Math.round((level * 100f) / scale);
+                    return (level * 100) / scale;
                 }
             }
         } catch (Exception ignored) {}
         return -1;
+    }
+
+    public static String getBatteryBadgeText(Context context) {
+        int pct = getBatteryPercent(context);
+        if (pct < 0) return "🔋 --";
+        boolean charging = false;
+        try {
+            IntentFilter filter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+            Intent status = context.getApplicationContext().registerReceiver(null, filter);
+            if (status != null) {
+                int st = status.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+                charging = (st == BatteryManager.BATTERY_STATUS_CHARGING
+                        || st == BatteryManager.BATTERY_STATUS_FULL);
+            }
+        } catch (Exception ignored) {}
+        return (charging ? "⚡ " : "🔋 ") + pct + "%";
     }
 
     public static void updateWidget(Context context, AppWidgetManager manager, int appWidgetId) {
@@ -92,8 +121,7 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         String shortNokku = dayInfo.nokkuNaal.replace(" நாள்", "");
         views.setTextViewText(R.id.widget_nokku_badge, shortNokku);
 
-        int batt = getBatteryPercent(context);
-        views.setTextViewText(R.id.widget_battery_badge, batt >= 0 ? ("🔋 " + batt + "%") : "🔋 --");
+        views.setTextViewText(R.id.widget_battery_badge, getBatteryBadgeText(context));
 
         if (en) {
             views.setTextViewText(R.id.widget_nalla_neram, "Good: " + dayInfo.nallaNeram);
@@ -145,6 +173,7 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
         views.setOnClickPendingIntent(R.id.widget_cal_leaf, refreshPending);
+        views.setOnClickPendingIntent(R.id.widget_battery_badge, refreshPending);
 
         manager.updateAppWidget(appWidgetId, views);
     }

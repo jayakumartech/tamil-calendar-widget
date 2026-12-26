@@ -478,7 +478,7 @@ public class MainActivity extends Activity {
                     muhPreviewDows[i].setTextColor(Color.parseColor("#CBD5E1"));
                 }
             } else {
-                muhPreviewSlots[i].setVisibility(View.INVISIBLE);
+                muhPreviewSlots[i].setVisibility(View.GONE);
             }
         }
     }
@@ -961,7 +961,6 @@ public class MainActivity extends Activity {
 
         PanchangamData.DayInfo dayInfo = PanchangamData.getDayInfo(cal);
         String shortNokku = dayInfo.nokkuNaal.replace(" நாள்", "");
-        int batt = TamilRasiWidgetProvider.getBatteryPercent(this);
         String effectiveTheme = WidgetPrefs.getEffectiveTheme(this);
 
         // Daily tear-sheet hero
@@ -981,7 +980,7 @@ public class MainActivity extends Activity {
         previewCalMonth.setText(monthName);
         previewCalDay.setText(String.format(Locale.US, "%02d", dayNum));
         previewNokkuBadge.setText(shortNokku);
-        previewBatteryBadge.setText(batt >= 0 ? ("🔋 " + batt + "%") : "🔋 --");
+        previewBatteryBadge.setText(TamilRasiWidgetProvider.getBatteryBadgeText(this));
 
         if (en) {
             previewNallaNeram.setText("Good: " + dayInfo.nallaNeram);
