@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
     private View panelToday, panelMonth, panelViratham, panelRasi, panelTools;
     private Button tabToday, tabMonth, tabViratham, tabRasi, tabTools;
 
-    // Live widget preview views
+    // Live 1st widget preview views
     private View previewRoot;
     private TextClock previewClock, previewPeriod;
     private TextView previewDateLine, previewCalMonth, previewCalDay;
@@ -47,15 +47,19 @@ public class MainActivity extends Activity {
     private EditText etUserNote;
     private CheckBox chkAutoNight, chkUse24h;
 
-    private Button btnThemeRoyal, btnThemeSunset, btnThemeOcean, btnThemeGlass, btnThemeGold;
+    // Main widget 8 theme buttons & language
+    private Button[] mainThemeButtons;
     private Button btnLangTa, btnLangEn;
 
-    // Month tab views
+    // Month tab & 2nd widget independent controls
     private TextView tvCalTitle, tvSelectedDayTitle, tvSelectedDayDetails, tvMuh2027Summary;
-    private LinearLayout llCalendarGrid, llMuh2027Months;
+    private LinearLayout llCalendarGrid;
+    private Button[] muhThemeButtons;
+    private CheckBox chkMuhLegend;
+    private Button btnMuhLangTa, btnMuhLangEn;
     private int calYear = 2027;
-    private int calMonth = 0; // 0 = Jan
-    private int selectedDay = 1;
+    private int calMonth = 0;
+    private int selectedDay = 15;
 
     // Viratham tab views
     private TextView tvNextFestival, tvUpcomingMuhurthams;
@@ -75,6 +79,7 @@ public class MainActivity extends Activity {
 
     private String selectedRasiKey;
     private String selectedTheme;
+    private String selectedMuhTheme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,20 +88,21 @@ public class MainActivity extends Activity {
 
         selectedRasiKey = WidgetPrefs.getDefaultRasi(this);
         selectedTheme = WidgetPrefs.getTheme(this);
+        selectedMuhTheme = WidgetPrefs.getMuhTheme(this);
 
         Calendar now = Calendar.getInstance();
-        calYear = now.get(Calendar.YEAR) == 2027 ? 2027 : 2027;
+        calYear = 2027;
         calMonth = now.get(Calendar.YEAR) == 2027 ? now.get(Calendar.MONTH) : 0;
-        selectedDay = now.get(Calendar.YEAR) == 2027 ? now.get(Calendar.DAY_OF_MONTH) : 15;
+        selectedDay = now.get(Calendar.YEAR) == 2027 ? now.get(Calendar.DAY_OF_MONTH) : 18;
 
         bindViews();
         setupTabs();
         setupRasiSpinner();
-        setupThemeButtons();
+        setupMainWidgetSettings();
         setupNoteBox();
         setupAddWidgetButton();
         setupMonthlyCalendar();
-        setupMuhurtham2027Card();
+        setupSecondWidgetSettings();
         setupVirathamFilters();
         setupRasiFilters();
         setupToolsTab();
@@ -105,6 +111,9 @@ public class MainActivity extends Activity {
         renderCalendarGrid();
         renderEventsList();
         renderAllRasis();
+
+        int openTab = getIntent().getIntExtra("open_tab", 0);
+        showTab(Math.max(0, Math.min(4, openTab)));
     }
 
     private void bindViews() {
@@ -156,11 +165,16 @@ public class MainActivity extends Activity {
         chkAutoNight = findViewById(R.id.chk_auto_night);
         chkUse24h = findViewById(R.id.chk_use_24h);
 
-        btnThemeRoyal = findViewById(R.id.btn_theme_royal);
-        btnThemeSunset = findViewById(R.id.btn_theme_sunset);
-        btnThemeOcean = findViewById(R.id.btn_theme_ocean);
-        btnThemeGlass = findViewById(R.id.btn_theme_glass);
-        btnThemeGold = findViewById(R.id.btn_theme_gold);
+        mainThemeButtons = new Button[]{
+            findViewById(R.id.btn_theme_royal),
+            findViewById(R.id.btn_theme_sunset),
+            findViewById(R.id.btn_theme_ocean),
+            findViewById(R.id.btn_theme_emerald),
+            findViewById(R.id.btn_theme_crimson),
+            findViewById(R.id.btn_theme_midnight),
+            findViewById(R.id.btn_theme_glass),
+            findViewById(R.id.btn_theme_gold)
+        };
         btnLangTa = findViewById(R.id.btn_lang_ta);
         btnLangEn = findViewById(R.id.btn_lang_en);
 
@@ -169,7 +183,20 @@ public class MainActivity extends Activity {
         tvSelectedDayDetails = findViewById(R.id.tv_selected_day_details);
         tvMuh2027Summary = findViewById(R.id.tv_muh_2027_summary);
         llCalendarGrid = findViewById(R.id.ll_calendar_grid);
-        llMuh2027Months = findViewById(R.id.ll_muh_2027_months);
+
+        muhThemeButtons = new Button[]{
+            findViewById(R.id.btn_muh_royal),
+            findViewById(R.id.btn_muh_sunset),
+            findViewById(R.id.btn_muh_ocean),
+            findViewById(R.id.btn_muh_emerald),
+            findViewById(R.id.btn_muh_crimson),
+            findViewById(R.id.btn_muh_midnight),
+            findViewById(R.id.btn_muh_glass),
+            findViewById(R.id.btn_muh_gold)
+        };
+        chkMuhLegend = findViewById(R.id.chk_muh_legend);
+        btnMuhLangTa = findViewById(R.id.btn_muh_lang_ta);
+        btnMuhLangEn = findViewById(R.id.btn_muh_lang_en);
 
         tvNextFestival = findViewById(R.id.tv_next_festival);
         tvUpcomingMuhurthams = findViewById(R.id.tv_upcoming_muhurthams);
@@ -198,7 +225,6 @@ public class MainActivity extends Activity {
         tabViratham.setOnClickListener(v -> showTab(2));
         tabRasi.setOnClickListener(v -> showTab(3));
         tabTools.setOnClickListener(v -> showTab(4));
-        showTab(0);
     }
 
     private void showTab(int index) {
@@ -217,24 +243,117 @@ public class MainActivity extends Activity {
         if (mainScroll != null) mainScroll.scrollTo(0, 0);
     }
 
+    private void setupMainWidgetSettings() {
+        for (int i = 0; i < WidgetPrefs.ALL_THEME_KEYS.length; i++) {
+            final String key = WidgetPrefs.ALL_THEME_KEYS[i];
+            final String label = mainThemeButtons[i].getText().toString();
+            mainThemeButtons[i].setOnClickListener(v -> {
+                selectedTheme = key;
+                // setTheme() commits synchronously AND disables auto-night override so widget updates immediately!
+                WidgetPrefs.setTheme(this, key);
+                chkAutoNight.setChecked(false);
+                renderPreview();
+                TamilRasiWidgetProvider.updateAllWidgets(this);
+                Toast.makeText(this, "Main Widget: " + label + " அப்டேட் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        chkAutoNight.setChecked(WidgetPrefs.isAutoNightMode(this));
+        chkAutoNight.setOnCheckedChangeListener((btn, checked) -> {
+            WidgetPrefs.setAutoNightMode(this, checked);
+            renderPreview();
+            TamilRasiWidgetProvider.updateAllWidgets(this);
+        });
+
+        chkUse24h.setChecked(WidgetPrefs.isUse24Hour(this));
+        chkUse24h.setOnCheckedChangeListener((btn, checked) -> {
+            WidgetPrefs.setUse24Hour(this, checked);
+            renderPreview();
+            TamilRasiWidgetProvider.updateAllWidgets(this);
+        });
+
+        btnLangTa.setOnClickListener(v -> {
+            WidgetPrefs.setLanguage(this, WidgetPrefs.LANG_TA);
+            renderPreview();
+            TamilRasiWidgetProvider.updateAllWidgets(this);
+        });
+        btnLangEn.setOnClickListener(v -> {
+            WidgetPrefs.setLanguage(this, WidgetPrefs.LANG_EN);
+            renderPreview();
+            TamilRasiWidgetProvider.updateAllWidgets(this);
+        });
+    }
+
+    private void setupSecondWidgetSettings() {
+        tvMuh2027Summary.setText("2027 மொத்தம்: " + Muhurtham2027Data.getTotalYearCount()
+                + "  •  🟡 வளர்பிறை: " + Muhurtham2027Data.getTotalValarCount()
+                + "  •  🔵 தேய்பிறை: " + Muhurtham2027Data.getTotalTheiCount());
+
+        for (int i = 0; i < WidgetPrefs.ALL_THEME_KEYS.length; i++) {
+            final String key = WidgetPrefs.ALL_THEME_KEYS[i];
+            final String label = muhThemeButtons[i].getText().toString();
+            muhThemeButtons[i].setOnClickListener(v -> {
+                selectedMuhTheme = key;
+                WidgetPrefs.setMuhTheme(this, key);
+                updateMuhThemeAlpha();
+                MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
+                Toast.makeText(this, "2nd Widget: " + label + " அப்டேட் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        chkMuhLegend.setChecked(WidgetPrefs.isMuhShowLegend(this));
+        chkMuhLegend.setOnCheckedChangeListener((btn, checked) -> {
+            WidgetPrefs.setMuhShowLegend(this, checked);
+            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
+        });
+
+        btnMuhLangTa.setOnClickListener(v -> {
+            WidgetPrefs.setMuhLanguage(this, WidgetPrefs.LANG_TA);
+            updateMuhLangAlpha();
+            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
+        });
+        btnMuhLangEn.setOnClickListener(v -> {
+            WidgetPrefs.setMuhLanguage(this, WidgetPrefs.LANG_EN);
+            updateMuhLangAlpha();
+            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
+        });
+
+        findViewById(R.id.btn_add_muh_widget).setOnClickListener(v -> {
+            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
+            AppWidgetManager manager = AppWidgetManager.getInstance(this);
+            ComponentName provider = new ComponentName(this, MuhurthamCalendarWidgetProvider.class);
+            if (manager.isRequestPinAppWidgetSupported()) {
+                manager.requestPinAppWidget(provider, null, null);
+            } else {
+                Toast.makeText(this, "Widgets-ல '2027 சுபமுகூர்த்த கேலண்டர்' சேருங்க!", Toast.LENGTH_LONG).show();
+            }
+        });
+
+        updateMuhThemeAlpha();
+        updateMuhLangAlpha();
+    }
+
+    private void updateMuhThemeAlpha() {
+        for (int i = 0; i < WidgetPrefs.ALL_THEME_KEYS.length; i++) {
+            boolean active = WidgetPrefs.ALL_THEME_KEYS[i].equals(selectedMuhTheme);
+            muhThemeButtons[i].setAlpha(active ? 1.0f : 0.45f);
+        }
+    }
+
+    private void updateMuhLangAlpha() {
+        boolean en = WidgetPrefs.isMuhEnglish(this);
+        btnMuhLangTa.setAlpha(en ? 0.5f : 1.0f);
+        btnMuhLangEn.setAlpha(en ? 1.0f : 0.5f);
+    }
+
     private void setupMonthlyCalendar() {
         findViewById(R.id.btn_cal_prev).setOnClickListener(v -> {
-            if (calMonth == 0) {
-                calMonth = 11;
-                if (calYear > 2026) calYear--;
-            } else {
-                calMonth--;
-            }
+            calMonth = (calMonth + 11) % 12;
             selectedDay = 1;
             renderCalendarGrid();
         });
         findViewById(R.id.btn_cal_next).setOnClickListener(v -> {
-            if (calMonth == 11) {
-                calMonth = 0;
-                if (calYear < 2027) calYear++;
-            } else {
-                calMonth++;
-            }
+            calMonth = (calMonth + 1) % 12;
             selectedDay = 1;
             renderCalendarGrid();
         });
@@ -249,7 +368,7 @@ public class MainActivity extends Activity {
         c.set(calYear, calMonth, 1, 0, 0, 0);
         c.set(Calendar.MILLISECOND, 0);
 
-        int firstDow = c.get(Calendar.DAY_OF_WEEK) - 1; // 0=Sun..6=Sat
+        int firstDow = c.get(Calendar.DAY_OF_WEEK) - 1;
         int maxDays = c.getActualMaximum(Calendar.DAY_OF_MONTH);
         if (selectedDay > maxDays) selectedDay = maxDays;
 
@@ -258,15 +377,13 @@ public class MainActivity extends Activity {
             LinearLayout rowLayout = new LinearLayout(this);
             rowLayout.setOrientation(LinearLayout.HORIZONTAL);
             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-            );
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             rlp.setMargins(0, 0, 0, 6);
             rowLayout.setLayoutParams(rlp);
 
             for (int col = 0; col < 7; col++) {
                 TextView cell = new TextView(this);
-                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, dp(42), 1f);
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, dp(40), 1f);
                 clp.setMargins(3, 0, 3, 0);
                 cell.setLayoutParams(clp);
                 cell.setGravity(Gravity.CENTER);
@@ -276,25 +393,21 @@ public class MainActivity extends Activity {
                     cell.setText("");
                 } else {
                     final int d = dayCounter;
-                    Calendar dayCal = (Calendar) c.clone();
-                    dayCal.set(Calendar.DAY_OF_MONTH, d);
-
-                    boolean isMuh = FestivalData.isMuhurthamDay(calYear, calMonth, d);
+                    boolean isValar = containsDay(mInfo.valarpiraiDays, d);
+                    boolean isThei = containsDay(mInfo.theipiraiDays, d);
                     FestivalData.EventItem fest = FestivalData.getFestivalForDate(calYear, calMonth, d);
-                    boolean isPournami = FestivalData.isPournamiDay(dayCal);
-                    boolean isAmavasai = FestivalData.isAmavasaiDay(dayCal);
                     boolean isSelected = (d == selectedDay);
 
-                    String mark = isMuh ? "•" : (fest != null ? "★" : (isPournami ? "○" : (isAmavasai ? "●" : "")));
-                    cell.setText(mark.isEmpty() ? String.valueOf(d) : (d + "\n" + mark));
-                    cell.setLineSpacing(-4f, 1.0f);
-
+                    cell.setText(String.valueOf(d));
                     if (isSelected) {
                         cell.setBackgroundResource(R.drawable.bg_cal_cell_selected);
                         cell.setTextColor(Color.WHITE);
-                    } else if (isMuh) {
+                    } else if (isValar) {
                         cell.setBackgroundResource(R.drawable.bg_cal_cell_muhurtham);
-                        cell.setTextColor(Color.parseColor("#FDE68A"));
+                        cell.setTextColor(Color.parseColor("#FEF08A"));
+                    } else if (isThei) {
+                        cell.setBackgroundResource(R.drawable.bg_cal_cell_thei);
+                        cell.setTextColor(Color.parseColor("#BAE6FD"));
                     } else if (fest != null) {
                         cell.setBackgroundResource(R.drawable.bg_cal_cell_festival);
                         cell.setTextColor(Color.parseColor("#FBCFE8"));
@@ -318,26 +431,26 @@ public class MainActivity extends Activity {
     }
 
     private void renderSelectedDayDetails() {
+        Muhurtham2027Data.MonthInfo mInfo = Muhurtham2027Data.getMonth(calMonth);
         Calendar sel = Calendar.getInstance();
         sel.set(calYear, calMonth, selectedDay, 0, 0, 0);
         sel.set(Calendar.MILLISECOND, 0);
 
         PanchangamData.DayInfo info = PanchangamData.getDayInfo(sel);
         FestivalData.EventItem fest = FestivalData.getFestivalForDate(calYear, calMonth, selectedDay);
-        boolean isMuh = FestivalData.isMuhurthamDay(calYear, calMonth, selectedDay);
+        boolean isValar = containsDay(mInfo.valarpiraiDays, selectedDay);
+        boolean isThei = containsDay(mInfo.theipiraiDays, selectedDay);
 
-        tvSelectedDayTitle.setText(selectedDay + " " + RasiData.getTamilMonthShort(sel) + " " + calYear
+        tvSelectedDayTitle.setText(selectedDay + " " + mInfo.taName + " " + calYear
                 + " • " + RasiData.getTamilDayShort(sel) + " (" + info.tamilMonthDate + ")");
 
         StringBuilder sb = new StringBuilder();
         sb.append("பட்சம்: ").append(info.paksham).append("  •  ").append(info.nokkuNaal).append("\n");
         sb.append("நல்ல நேரம்: ").append(info.nallaNeram).append("  •  ராகு: ").append(info.kettaNeram).append("\n");
-        sb.append("கௌரி: காலை ").append(info.gowriMorning).append(" • மாலை ").append(info.gowriEvening).append("\n");
-        sb.append("எமகண்டம்: ").append(info.yamagandam).append("  •  குளிகை: ").append(info.guligai);
-        if (isMuh) sb.append("\n🟡 இன்று சுபமுகூர்த்த நாள்!");
+        sb.append("கௌரி: காலை ").append(info.gowriMorning).append(" • மாலை ").append(info.gowriEvening);
+        if (isValar) sb.append("\n🟡 வளர்பிறை சுபமுகூர்த்த நாள்!");
+        if (isThei) sb.append("\n🔵 தேய்பிறை சுபமுகூர்த்த நாள்!");
         if (fest != null) sb.append("\n").append(fest.icon).append(" ").append(fest.title);
-        if (FestivalData.isPournamiDay(sel)) sb.append("\n🌕 பௌர்ணமி");
-        if (FestivalData.isAmavasaiDay(sel)) sb.append("\n🌑 அமாவாசை");
         tvSelectedDayDetails.setText(sb.toString());
     }
 
@@ -400,7 +513,6 @@ public class MainActivity extends Activity {
             row.setLineSpacing(4f, 1.0f);
             row.setPadding(24, 16, 24, 16);
             row.setBackgroundResource(R.drawable.bg_row_item);
-
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.setMargins(0, 0, 0, 8);
@@ -475,9 +587,7 @@ public class MainActivity extends Activity {
     private void updateDateDiff() {
         long ms = Math.abs(diffDate2.getTimeInMillis() - diffDate1.getTimeInMillis());
         long days = Math.round(ms / 86400000.0);
-        long weeks = days / 7;
-        long remDays = days % 7;
-        tvDiffResult.setText("வித்தியாசம்: " + days + " நாட்கள் (" + weeks + " வாரம், " + remDays + " நாள்)");
+        tvDiffResult.setText("வித்தியாசம்: " + days + " நாட்கள் (" + (days / 7) + " வாரம், " + (days % 7) + " நாள்)");
     }
 
     private void setupRasiSpinner() {
@@ -499,7 +609,7 @@ public class MainActivity extends Activity {
             public View getView(int position, View convertView, ViewGroup parent) {
                 TextView tv = (TextView) super.getView(position, convertView, parent);
                 tv.setTextColor(Color.WHITE);
-                tv.setTextSize(15f);
+                tv.setTextSize(14f);
                 return tv;
             }
 
@@ -508,8 +618,8 @@ public class MainActivity extends Activity {
                 TextView tv = (TextView) super.getDropDownView(position, convertView, parent);
                 tv.setTextColor(Color.WHITE);
                 tv.setBackgroundColor(Color.parseColor("#1E1B4B"));
-                tv.setPadding(32, 30, 32, 30);
-                tv.setTextSize(16f);
+                tv.setPadding(32, 28, 32, 28);
+                tv.setTextSize(15f);
                 return tv;
             }
         };
@@ -530,42 +640,6 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void setupThemeButtons() {
-        btnThemeRoyal.setOnClickListener(v -> applyTheme(WidgetPrefs.THEME_ROYAL));
-        btnThemeSunset.setOnClickListener(v -> applyTheme(WidgetPrefs.THEME_SUNSET));
-        btnThemeOcean.setOnClickListener(v -> applyTheme(WidgetPrefs.THEME_OCEAN));
-        btnThemeGlass.setOnClickListener(v -> applyTheme(WidgetPrefs.THEME_GLASS));
-        btnThemeGold.setOnClickListener(v -> applyTheme(WidgetPrefs.THEME_GOLD));
-
-        chkAutoNight.setChecked(WidgetPrefs.isAutoNightMode(this));
-        chkAutoNight.setOnCheckedChangeListener((btn, checked) -> {
-            WidgetPrefs.setAutoNightMode(this, checked);
-            renderPreview();
-            TamilRasiWidgetProvider.updateAllWidgets(this);
-            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
-        });
-
-        chkUse24h.setChecked(WidgetPrefs.isUse24Hour(this));
-        chkUse24h.setOnCheckedChangeListener((btn, checked) -> {
-            WidgetPrefs.setUse24Hour(this, checked);
-            renderPreview();
-            TamilRasiWidgetProvider.updateAllWidgets(this);
-        });
-
-        btnLangTa.setOnClickListener(v -> {
-            WidgetPrefs.setLanguage(this, WidgetPrefs.LANG_TA);
-            renderPreview();
-            TamilRasiWidgetProvider.updateAllWidgets(this);
-            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
-        });
-        btnLangEn.setOnClickListener(v -> {
-            WidgetPrefs.setLanguage(this, WidgetPrefs.LANG_EN);
-            renderPreview();
-            TamilRasiWidgetProvider.updateAllWidgets(this);
-            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
-        });
-    }
-
     private void setupNoteBox() {
         etUserNote.setText(WidgetPrefs.getUserNote(this));
         findViewById(R.id.btn_save_note).setOnClickListener(v -> {
@@ -574,18 +648,9 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void applyTheme(String theme) {
-        selectedTheme = theme;
-        WidgetPrefs.setTheme(this, theme);
-        renderPreview();
-        TamilRasiWidgetProvider.updateAllWidgets(this);
-        MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
-    }
-
     private void setupAddWidgetButton() {
         findViewById(R.id.btn_add_widget).setOnClickListener(v -> {
             WidgetPrefs.setDefaultRasi(this, selectedRasiKey);
-            WidgetPrefs.setTheme(this, selectedTheme);
             TamilRasiWidgetProvider.updateAllWidgets(this);
             AppWidgetManager manager = AppWidgetManager.getInstance(this);
             ComponentName provider = new ComponentName(this, TamilRasiWidgetProvider.class);
@@ -595,49 +660,6 @@ public class MainActivity extends Activity {
                 Toast.makeText(this, "ஹோம் ஸ்கிரீனை நீண்ட நேரம் அழுத்தி Widgets-ல சேருங்க.", Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    private void setupMuhurtham2027Card() {
-        tvMuh2027Summary.setText("2027 மொத்தம்: " + Muhurtham2027Data.getTotalYearCount()
-                + " நாட்கள்  •  🌕 வளர்: " + Muhurtham2027Data.getTotalValarCount()
-                + "  •  🌑 தேய்: " + Muhurtham2027Data.getTotalTheiCount());
-
-        findViewById(R.id.btn_add_muh_widget).setOnClickListener(v -> {
-            MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
-            AppWidgetManager manager = AppWidgetManager.getInstance(this);
-            ComponentName provider = new ComponentName(this, MuhurthamCalendarWidgetProvider.class);
-            if (manager.isRequestPinAppWidgetSupported()) {
-                manager.requestPinAppWidget(provider, null, null);
-            } else {
-                Toast.makeText(this, "Widgets-ல '2027 சுபமுகூர்த்த கேலண்டர்' சேருங்க!", Toast.LENGTH_LONG).show();
-            }
-        });
-
-        llMuh2027Months.removeAllViews();
-        for (Muhurtham2027Data.MonthInfo m : Muhurtham2027Data.MONTHS_2027) {
-            TextView row = new TextView(this);
-            row.setText(m.taName + " 2027 — மொத்தம்: " + m.getTotal()
-                    + " (வளர்: " + m.getValarCount() + ", தேய்: " + m.getTheiCount() + ")\n"
-                    + "🌕 வளர்பிறை: " + m.formatDays(m.valarpiraiDays)
-                    + "   •   🌑 தேய்பிறை: " + m.formatDays(m.theipiraiDays));
-            row.setTextColor(Color.parseColor("#E2E8F0"));
-            row.setTextSize(11.5f);
-            row.setLineSpacing(4f, 1.0f);
-            row.setPadding(24, 14, 24, 14);
-            row.setBackgroundResource(R.drawable.bg_row_item);
-
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(0, 0, 0, 7);
-            row.setLayoutParams(lp);
-            final int targetMonth = m.monthIndex;
-            row.setOnClickListener(v -> {
-                WidgetPrefs.setMuhurthamMonth(this, targetMonth);
-                MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
-                Toast.makeText(this, m.taName + " 2027 விட்ஜெட்ல செட் ஆயிடுச்சு!", Toast.LENGTH_SHORT).show();
-            });
-            llMuh2027Months.addView(row);
-        }
     }
 
     private void renderPreview() {
@@ -713,13 +735,20 @@ public class MainActivity extends Activity {
 
         tvLuckyInfo.setText("அதிர்ஷ்ட நிறம்: " + rasi.luckyColor + " • அதிர்ஷ்ட எண்: " + luckyNum);
 
-        btnThemeRoyal.setAlpha(WidgetPrefs.THEME_ROYAL.equals(selectedTheme) ? 1.0f : 0.55f);
-        btnThemeSunset.setAlpha(WidgetPrefs.THEME_SUNSET.equals(selectedTheme) ? 1.0f : 0.55f);
-        btnThemeOcean.setAlpha(WidgetPrefs.THEME_OCEAN.equals(selectedTheme) ? 1.0f : 0.55f);
-        btnThemeGlass.setAlpha(WidgetPrefs.THEME_GLASS.equals(selectedTheme) ? 1.0f : 0.55f);
-        btnThemeGold.setAlpha(WidgetPrefs.THEME_GOLD.equals(selectedTheme) ? 1.0f : 0.55f);
+        for (int i = 0; i < WidgetPrefs.ALL_THEME_KEYS.length; i++) {
+            boolean active = WidgetPrefs.ALL_THEME_KEYS[i].equals(selectedTheme);
+            mainThemeButtons[i].setAlpha(active ? 1.0f : 0.45f);
+        }
         btnLangTa.setAlpha(en ? 0.5f : 1.0f);
         btnLangEn.setAlpha(en ? 1.0f : 0.5f);
+    }
+
+    private static boolean containsDay(int[] arr, int target) {
+        if (arr == null) return false;
+        for (int v : arr) {
+            if (v == target) return true;
+        }
+        return false;
     }
 
     private int dp(int value) {

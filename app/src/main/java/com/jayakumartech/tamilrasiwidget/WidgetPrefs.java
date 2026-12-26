@@ -12,54 +12,72 @@ public final class WidgetPrefs {
     public static final String THEME_OCEAN = "ocean";
     public static final String THEME_GLASS = "glass";
     public static final String THEME_GOLD = "gold";
+    public static final String THEME_EMERALD = "emerald";
+    public static final String THEME_CRIMSON = "crimson";
+    public static final String THEME_MIDNIGHT = "midnight";
+
+    public static final String[] ALL_THEME_KEYS = {
+        THEME_ROYAL, THEME_SUNSET, THEME_OCEAN, THEME_EMERALD,
+        THEME_CRIMSON, THEME_MIDNIGHT, THEME_GLASS, THEME_GOLD
+    };
 
     public static final String LANG_TA = "ta";
     public static final String LANG_EN = "en";
 
     private static final String PREFS_NAME = "tamil_rasi_widget_prefs";
+
+    // Main Widget (1st widget) prefs
     private static final String KEY_DEFAULT_RASI = "default_rasi";
     private static final String KEY_THEME = "widget_theme";
     private static final String KEY_AUTO_NIGHT = "auto_night_mode";
     private static final String KEY_USER_NOTE = "user_note";
     private static final String KEY_LANGUAGE = "app_language";
     private static final String KEY_USE_24H = "use_24h_clock";
+
+    // Secondary Widget (2027 Suba Muhurtham Calendar widget) independent prefs
     private static final String KEY_MUHURTHAM_MONTH = "muhurtham_2027_month";
+    private static final String KEY_MUH_THEME = "muh_widget_theme";
+    private static final String KEY_MUH_LANGUAGE = "muh_widget_language";
+    private static final String KEY_MUH_SHOW_LEGEND = "muh_widget_show_legend";
 
     private WidgetPrefs() {}
 
+    private static SharedPreferences prefs(Context context) {
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+    }
+
+    // ---------- Main Widget ----------
     public static String getDefaultRasi(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getString(KEY_DEFAULT_RASI, "mesham");
+        return prefs(context).getString(KEY_DEFAULT_RASI, "mesham");
     }
 
     public static void setDefaultRasi(Context context, String rasiKey) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().putString(KEY_DEFAULT_RASI, rasiKey).apply();
+        prefs(context).edit().putString(KEY_DEFAULT_RASI, rasiKey).commit();
     }
 
     public static String getTheme(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getString(KEY_THEME, THEME_ROYAL);
+        return prefs(context).getString(KEY_THEME, THEME_ROYAL);
     }
 
     public static void setTheme(Context context, String theme) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().putString(KEY_THEME, theme).apply();
+        // Use commit() so home screen widget immediately reads the new theme synchronously.
+        // Also disable auto-night override when the user explicitly picks a color.
+        prefs(context).edit()
+                .putString(KEY_THEME, theme)
+                .putBoolean(KEY_AUTO_NIGHT, false)
+                .commit();
     }
 
     public static boolean isAutoNightMode(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getBoolean(KEY_AUTO_NIGHT, false);
+        return prefs(context).getBoolean(KEY_AUTO_NIGHT, false);
     }
 
     public static void setAutoNightMode(Context context, boolean enabled) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().putBoolean(KEY_AUTO_NIGHT, enabled).apply();
+        prefs(context).edit().putBoolean(KEY_AUTO_NIGHT, enabled).commit();
     }
 
     public static String getLanguage(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getString(KEY_LANGUAGE, LANG_TA);
+        return prefs(context).getString(KEY_LANGUAGE, LANG_TA);
     }
 
     public static boolean isEnglish(Context context) {
@@ -67,39 +85,23 @@ public final class WidgetPrefs {
     }
 
     public static void setLanguage(Context context, String lang) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().putString(KEY_LANGUAGE, LANG_EN.equals(lang) ? LANG_EN : LANG_TA).apply();
+        prefs(context).edit().putString(KEY_LANGUAGE, LANG_EN.equals(lang) ? LANG_EN : LANG_TA).commit();
     }
 
     public static boolean isUse24Hour(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getBoolean(KEY_USE_24H, false);
+        return prefs(context).getBoolean(KEY_USE_24H, false);
     }
 
     public static void setUse24Hour(Context context, boolean use24h) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().putBoolean(KEY_USE_24H, use24h).apply();
+        prefs(context).edit().putBoolean(KEY_USE_24H, use24h).commit();
     }
 
     public static String getUserNote(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getString(KEY_USER_NOTE, "");
+        return prefs(context).getString(KEY_USER_NOTE, "");
     }
 
     public static void setUserNote(Context context, String note) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().putString(KEY_USER_NOTE, note == null ? "" : note.trim()).apply();
-    }
-
-    public static int getMuhurthamMonth(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getInt(KEY_MUHURTHAM_MONTH, Muhurtham2027Data.getDefaultMonthIndex());
-    }
-
-    public static void setMuhurthamMonth(Context context, int monthIndex) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        int safe = ((monthIndex % 12) + 12) % 12;
-        prefs.edit().putInt(KEY_MUHURTHAM_MONTH, safe).apply();
+        prefs(context).edit().putString(KEY_USER_NOTE, note == null ? "" : note.trim()).commit();
     }
 
     public static String getEffectiveTheme(Context context) {
@@ -112,19 +114,52 @@ public final class WidgetPrefs {
         return getTheme(context);
     }
 
+    // ---------- Secondary Widget (2027 Suba Muhurtham Calendar) ----------
+    public static int getMuhurthamMonth(Context context) {
+        return prefs(context).getInt(KEY_MUHURTHAM_MONTH, Muhurtham2027Data.getDefaultMonthIndex());
+    }
+
+    public static void setMuhurthamMonth(Context context, int monthIndex) {
+        int safe = ((monthIndex % 12) + 12) % 12;
+        prefs(context).edit().putInt(KEY_MUHURTHAM_MONTH, safe).commit();
+    }
+
+    public static String getMuhTheme(Context context) {
+        return prefs(context).getString(KEY_MUH_THEME, THEME_MIDNIGHT);
+    }
+
+    public static void setMuhTheme(Context context, String theme) {
+        prefs(context).edit().putString(KEY_MUH_THEME, theme).commit();
+    }
+
+    public static String getMuhLanguage(Context context) {
+        return prefs(context).getString(KEY_MUH_LANGUAGE, LANG_TA);
+    }
+
+    public static boolean isMuhEnglish(Context context) {
+        return LANG_EN.equals(getMuhLanguage(context));
+    }
+
+    public static void setMuhLanguage(Context context, String lang) {
+        prefs(context).edit().putString(KEY_MUH_LANGUAGE, LANG_EN.equals(lang) ? LANG_EN : LANG_TA).commit();
+    }
+
+    public static boolean isMuhShowLegend(Context context) {
+        return prefs(context).getBoolean(KEY_MUH_SHOW_LEGEND, true);
+    }
+
+    public static void setMuhShowLegend(Context context, boolean show) {
+        prefs(context).edit().putBoolean(KEY_MUH_SHOW_LEGEND, show).commit();
+    }
+
     public static int getThemeBackgroundRes(String theme) {
-        if (THEME_SUNSET.equals(theme)) {
-            return R.drawable.bg_widget_sunset;
-        }
-        if (THEME_OCEAN.equals(theme)) {
-            return R.drawable.bg_widget_ocean;
-        }
-        if (THEME_GLASS.equals(theme)) {
-            return R.drawable.bg_widget_glass;
-        }
-        if (THEME_GOLD.equals(theme)) {
-            return R.drawable.bg_widget_gold;
-        }
+        if (THEME_SUNSET.equals(theme)) return R.drawable.bg_widget_sunset;
+        if (THEME_OCEAN.equals(theme)) return R.drawable.bg_widget_ocean;
+        if (THEME_GLASS.equals(theme)) return R.drawable.bg_widget_glass;
+        if (THEME_GOLD.equals(theme)) return R.drawable.bg_widget_gold;
+        if (THEME_EMERALD.equals(theme)) return R.drawable.bg_widget_emerald;
+        if (THEME_CRIMSON.equals(theme)) return R.drawable.bg_widget_crimson;
+        if (THEME_MIDNIGHT.equals(theme)) return R.drawable.bg_widget_midnight;
         return R.drawable.bg_widget_royal;
     }
 }

@@ -43,6 +43,12 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         for (int id : ids) {
             updateWidget(context, manager, id);
         }
+        if (ids.length > 0) {
+            Intent updateIntent = new Intent(context, TamilRasiWidgetProvider.class);
+            updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
+            updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
+            context.sendBroadcast(updateIntent);
+        }
     }
 
     public static int getBatteryPercent(Context context) {
