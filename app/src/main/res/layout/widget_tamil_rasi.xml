@@ -96,6 +96,24 @@
                     android:textColor="#BBF7D0"
                     android:textSize="8sp"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_weather_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginBottom="2dp"
+                    android:background="@drawable/bg_chip_light"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:paddingStart="5dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="5dp"
+                    android:paddingBottom="2dp"
+                    android:text="☀️ --°"
+                    android:textColor="#FEF08A"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <TextView

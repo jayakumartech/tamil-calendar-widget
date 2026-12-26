@@ -43,6 +43,8 @@ public final class WidgetPrefs {
     private static final String KEY_DAILY_ALERT_ENABLED = "daily_alert_enabled";
     private static final String KEY_DAILY_ALERT_HOUR = "daily_alert_hour";
     private static final String KEY_DAILY_ALERT_MIN = "daily_alert_min";
+    private static final String KEY_WEATHER_CITY = "weather_city_index";
+    private static final String KEY_WEATHER_CACHE = "weather_cache_text";
 
     private WidgetPrefs() {}
 
@@ -185,6 +187,22 @@ public final class WidgetPrefs {
                 .putInt(KEY_DAILY_ALERT_HOUR, hour)
                 .putInt(KEY_DAILY_ALERT_MIN, minute)
                 .commit();
+    }
+
+    public static int getWeatherCityIndex(Context context) {
+        return prefs(context).getInt(KEY_WEATHER_CITY, 0);
+    }
+
+    public static void setWeatherCityIndex(Context context, int index) {
+        prefs(context).edit().putInt(KEY_WEATHER_CITY, index).commit();
+    }
+
+    public static String getWeatherCache(Context context) {
+        return prefs(context).getString(KEY_WEATHER_CACHE, "☀️ --°");
+    }
+
+    public static void setWeatherCache(Context context, String text) {
+        prefs(context).edit().putString(KEY_WEATHER_CACHE, text).commit();
     }
 
     public static int getThemeBackgroundRes(String theme) {

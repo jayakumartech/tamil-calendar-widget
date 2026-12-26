@@ -37,6 +37,9 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
                 || Intent.ACTION_BATTERY_LOW.equals(action)
                 || Intent.ACTION_BATTERY_OKAY.equals(action)) {
             updateAllWidgets(context);
+            if (ACTION_REFRESH.equals(action)) {
+                WeatherHelper.refreshAsync(context, null);
+            }
         }
     }
 
@@ -122,6 +125,7 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_nokku_badge, shortNokku);
 
         views.setTextViewText(R.id.widget_battery_badge, getBatteryBadgeText(context));
+        views.setTextViewText(R.id.widget_weather_badge, WidgetPrefs.getWeatherCache(context));
 
         if (en) {
             views.setTextViewText(R.id.widget_nalla_neram, "Good: " + dayInfo.nallaNeram);
@@ -174,6 +178,7 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         );
         views.setOnClickPendingIntent(R.id.widget_cal_leaf, refreshPending);
         views.setOnClickPendingIntent(R.id.widget_battery_badge, refreshPending);
+        views.setOnClickPendingIntent(R.id.widget_weather_badge, refreshPending);
 
         manager.updateAppWidget(appWidgetId, views);
     }

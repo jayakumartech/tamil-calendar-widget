@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
     private View previewRoot;
     private TextClock previewClock, previewPeriod;
     private TextView previewDateLine, previewCalMonth, previewCalDay;
-    private TextView previewNokkuBadge, previewBatteryBadge;
+    private TextView previewNokkuBadge, previewBatteryBadge, previewWeatherBadge;
     private TextView previewNallaNeram, previewKettaNeram, previewMuhurthamStatus;
     private TextView previewRasiIcon, previewRasiName, previewLuckyChip, previewRasiTrend, previewRasiText;
 
@@ -124,6 +124,7 @@ public class MainActivity extends Activity {
         bindViews();
         setupTabs();
         setupRasiSpinner();
+        setupCitySpinner();
         setupMainWidgetSettings();
         setupAddWidgetButton();
         setupShareButton();
@@ -184,6 +185,7 @@ public class MainActivity extends Activity {
         previewCalDay = preview.findViewById(R.id.widget_cal_day);
         previewNokkuBadge = preview.findViewById(R.id.widget_nokku_badge);
         previewBatteryBadge = preview.findViewById(R.id.widget_battery_badge);
+        previewWeatherBadge = preview.findViewById(R.id.widget_weather_badge);
         previewNallaNeram = preview.findViewById(R.id.widget_nalla_neram);
         previewKettaNeram = preview.findViewById(R.id.widget_ketta_neram);
         previewMuhurthamStatus = preview.findViewById(R.id.widget_muhurtham_status);
@@ -979,6 +981,65 @@ public class MainActivity extends Activity {
         });
     }
 
+    private void setupCitySpinner() {
+        Spinner citySpinner = findViewById(R.id.spinner_city);
+        citySpinner.setPrompt("வானிலை ஊரைத் தேர்வு செய்க");
+
+        String[] names = new String[WeatherHelper.CITIES.length];
+        for (int i = 0; i < WeatherHelper.CITIES.length; i++) {
+            names[i] = "📍 " + WeatherHelper.CITIES[i].taName + " (" + WeatherHelper.CITIES[i].enName + ")";
+        }
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(
+                this, android.R.layout.simple_spinner_item, names
+        ) {
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                TextView tv = (TextView) super.getView(position, convertView, parent);
+                tv.setTextColor(Color.parseColor("#1F2937"));
+                tv.setTextSize(12.5f);
+                return tv;
+            }
+
+            @Override
+            public View getDropDownView(int position, View convertView, ViewGroup parent) {
+                TextView tv = (TextView) super.getDropDownView(position, convertView, parent);
+                tv.setTextColor(Color.parseColor("#1F2937"));
+                tv.setBackgroundColor(Color.WHITE);
+                tv.setPadding(28, 24, 28, 24);
+                tv.setTextSize(14f);
+                return tv;
+            }
+        };
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        citySpinner.setAdapter(adapter);
+        citySpinner.setSelection(WidgetPrefs.getWeatherCityIndex(this), false);
+
+        citySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                WidgetPrefs.setWeatherCityIndex(MainActivity.this, position);
+                WeatherHelper.refreshAsync(MainActivity.this, badge -> {
+                    previewWeatherBadge.setText(badge);
+                    Toast.makeText(MainActivity.this, "வானிலை: " + badge, Toast.LENGTH_SHORT).show();
+                });
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
+        findViewById(R.id.btn_refresh_weather).setOnClickListener(v ->
+                WeatherHelper.refreshAsync(this, badge -> {
+                    previewWeatherBadge.setText(badge);
+                    Toast.makeText(this, "வானிலை அப்டேட்: " + badge, Toast.LENGTH_SHORT).show();
+                })
+        );
+
+        // Silent refresh on app launch
+        WeatherHelper.refreshAsync(this, badge -> previewWeatherBadge.setText(badge));
+    }
+
     private void setupAddWidgetButton() {
         findViewById(R.id.btn_add_widget).setOnClickListener(v -> {
             WidgetPrefs.setDefaultRasi(this, selectedRasiKey);
@@ -1025,6 +1086,7 @@ public class MainActivity extends Activity {
         previewCalDay.setText(String.format(Locale.US, "%02d", dayNum));
         previewNokkuBadge.setText(shortNokku);
         previewBatteryBadge.setText(TamilRasiWidgetProvider.getBatteryBadgeText(this));
+        previewWeatherBadge.setText(WidgetPrefs.getWeatherCache(this));
 
         if (en) {
             previewNallaNeram.setText("Good: " + dayInfo.nallaNeram);

@@ -56,7 +56,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="9dp"
             android:paddingBottom="4dp"
-            android:text="v6.2 ↻"
+            android:text="v6.3 ↻"
             android:textColor="#451A03"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -371,6 +371,39 @@
                         android:text=""
                         android:textColor="#4B5563"
                         android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <Spinner
+                            android:id="@+id/spinner_city"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_input_field"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:popupBackground="#FFFFFF"
+                            android:spinnerMode="dialog" />
+
+                        <Button
+                            android:id="@+id/btn_refresh_weather"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_row_item"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="☀️ ↻"
+                            android:textAllCaps="false"
+                            android:textColor="#9A1B32"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
                         <Button android:id="@+id/btn_theme_royal" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_royal" android:text="Royal" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
