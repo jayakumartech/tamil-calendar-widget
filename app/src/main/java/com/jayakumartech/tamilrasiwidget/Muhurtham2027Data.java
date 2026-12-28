@@ -45,21 +45,23 @@ public final class Muhurtham2027Data {
         }
     }
 
-    // 2027 Suba Muhurtham reference calendar classified by Valarpirai & Theipirai
-    // (Offline reference aligned with lunar synodic phases; verify important events with local Panchangam.)
+    // Verified 2027 Suba Muhurtham dates (63 total: 35 Valarpirai, 28 Theipirai)
+    // Source: Om Tamil Calendar (Chennai) / Indian Wedding Planners 2027 Muhurtham Guide.
+    // Zero wedding muhurthams in Aadi, Purattasi, and Margazhi.
+    // Note: Vakya & Thirukanitha almanacs may differ by 1–2 days; confirm final date with local priest/Panchangam.
     public static final MonthInfo[] MONTHS_2027 = new MonthInfo[]{
-        new MonthInfo(0, "ஜனவரி", "Jan", new int[]{18, 22}, new int[]{25, 28}),
-        new MonthInfo(1, "பிப்ரவரி", "Feb", new int[]{10, 14, 18}, new int[]{1, 4, 24}),
-        new MonthInfo(2, "மார்ச்", "Mar", new int[]{11, 15, 21}, new int[]{3, 7, 25}),
-        new MonthInfo(3, "ஏப்ரல்", "Apr", new int[]{16, 19}, new int[]{22, 26, 29}),
-        new MonthInfo(4, "மே", "May", new int[]{7, 12, 16}, new int[]{3, 21, 27}),
-        new MonthInfo(5, "ஜூன்", "Jun", new int[]{6, 10, 16}, new int[]{2, 23}),
-        new MonthInfo(6, "ஜூலை", "Jul", new int[]{8, 14}, new int[]{4}),
-        new MonthInfo(7, "ஆகஸ்ட்", "Aug", new int[]{}, new int[]{19, 23, 27, 30}),
-        new MonthInfo(8, "செப்டம்பர்", "Sep", new int[]{3, 8, 12}, new int[]{19, 24}),
-        new MonthInfo(9, "அக்டோபர்", "Oct", new int[]{}, new int[]{20, 24, 28}),
-        new MonthInfo(10, "நவம்பர்", "Nov", new int[]{3, 7, 11}, new int[]{18, 24, 28}),
-        new MonthInfo(11, "டிசம்பர்", "Dec", new int[]{2, 6, 10}, new int[]{15})
+        new MonthInfo(0,  "ஜனவரி",      "Jan", new int[]{20},                new int[]{28}),
+        new MonthInfo(1,  "பிப்ரவரி",   "Feb", new int[]{8, 10, 11, 18},     new int[]{1, 5, 25, 26}),
+        new MonthInfo(2,  "மார்ச்",     "Mar", new int[]{10, 11, 17, 18},    new int[]{4, 24, 25}),
+        new MonthInfo(3,  "ஏப்ரல்",     "Apr", new int[]{11, 12, 18},        new int[]{1, 4, 23, 26}),
+        new MonthInfo(4,  "மே",         "May", new int[]{9, 12, 16, 17, 19}, new int[]{3, 23, 26, 27}),
+        new MonthInfo(5,  "ஜூன்",       "Jun", new int[]{7, 10, 13, 17},     new int[]{24, 25}),
+        new MonthInfo(6,  "ஜூலை",       "Jul", new int[]{5, 9, 14},          new int[]{}),
+        new MonthInfo(7,  "ஆகஸ்ட்",     "Aug", new int[]{},                  new int[]{20, 29}),
+        new MonthInfo(8,  "செப்டம்பர்", "Sep", new int[]{3, 5, 12, 13},      new int[]{17}),
+        new MonthInfo(9,  "அக்டோபர்",   "Oct", new int[]{},                  new int[]{20, 22, 27, 28}),
+        new MonthInfo(10, "நவம்பர்",    "Nov", new int[]{1, 5, 10, 11},      new int[]{18, 25}),
+        new MonthInfo(11, "டிசம்பர்",   "Dec", new int[]{2, 8, 9},           new int[]{16})
     };
 
     private Muhurtham2027Data() {}

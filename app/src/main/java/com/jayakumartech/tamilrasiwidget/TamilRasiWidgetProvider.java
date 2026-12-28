@@ -121,7 +121,10 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_cal_month, monthName);
         views.setTextViewText(R.id.widget_cal_day, String.format(Locale.US, "%02d", dayNum));
 
-        String shortNokku = dayInfo.nokkuNaal.replace(" நாள்", "");
+        String shortNokku = dayInfo.nokkuNaal
+                .replace(" (தோராயமாக)", "")
+                .replace(" நாள்", "")
+                .trim();
         views.setTextViewText(R.id.widget_nokku_badge, shortNokku);
 
         views.setTextViewText(R.id.widget_battery_badge, getBatteryBadgeText(context));
@@ -130,9 +133,14 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         if (en) {
             views.setTextViewText(R.id.widget_nalla_neram, "Good: " + dayInfo.nallaNeram);
             views.setTextViewText(R.id.widget_ketta_neram, "Rahu: " + dayInfo.kettaNeram);
-            String muh = dayInfo.isMuhurthamToday
-                    ? ("Muhurtham Today ✓ • Next in " + dayInfo.daysToNextMuhurtham + "d")
-                    : ("No Muhurtham • Next in " + dayInfo.daysToNextMuhurtham + "d");
+            String muh;
+            if (!dayInfo.hasMuhurthamData) {
+                muh = dayInfo.isMuhurthamToday ? "Muhurtham Today ✓" : "No verified Muhurtham data";
+            } else if (dayInfo.isMuhurthamToday) {
+                muh = "Muhurtham Today ✓ • Next: " + dayInfo.nextMuhurthamDateEn + " (" + dayInfo.daysToNextMuhurtham + "d)";
+            } else {
+                muh = "No Muhurtham • Next: " + dayInfo.nextMuhurthamDateEn + " (" + dayInfo.daysToNextMuhurtham + "d)";
+            }
             views.setTextViewText(R.id.widget_muhurtham_status, muh);
         } else {
             views.setTextViewText(R.id.widget_nalla_neram, "நல்ல: " + dayInfo.nallaNeram);

@@ -35,6 +35,8 @@ public final class PanchangamData {
         public final boolean isMuhurthamToday;
         public final boolean hasMuhurthamData;
         public final int daysToNextMuhurtham;
+        public final String nextMuhurthamDateTa;
+        public final String nextMuhurthamDateEn;
         public final String muhurthamShortText;
         public final String muhurthamDetailText;
         public final List<String> upcomingMuhurthams;
@@ -50,6 +52,7 @@ public final class PanchangamData {
                        String guligai, String gowriMorning, String gowriEvening,
                        String sunrise, String sunset, String nokkuNaal,
                        boolean isMuhurthamToday, boolean hasMuhurthamData, int daysToNextMuhurtham,
+                       String nextMuhurthamDateTa, String nextMuhurthamDateEn,
                        String muhurthamShortText, String muhurthamDetailText,
                        List<String> upcomingMuhurthams, String nextFestivalText,
                        String lunarText, String approxNote, String kuralLine,
@@ -69,6 +72,8 @@ public final class PanchangamData {
             this.isMuhurthamToday = isMuhurthamToday;
             this.hasMuhurthamData = hasMuhurthamData;
             this.daysToNextMuhurtham = daysToNextMuhurtham;
+            this.nextMuhurthamDateTa = nextMuhurthamDateTa;
+            this.nextMuhurthamDateEn = nextMuhurthamDateEn;
             this.muhurthamShortText = muhurthamShortText;
             this.muhurthamDetailText = muhurthamDetailText;
             this.upcomingMuhurthams = upcomingMuhurthams;
@@ -226,26 +231,28 @@ public final class PanchangamData {
         }
 
         boolean hasMuhurthamData = (nextMuhYmd > 0);
+        String nextDateTa = "";
+        String nextDateEn = "";
         String shortText;
         String detailText;
 
-        if (isToday && hasMuhurthamData) {
+        if (hasMuhurthamData) {
             Calendar nextMuh = fromYmd(nextMuhYmd);
-            String nextDateLabel = nextMuh.get(Calendar.DAY_OF_MONTH) + " "
-                    + RasiData.getTamilMonthShort(nextMuh);
-            shortText = "இன்று சுபமுகூர்த்தம் ✓ • அடுத்தது " + daysToNext + " நாளில்";
+            nextDateTa = nextMuh.get(Calendar.DAY_OF_MONTH) + " " + RasiData.getTamilMonthShort(nextMuh);
+            nextDateEn = nextMuh.get(Calendar.DAY_OF_MONTH) + " " + RasiData.getEnglishMonthShort(nextMuh);
+        }
+
+        if (isToday && hasMuhurthamData) {
+            shortText = "இன்று முகூர்த்தம் ✓ • அடுத்து: " + nextDateTa + " (" + daysToNext + " நா)";
             detailText = "இன்று சுபமுகூர்த்த நாள்! அடுத்தது: "
-                    + nextDateLabel + " (" + daysToNext + " நாட்கள்)";
+                    + nextDateTa + " (" + daysToNext + " நாட்கள்)";
         } else if (isToday) {
             shortText = "இன்று சுபமுகூர்த்தம் ✓";
             detailText = "இன்று சுபமுகூர்த்த நாள்! (அடுத்த முகூர்த்த தரவு இல்லை)";
         } else if (hasMuhurthamData) {
-            Calendar nextMuh = fromYmd(nextMuhYmd);
-            String nextDateLabel = nextMuh.get(Calendar.DAY_OF_MONTH) + " "
-                    + RasiData.getTamilMonthShort(nextMuh);
-            shortText = "முகூர்த்தம் இல்லை • இன்னும் " + daysToNext + " நாளில்";
+            shortText = "முகூர்த்தம் இல்லை • அடுத்து: " + nextDateTa + " (" + daysToNext + " நா)";
             detailText = "இன்று சுபமுகூர்த்தம் இல்லை. அடுத்தது: "
-                    + nextDateLabel + " (இன்னும் " + daysToNext + " நாட்கள்)";
+                    + nextDateTa + " (இன்னும் " + daysToNext + " நாட்கள்)";
         } else {
             // Never fabricate a synthetic upcoming Muhurtham date!
             shortText = "சரிபார்க்கப்பட்ட முகூர்த்த தரவு இல்லை";
@@ -262,6 +269,7 @@ public final class PanchangamData {
         return new DayInfo(
                 td, tamilMonthDate, paksham, nalla, ketta, yama, guligai, gowriM, gowriE,
                 sunrise, sunset, nokku, isToday, hasMuhurthamData, daysToNext,
+                nextDateTa, nextDateEn,
                 shortText, detailText, upcoming, nextFestival, lunarText, approxNote,
                 KURAL_LINES[kIdx], KURAL_MEANINGS[kIdx], PROVERBS[pIdx]
         );

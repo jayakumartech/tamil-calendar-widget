@@ -72,7 +72,7 @@ public class MainActivity extends Activity {
     private Button btnLangTa, btnLangEn;
 
     // Month tab (multi-year 2024-2030) & 2nd widget independent controls + live preview
-    private View muhPreviewRoot, muhPreviewRow1, muhPreviewPrev, muhPreviewNext;
+    private View muhPreviewRoot, muhPreviewRow1, muhPreviewRow2, muhPreviewPrev, muhPreviewNext;
     private TextView muhPreviewMonth, muhPreviewSummary, muhPreviewLegend;
     private View[] muhPreviewSlots;
     private TextView[] muhPreviewNums, muhPreviewDows;
@@ -269,20 +269,27 @@ public class MainActivity extends Activity {
         muhPreviewSummary = muhPreview.findViewById(R.id.muh_summary_line);
         muhPreviewLegend = muhPreview.findViewById(R.id.muh_legend_line);
         muhPreviewRow1 = muhPreview.findViewById(R.id.md_row_1);
+        muhPreviewRow2 = muhPreview.findViewById(R.id.md_row_2);
         muhPreviewSlots = new View[]{
             muhPreview.findViewById(R.id.md_slot_0), muhPreview.findViewById(R.id.md_slot_1),
             muhPreview.findViewById(R.id.md_slot_2), muhPreview.findViewById(R.id.md_slot_3),
-            muhPreview.findViewById(R.id.md_slot_4), muhPreview.findViewById(R.id.md_slot_5)
+            muhPreview.findViewById(R.id.md_slot_4), muhPreview.findViewById(R.id.md_slot_5),
+            muhPreview.findViewById(R.id.md_slot_6), muhPreview.findViewById(R.id.md_slot_7),
+            muhPreview.findViewById(R.id.md_slot_8)
         };
         muhPreviewNums = new TextView[]{
             muhPreview.findViewById(R.id.md_num_0), muhPreview.findViewById(R.id.md_num_1),
             muhPreview.findViewById(R.id.md_num_2), muhPreview.findViewById(R.id.md_num_3),
-            muhPreview.findViewById(R.id.md_num_4), muhPreview.findViewById(R.id.md_num_5)
+            muhPreview.findViewById(R.id.md_num_4), muhPreview.findViewById(R.id.md_num_5),
+            muhPreview.findViewById(R.id.md_num_6), muhPreview.findViewById(R.id.md_num_7),
+            muhPreview.findViewById(R.id.md_num_8)
         };
         muhPreviewDows = new TextView[]{
             muhPreview.findViewById(R.id.md_dow_0), muhPreview.findViewById(R.id.md_dow_1),
             muhPreview.findViewById(R.id.md_dow_2), muhPreview.findViewById(R.id.md_dow_3),
-            muhPreview.findViewById(R.id.md_dow_4), muhPreview.findViewById(R.id.md_dow_5)
+            muhPreview.findViewById(R.id.md_dow_4), muhPreview.findViewById(R.id.md_dow_5),
+            muhPreview.findViewById(R.id.md_dow_6), muhPreview.findViewById(R.id.md_dow_7),
+            muhPreview.findViewById(R.id.md_dow_8)
         };
 
         tvCalYear = findViewById(R.id.tv_cal_year);
@@ -526,12 +533,13 @@ public class MainActivity extends Activity {
         if (muhPreviewRoot != null) {
             muhPreviewRoot.setBackgroundResource(WidgetPrefs.getThemeBackgroundRes(selectedMuhTheme));
         }
+        String tamilSpan = TamilDateEngine.getTamilMonthRangeLabel(2027, monthIndex, en);
         if (en) {
-            muhPreviewMonth.setText(m.enName + " 2027");
+            muhPreviewMonth.setText(m.enName + " 2027 • " + tamilSpan);
             muhPreviewSummary.setText("Muhurtham: " + m.getTotal() + "  •  Valar: " + m.getValarCount() + "  •  Thei: " + m.getTheiCount());
             muhPreviewLegend.setText("⭕ Valarpirai (Circled)    ▫ Theipirai (Plain)");
         } else {
-            muhPreviewMonth.setText(m.taName + " 2027");
+            muhPreviewMonth.setText(m.taName + " 2027 • " + tamilSpan);
             muhPreviewSummary.setText("முகூர்த்தம்: " + m.getTotal() + "  •  வளர்: " + m.getValarCount() + "  •  தேய்: " + m.getTheiCount());
             muhPreviewLegend.setText("⭕ வளர்பிறை (ரவுண்ட்)    ▫ தேய்பிறை (சாதாரணம்)");
         }
@@ -540,13 +548,19 @@ public class MainActivity extends Activity {
         List<MuhurthamCalendarWidgetProvider.DayEntry> entries =
                 MuhurthamCalendarWidgetProvider.getSortedEntries(monthIndex);
         muhPreviewRow1.setVisibility(entries.size() > 3 ? View.VISIBLE : View.GONE);
+        if (muhPreviewRow2 != null) {
+            muhPreviewRow2.setVisibility(entries.size() > 6 ? View.VISIBLE : View.GONE);
+        }
 
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < muhPreviewSlots.length; i++) {
             if (i < entries.size()) {
                 MuhurthamCalendarWidgetProvider.DayEntry e = entries.get(i);
                 muhPreviewSlots[i].setVisibility(View.VISIBLE);
                 muhPreviewNums[i].setText(String.valueOf(e.day));
-                muhPreviewDows[i].setText(en ? e.enDow : e.taDow);
+                String dow = en ? e.enDow : e.taDow;
+                if (dow.length() > 4 && !en) dow = dow.substring(0, 3);
+                String tDate = en ? e.enDateShort : e.taDateShort;
+                muhPreviewDows[i].setText(tDate.isEmpty() ? dow : (tDate + " • " + dow));
                 if (e.isValarpirai) {
                     muhPreviewNums[i].setBackgroundResource(R.drawable.bg_muh_circle_valar);
                     muhPreviewNums[i].setTextColor(Color.parseColor("#FEF08A"));
@@ -1692,7 +1706,10 @@ public class MainActivity extends Activity {
         int year = cal.get(Calendar.YEAR);
 
         PanchangamData.DayInfo dayInfo = PanchangamData.getDayInfo(cal);
-        String shortNokku = dayInfo.nokkuNaal.replace(" நாள்", "");
+        String shortNokku = dayInfo.nokkuNaal
+                .replace(" (தோராயமாக)", "")
+                .replace(" நாள்", "")
+                .trim();
         String effectiveTheme = WidgetPrefs.getEffectiveTheme(this);
 
         // Daily tear-sheet hero
@@ -1718,9 +1735,15 @@ public class MainActivity extends Activity {
         if (en) {
             previewNallaNeram.setText("Good: " + dayInfo.nallaNeram);
             previewKettaNeram.setText("Rahu: " + dayInfo.kettaNeram);
-            previewMuhurthamStatus.setText(dayInfo.isMuhurthamToday
-                    ? ("Muhurtham Today ✓ • Next in " + dayInfo.daysToNextMuhurtham + "d")
-                    : ("No Muhurtham • Next in " + dayInfo.daysToNextMuhurtham + "d"));
+            String muh;
+            if (!dayInfo.hasMuhurthamData) {
+                muh = dayInfo.isMuhurthamToday ? "Muhurtham Today ✓" : "No verified Muhurtham data";
+            } else if (dayInfo.isMuhurthamToday) {
+                muh = "Muhurtham Today ✓ • Next: " + dayInfo.nextMuhurthamDateEn + " (" + dayInfo.daysToNextMuhurtham + "d)";
+            } else {
+                muh = "No Muhurtham • Next: " + dayInfo.nextMuhurthamDateEn + " (" + dayInfo.daysToNextMuhurtham + "d)";
+            }
+            previewMuhurthamStatus.setText(muh);
         } else {
             previewNallaNeram.setText("நல்ல: " + dayInfo.nallaNeram);
             previewKettaNeram.setText("கெட்ட: " + dayInfo.kettaNeram);

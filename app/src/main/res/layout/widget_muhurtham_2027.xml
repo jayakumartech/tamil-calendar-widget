@@ -6,10 +6,10 @@
     android:background="@drawable/bg_widget_midnight"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:paddingStart="12dp"
-    android:paddingTop="9dp"
-    android:paddingEnd="12dp"
-    android:paddingBottom="10dp">
+    android:paddingStart="10dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="10dp"
+    android:paddingBottom="8dp">
 
     <!-- Header Row -->
     <LinearLayout
@@ -47,9 +47,9 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:text="ஜனவரி 2027"
+                android:text="ஜனவரி 2027 • மார்கழி – தை"
                 android:textColor="#FFFFFF"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -59,9 +59,9 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:text="முகூர்த்தம்: 4  •  வளர்: 2  •  தேய்: 2"
+                android:text="முகூர்த்தம்: 2  •  வளர்: 1  •  தேய்: 1"
                 android:textColor="#FDE68A"
-                android:textSize="9sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -78,59 +78,79 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Muhurtham-Only Dates Row 1 (up to 6 slots total across 2 rows of 3) -->
+    <!-- Row 1 (Slots 0..2) -->
     <LinearLayout
         android:id="@+id/md_row_0"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
+        android:layout_marginTop="6dp"
         android:gravity="center"
         android:orientation="horizontal">
 
-        <!-- Slot 0 -->
         <LinearLayout android:id="@+id/md_slot_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
-            <TextView android:id="@+id/md_num_0" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_muh_circle_valar" android:gravity="center" android:includeFontPadding="false" android:text="18" android:textColor="#FEF08A" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/md_dow_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:includeFontPadding="false" android:text="திங்கள்" android:textColor="#E2E8F0" android:textSize="8sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_num_0" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_circle_valar" android:gravity="center" android:includeFontPadding="false" android:text="20" android:textColor="#FEF08A" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="தை 6 • புத" android:textColor="#E2E8F0" android:textSize="8.5sp" android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Slot 1 -->
         <LinearLayout android:id="@+id/md_slot_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
-            <TextView android:id="@+id/md_num_1" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_muh_circle_valar" android:gravity="center" android:includeFontPadding="false" android:text="22" android:textColor="#FEF08A" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/md_dow_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:includeFontPadding="false" android:text="வெள்ளி" android:textColor="#E2E8F0" android:textSize="8sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_num_1" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="28" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="தை 14 • வியா" android:textColor="#CBD5E1" android:textSize="8.5sp" android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Slot 2 -->
         <LinearLayout android:id="@+id/md_slot_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
-            <TextView android:id="@+id/md_num_2" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="25" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/md_dow_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:includeFontPadding="false" android:text="திங்கள்" android:textColor="#CBD5E1" android:textSize="8sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_num_2" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="" android:textColor="#CBD5E1" android:textSize="8.5sp" android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Muhurtham-Only Dates Row 2 -->
+    <!-- Row 2 (Slots 3..5) -->
     <LinearLayout
         android:id="@+id/md_row_1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="4dp"
         android:gravity="center"
         android:orientation="horizontal">
 
-        <!-- Slot 3 -->
         <LinearLayout android:id="@+id/md_slot_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
-            <TextView android:id="@+id/md_num_3" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="28" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/md_dow_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:includeFontPadding="false" android:text="வியாழன்" android:textColor="#CBD5E1" android:textSize="8sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_num_3" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="" android:textColor="#CBD5E1" android:textSize="8.5sp" android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Slot 4 -->
         <LinearLayout android:id="@+id/md_slot_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
-            <TextView android:id="@+id/md_num_4" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/md_dow_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:includeFontPadding="false" android:text="" android:textColor="#CBD5E1" android:textSize="8sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_num_4" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="" android:textColor="#CBD5E1" android:textSize="8.5sp" android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Slot 5 -->
         <LinearLayout android:id="@+id/md_slot_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
-            <TextView android:id="@+id/md_num_5" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/md_dow_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:includeFontPadding="false" android:text="" android:textColor="#CBD5E1" android:textSize="8sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_num_5" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="" android:textColor="#CBD5E1" android:textSize="8.5sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row 3 (Slots 6..8 for peak months like Feb=8, Mar=7, Apr=7, May=9) -->
+    <LinearLayout
+        android:id="@+id/md_row_2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <LinearLayout android:id="@+id/md_slot_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/md_num_6" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="" android:textColor="#CBD5E1" android:textSize="8.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/md_slot_7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/md_num_7" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="" android:textColor="#CBD5E1" android:textSize="8.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/md_slot_8" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/md_num_8" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_muh_plain_thei" android:gravity="center" android:includeFontPadding="false" android:text="" android:textColor="#E2E8F0" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/md_dow_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:includeFontPadding="false" android:maxLines="1" android:text="" android:textColor="#CBD5E1" android:textSize="8.5sp" android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 
@@ -145,7 +165,7 @@
         android:maxLines="1"
         android:text="⭕ வளர்பிறை (ரவுண்ட்)    ▫ தேய்பிறை (சாதாரணம்)"
         android:textColor="#E2E8F0"
-        android:textSize="8sp"
+        android:textSize="8.5sp"
         android:textStyle="bold" />
 
 </LinearLayout>
