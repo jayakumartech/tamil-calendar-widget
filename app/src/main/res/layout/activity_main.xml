@@ -68,7 +68,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="9dp"
             android:paddingBottom="4dp"
-            android:text="v7.0 ↻"
+            android:text="v7.1 ↻"
             android:textColor="#451A03"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -525,24 +525,47 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <Button android:id="@+id/btn_cal_prev" android:layout_width="38dp" android:layout_height="34dp" android:background="@drawable/bg_row_item" android:text="◀" android:textColor="#1F2937" android:textSize="12sp" android:textStyle="bold" />
-                        <TextView android:id="@+id/tv_cal_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="டிசம்பர் 2026" android:textColor="#1F2937" android:textSize="16sp" android:textStyle="bold" />
-                        <Button android:id="@+id/btn_cal_next" android:layout_width="38dp" android:layout_height="34dp" android:background="@drawable/bg_row_item" android:text="▶" android:textColor="#1F2937" android:textSize="12sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_cal_prev" android:layout_width="38dp" android:layout_height="34dp" android:background="@drawable/bg_row_item" android:contentDescription="Previous month" android:text="◀" android:textColor="#1F2937" android:textSize="12sp" android:textStyle="bold" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <TextView android:id="@+id/tv_cal_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="ஆகஸ்ட் 2027" android:textColor="#1F2937" android:textSize="15.5sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/tv_cal_tamil_range" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="ஆடி – ஆவணி" android:textColor="#9A1B32" android:textSize="10.5sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <Button android:id="@+id/btn_cal_next" android:layout_width="38dp" android:layout_height="34dp" android:background="@drawable/bg_row_item" android:contentDescription="Next month" android:text="▶" android:textColor="#1F2937" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Compact Calendar Navigation & Mode Bar -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <Button android:id="@+id/btn_cal_today" android:layout_width="0dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="இன்று" android:textAllCaps="false" android:textColor="#9A1B32" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_cal_goto" android:layout_width="0dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:layout_weight="1.1" android:background="@drawable/bg_row_item" android:text="📅 தேதி" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="10sp" />
+                        <Button android:id="@+id/btn_cal_ta_month" android:layout_width="0dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:layout_weight="1.2" android:background="@drawable/bg_row_item" android:text="தமிழ் மாதம்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="9.5sp" />
+                        <Button android:id="@+id/btn_cal_mode" android:layout_width="0dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:layout_weight="1.1" android:background="@drawable/bg_row_item" android:text="இருமொழி" android:textAllCaps="false" android:textColor="#1D4ED8" android:textSize="9.5sp" />
+                        <Button android:id="@+id/btn_cal_numerals" android:layout_width="36dp" android:layout_height="30dp" android:background="@drawable/bg_row_item" android:contentDescription="Toggle Tamil numerals" android:text="௧௨" android:textAllCaps="false" android:textColor="#374151" android:textSize="9.5sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="5dp"
                         android:gravity="center"
-                        android:text="🟡 வளர்பிறை   🔵 தேய்பிறை   🩷 பண்டிகை   (2024–2030)"
+                        android:text="● பண்டிகை/விடுமுறை   ★ வளர்பிறை   ◇ தேய்பிறை   ✎ குறிப்பு"
                         android:textColor="#6B7280"
-                        android:textSize="10sp" />
+                        android:textSize="9.5sp" />
 
                     <LinearLayout
+                        android:id="@+id/ll_cal_weekday_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="6dp"
                         android:orientation="horizontal">
 
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="ஞா" android:textColor="#B91C1C" android:textSize="11sp" android:textStyle="bold" />
@@ -558,11 +581,11 @@
                         android:id="@+id/ll_calendar_grid"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="4dp"
                         android:orientation="vertical" />
                 </LinearLayout>
 
-                <!-- Selected Day Detail Card + Quick Reminder Button -->
+                <!-- Selected Day Detail Card + Quick Reminder & Note Buttons -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -573,17 +596,36 @@
 
                     <TextView android:id="@+id/tv_selected_day_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="தேர்ந்தெடுத்த நாள்" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
                     <TextView android:id="@+id/tv_selected_day_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:lineSpacingExtra="3dp" android:text="" android:textColor="#1F2937" android:textSize="12sp" />
-                    <Button
-                        android:id="@+id/btn_quick_remind_date"
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="38dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_row_item"
-                        android:text="🔔 இந்த நாளுக்கு ரிமைண்டர் சேர்"
-                        android:textAllCaps="false"
-                        android:textColor="#9A1B32"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:orientation="horizontal">
+                        <Button
+                            android:id="@+id/btn_quick_remind_date"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_row_item"
+                            android:text="🔔 ரிமைண்டர்"
+                            android:textAllCaps="false"
+                            android:textColor="#9A1B32"
+                            android:textSize="11.5sp"
+                            android:textStyle="bold" />
+                        <Button
+                            android:id="@+id/btn_quick_note_date"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_row_item"
+                            android:text="✎ குறிப்பு சேர்"
+                            android:textAllCaps="false"
+                            android:textColor="#1D4ED8"
+                            android:textSize="11.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- 2nd Widget (Muhurtham-Only) LIVE PREVIEW & INDEPENDENT OPTIONS -->
@@ -800,6 +842,20 @@
                         <Button android:id="@+id/btn_add_expense" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_pill_rose" android:text="- செலவு" android:textAllCaps="false" android:textColor="#B91C1C" android:textSize="12sp" android:textStyle="bold" />
                     </LinearLayout>
                     <LinearLayout android:id="@+id/ll_expense_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_set_budget" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="🎯 பட்ஜெட்" android:textAllCaps="false" android:textColor="#1F2937" android:textSize="11sp" />
+                        <Button android:id="@+id/btn_export_csv" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="📤 CSV Export" android:textAllCaps="false" android:textColor="#1D4ED8" android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Local Backup & Restore -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💾 பேக்கப் &amp; மீட்டமைப்பு (Local Backup)" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="குறிப்புகள், வரவு/செலவு, ரிமைண்டர் &amp; அமைப்புகள் (உங்கள் சாதனத்தில் மட்டும் — unencrypted JSON)." android:textColor="#6B7280" android:textSize="10.5sp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_backup_export" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="📤 Export Backup" android:textAllCaps="false" android:textColor="#047857" android:textSize="11.5sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_backup_import" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="📥 Restore Backup" android:textAllCaps="false" android:textColor="#9A1B32" android:textSize="11.5sp" android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- Age Calculator -->

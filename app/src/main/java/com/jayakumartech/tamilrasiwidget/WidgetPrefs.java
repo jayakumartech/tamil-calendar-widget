@@ -49,6 +49,15 @@ public final class WidgetPrefs {
     private static final String KEY_COUNTDOWN_MILLIS = "custom_countdown_millis";
     private static final String KEY_APP_DARK_MODE = "app_dark_mode";
 
+    // v7.1 Dual Calendar & Everyday Utility prefs (additive, preserves all existing data)
+    public static final String CAL_MODE_DUAL = "dual";
+    public static final String CAL_MODE_TA = "ta";
+    public static final String CAL_MODE_EN = "en";
+    private static final String KEY_CAL_DISPLAY_MODE = "cal_display_mode";
+    private static final String KEY_CAL_TAMIL_NUMERALS = "cal_tamil_numerals";
+    private static final String KEY_CAL_FIRST_DAY = "cal_first_day_of_week";
+    private static final String KEY_MONTHLY_BUDGET = "expense_monthly_budget";
+
     private WidgetPrefs() {}
 
     private static SharedPreferences prefs(Context context) {
@@ -236,6 +245,38 @@ public final class WidgetPrefs {
 
     public static void setAppDarkMode(Context context, boolean dark) {
         prefs(context).edit().putBoolean(KEY_APP_DARK_MODE, dark).commit();
+    }
+
+    public static String getCalDisplayMode(Context context) {
+        return prefs(context).getString(KEY_CAL_DISPLAY_MODE, CAL_MODE_DUAL);
+    }
+
+    public static void setCalDisplayMode(Context context, String mode) {
+        prefs(context).edit().putString(KEY_CAL_DISPLAY_MODE, mode).commit();
+    }
+
+    public static boolean isCalTamilNumerals(Context context) {
+        return prefs(context).getBoolean(KEY_CAL_TAMIL_NUMERALS, false);
+    }
+
+    public static void setCalTamilNumerals(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_CAL_TAMIL_NUMERALS, enabled).commit();
+    }
+
+    public static int getCalFirstDayOfWeek(Context context) {
+        return prefs(context).getInt(KEY_CAL_FIRST_DAY, Calendar.SUNDAY);
+    }
+
+    public static void setCalFirstDayOfWeek(Context context, int dow) {
+        prefs(context).edit().putInt(KEY_CAL_FIRST_DAY, dow == Calendar.MONDAY ? Calendar.MONDAY : Calendar.SUNDAY).commit();
+    }
+
+    public static int getMonthlyBudget(Context context) {
+        return prefs(context).getInt(KEY_MONTHLY_BUDGET, 0);
+    }
+
+    public static void setMonthlyBudget(Context context, int budget) {
+        prefs(context).edit().putInt(KEY_MONTHLY_BUDGET, Math.max(0, budget)).commit();
     }
 
     public static int getThemeBackgroundRes(String theme) {

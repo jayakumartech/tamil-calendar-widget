@@ -2,6 +2,7 @@ package com.jayakumartech.tamilrasiwidget;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.appwidget.AppWidgetManager;
@@ -9,8 +10,12 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,6 +31,9 @@ import android.widget.TextClock;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
@@ -68,7 +76,8 @@ public class MainActivity extends Activity {
     private TextView muhPreviewMonth, muhPreviewSummary, muhPreviewLegend;
     private View[] muhPreviewSlots;
     private TextView[] muhPreviewNums, muhPreviewDows;
-    private TextView tvCalYear, tvCalTitle, tvSelectedDayTitle, tvSelectedDayDetails, tvMuh2027Summary;
+    private TextView tvCalYear, tvCalTitle, tvCalTamilRange, tvSelectedDayTitle, tvSelectedDayDetails, tvMuh2027Summary;
+    private Button btnCalMode, btnCalNumerals;
     private LinearLayout llCalendarGrid;
     private Button[] muhThemeButtons;
     private CheckBox chkMuhLegend;
@@ -80,8 +89,14 @@ public class MainActivity extends Activity {
     // Viratham tab views
     private TextView tvNextFestival, tvUpcomingMuhurthams;
     private LinearLayout llEventsList;
-    private Button btnFilterAll, btnFilterFest, btnFilterVir;
+    private Button btnFilterAll, btnFilterFest, btnFilterVir, btnFilterHol;
+    private EditText etEventSearch;
     private String eventFilter = "all";
+    private String eventSearchQuery = "";
+
+    private static final int REQ_EXPORT_CSV = 9101;
+    private static final int REQ_EXPORT_BACKUP = 9102;
+    private static final int REQ_IMPORT_BACKUP = 9103;
 
     // Rasi tab views
     private LinearLayout llAllRasis;
@@ -564,12 +579,14 @@ public class MainActivity extends Activity {
             if (calYear > MIN_YEAR) {
                 calYear--;
                 renderCalendarGrid();
+                renderEventsList();
             }
         });
         findViewById(R.id.btn_year_next).setOnClickListener(v -> {
             if (calYear < MAX_YEAR) {
                 calYear++;
                 renderCalendarGrid();
+                renderEventsList();
             }
         });
         findViewById(R.id.btn_cal_prev).setOnClickListener(v -> {
@@ -596,25 +613,109 @@ public class MainActivity extends Activity {
             selectedDay = 1;
             renderCalendarGrid();
         });
+        findViewById(R.id.btn_cal_today).setOnClickListener(v -> {
+            Calendar now = Calendar.getInstance();
+            calYear = Math.max(MIN_YEAR, Math.min(MAX_YEAR, now.get(Calendar.YEAR)));
+            calMonth = now.get(Calendar.MONTH);
+            selectedDay = now.get(Calendar.DAY_OF_MONTH);
+            renderCalendarGrid();
+        });
+        findViewById(R.id.btn_cal_goto).setOnClickListener(v -> {
+            new DatePickerDialog(this, (view, y, m, d) -> {
+                calYear = Math.max(MIN_YEAR, Math.min(MAX_YEAR, y));
+                calMonth = m;
+                selectedDay = d;
+                renderCalendarGrid();
+                renderEventsList();
+            }, calYear, calMonth, selectedDay).show();
+        });
+        findViewById(R.id.btn_cal_ta_month).setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("தமிழ் மாதம் தேர்வு (2027)")
+                    .setItems(TamilDateEngine.MONTH_NAMES_TA, (dlg, which) -> {
+                        int[] ymd = TamilDateEngine.getStartDateForTamilMonth2027(which);
+                        calYear = ymd[0];
+                        calMonth = ymd[1];
+                        selectedDay = ymd[2];
+                        renderCalendarGrid();
+                        renderEventsList();
+                    }).show();
+        });
+        if (btnCalMode != null) {
+            btnCalMode.setOnClickListener(v -> {
+                String cur = WidgetPrefs.getCalDisplayMode(this);
+                String next = WidgetPrefs.CAL_MODE_DUAL.equals(cur) ? WidgetPrefs.CAL_MODE_TA
+                        : (WidgetPrefs.CAL_MODE_TA.equals(cur) ? WidgetPrefs.CAL_MODE_EN : WidgetPrefs.CAL_MODE_DUAL);
+                WidgetPrefs.setCalDisplayMode(this, next);
+                renderCalendarGrid();
+            });
+        }
+        if (btnCalNumerals != null) {
+            btnCalNumerals.setOnClickListener(v -> {
+                boolean next = !WidgetPrefs.isCalTamilNumerals(this);
+                WidgetPrefs.setCalTamilNumerals(this, next);
+                renderCalendarGrid();
+            });
+        }
         findViewById(R.id.btn_quick_remind_date).setOnClickListener(v -> {
             pendingReminderCal.set(calYear, calMonth, selectedDay, 9, 0, 0);
             updateReminderButtons();
             showTab(4);
             Toast.makeText(this, "தேதி செட் ஆயிடுச்சு! தலைப்பு எழுதி Save பண்ணுங்க.", Toast.LENGTH_SHORT).show();
         });
+        View btnQuickNote = findViewById(R.id.btn_quick_note_date);
+        if (btnQuickNote != null) {
+            btnQuickNote.setOnClickListener(v -> showAddNoteDialog());
+        }
+    }
+
+    private void showAddNoteDialog() {
+        final EditText input = new EditText(this);
+        input.setHint("குறிப்பு / பிறந்தநாள் / வேலை...");
+        input.setPadding(36, 28, 36, 28);
+        new AlertDialog.Builder(this)
+                .setTitle("✎ " + selectedDay + "/" + (calMonth + 1) + "/" + calYear + " குறிப்பு")
+                .setView(input)
+                .setPositiveButton("சேமி", (d, w) -> {
+                    String text = input.getText().toString().trim();
+                    if (!text.isEmpty()) {
+                        NotesHelper.addNote(this, calYear, calMonth, selectedDay, text);
+                        renderCalendarGrid();
+                        Toast.makeText(this, "குறிப்பு சேமிக்கப்பட்டது!", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("ரத்து", null)
+                .show();
     }
 
     private void renderCalendarGrid() {
         Muhurtham2027Data.MonthInfo mInfo = Muhurtham2027Data.getMonth(calMonth);
+        boolean en = WidgetPrefs.isEnglish(this);
+        String mode = WidgetPrefs.getCalDisplayMode(this);
+        boolean taNum = WidgetPrefs.isCalTamilNumerals(this);
+
         tvCalYear.setText(String.valueOf(calYear));
-        tvCalTitle.setText(mInfo.taName + " " + calYear);
+        tvCalTitle.setText(mInfo.taName + " " + calYear + " / " + mInfo.enName);
+        if (tvCalTamilRange != null) {
+            tvCalTamilRange.setText(TamilDateEngine.getTamilMonthRangeLabel(calYear, calMonth, en));
+        }
+        if (btnCalMode != null) {
+            btnCalMode.setText(WidgetPrefs.CAL_MODE_DUAL.equals(mode) ? "இருமொழி"
+                    : (WidgetPrefs.CAL_MODE_TA.equals(mode) ? "தமிழ்" : "Eng"));
+        }
+        if (btnCalNumerals != null) {
+            btnCalNumerals.setText(taNum ? "௧௨" : "12");
+        }
 
         llCalendarGrid.removeAllViews();
-        Calendar c = Calendar.getInstance();
-        c.set(calYear, calMonth, 1, 0, 0, 0);
-        c.set(Calendar.MILLISECOND, 0);
+        Calendar now = Calendar.getInstance();
+        int todayY = now.get(Calendar.YEAR), todayM = now.get(Calendar.MONTH), todayD = now.get(Calendar.DAY_OF_MONTH);
 
-        int firstDow = c.get(Calendar.DAY_OF_WEEK) - 1;
+        Calendar c = Calendar.getInstance();
+        c.clear();
+        c.set(calYear, calMonth, 1);
+
+        int firstDow = c.get(Calendar.DAY_OF_WEEK) - 1; // 0=Sun..6=Sat
         int maxDays = c.getActualMaximum(Calendar.DAY_OF_MONTH);
         if (selectedDay > maxDays) selectedDay = maxDays;
 
@@ -624,43 +725,118 @@ public class MainActivity extends Activity {
             rowLayout.setOrientation(LinearLayout.HORIZONTAL);
             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            rlp.setMargins(0, 0, 0, 6);
+            rlp.setMargins(0, 0, 0, 5);
             rowLayout.setLayoutParams(rlp);
 
             for (int col = 0; col < 7; col++) {
-                TextView cell = new TextView(this);
-                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, dp(38), 1f);
-                clp.setMargins(3, 0, 3, 0);
-                cell.setLayoutParams(clp);
+                LinearLayout cell = new LinearLayout(this);
+                cell.setOrientation(LinearLayout.VERTICAL);
                 cell.setGravity(Gravity.CENTER);
-                cell.setTextSize(11.5f);
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, dp(48), 1f);
+                clp.setMargins(2, 0, 2, 0);
+                cell.setLayoutParams(clp);
+                cell.setPadding(1, 2, 1, 2);
 
                 if ((row == 0 && col < firstDow) || dayCounter > maxDays) {
-                    cell.setText("");
+                    cell.setVisibility(View.INVISIBLE);
                 } else {
                     final int d = dayCounter;
                     boolean isValar = calYear == 2027 && containsDay(mInfo.valarpiraiDays, d);
                     boolean isThei = calYear == 2027 && containsDay(mInfo.theipiraiDays, d);
-                    FestivalData.EventItem fest = FestivalData.getFestivalForDate(calYear, calMonth, d);
+                    List<FestivalData.EventItem> dayEvents = FestivalData.getEventsForDate(calYear, calMonth, d);
+                    boolean hasHol = FestivalData.hasHolidayOnDate(calYear, calMonth, d);
+                    boolean hasFest = !dayEvents.isEmpty();
+                    boolean hasNote = NotesHelper.hasNoteOnDate(this, calYear, calMonth, d);
+                    boolean isTodayCell = (calYear == todayY && calMonth == todayM && d == todayD);
                     boolean isSelected = (d == selectedDay);
 
-                    cell.setText(String.valueOf(d));
+                    TamilDateEngine.TamilDate td = TamilDateEngine.fromYmd(calYear, calMonth, d);
+
+                    String gLabel = taNum ? TamilDateEngine.toTamilNumerals(d) : String.valueOf(d);
+                    String taSub = td.verified ? td.formatShort(en, taNum) : "";
+
+                    TextView tvMain = new TextView(this);
+                    tvMain.setGravity(Gravity.CENTER);
+                    tvMain.setIncludeFontPadding(false);
+                    tvMain.setTypeface(null, Typeface.BOLD);
+
+                    TextView tvSub = new TextView(this);
+                    tvSub.setGravity(Gravity.CENTER);
+                    tvSub.setIncludeFontPadding(false);
+                    tvSub.setSingleLine(true);
+
+                    if (WidgetPrefs.CAL_MODE_TA.equals(mode) && td.verified) {
+                        tvMain.setText(taNum ? TamilDateEngine.toTamilNumerals(td.day) : String.valueOf(td.day));
+                        tvMain.setTextSize(12.5f);
+                        tvSub.setText(td.monthShortTa);
+                        tvSub.setTextSize(7.5f);
+                    } else if (WidgetPrefs.CAL_MODE_EN.equals(mode)) {
+                        tvMain.setText(gLabel);
+                        tvMain.setTextSize(13f);
+                        tvSub.setVisibility(View.GONE);
+                    } else {
+                        tvMain.setText(gLabel);
+                        tvMain.setTextSize(12f);
+                        tvSub.setText(taSub);
+                        tvSub.setTextSize(7f);
+                    }
+
+                    // Distinct accessible markers (never colour alone)
+                    StringBuilder marks = new StringBuilder();
+                    if (hasHol || hasFest) marks.append("●");
+                    if (isValar) marks.append("★");
+                    else if (isThei) marks.append("◇");
+                    if (hasNote) marks.append("✎");
+
+                    TextView tvMarks = new TextView(this);
+                    tvMarks.setGravity(Gravity.CENTER);
+                    tvMarks.setIncludeFontPadding(false);
+                    tvMarks.setTextSize(6.5f);
+                    tvMarks.setText(marks.toString());
+
+                    int mainColor;
+                    int subColor;
                     if (isSelected) {
                         cell.setBackgroundResource(R.drawable.bg_cal_cell_selected);
-                        cell.setTextColor(Color.WHITE);
+                        mainColor = Color.WHITE;
+                        subColor = Color.parseColor("#FDE68A");
                     } else if (isValar) {
                         cell.setBackgroundResource(R.drawable.bg_cal_cell_muhurtham);
-                        cell.setTextColor(Color.parseColor("#92400E"));
+                        mainColor = Color.parseColor("#92400E");
+                        subColor = Color.parseColor("#B45309");
                     } else if (isThei) {
                         cell.setBackgroundResource(R.drawable.bg_cal_cell_thei);
-                        cell.setTextColor(Color.parseColor("#1D4ED8"));
-                    } else if (fest != null) {
+                        mainColor = Color.parseColor("#1D4ED8");
+                        subColor = Color.parseColor("#2563EB");
+                    } else if (hasHol || hasFest) {
                         cell.setBackgroundResource(R.drawable.bg_cal_cell_festival);
-                        cell.setTextColor(Color.parseColor("#9D174D"));
+                        mainColor = Color.parseColor("#9D174D");
+                        subColor = Color.parseColor("#BE185D");
                     } else {
                         cell.setBackgroundResource(R.drawable.bg_cal_cell_normal);
-                        cell.setTextColor(col == 0 ? Color.parseColor("#B91C1C") : Color.parseColor("#1F2937"));
+                        mainColor = (col == 0) ? Color.parseColor("#B91C1C")
+                                : (isTodayCell ? Color.parseColor("#9A1B32") : Color.parseColor("#1F2937"));
+                        subColor = Color.parseColor("#6B7280");
                     }
+
+                    tvMain.setTextColor(mainColor);
+                    tvSub.setTextColor(subColor);
+                    tvMarks.setTextColor(isSelected ? Color.parseColor("#FDE68A") : mainColor);
+
+                    cell.addView(tvMain);
+                    cell.addView(tvSub);
+                    cell.addView(tvMarks);
+
+                    // TalkBack accessibility description
+                    StringBuilder desc = new StringBuilder();
+                    desc.append(d).append(" ").append(mInfo.enName).append(" ").append(calYear);
+                    if (td.verified) desc.append(", ").append(td.monthEn).append(" ").append(td.day);
+                    if (isTodayCell) desc.append(", Today");
+                    if (hasFest) desc.append(", ").append(dayEvents.get(0).title);
+                    if (isValar) desc.append(", Valarpirai Muhurtham");
+                    if (isThei) desc.append(", Theipirai Muhurtham");
+                    if (hasNote) desc.append(", has personal note");
+                    cell.setContentDescription(desc.toString());
 
                     cell.setOnClickListener(v -> {
                         selectedDay = d;
@@ -678,25 +854,44 @@ public class MainActivity extends Activity {
 
     private void renderSelectedDayDetails() {
         Muhurtham2027Data.MonthInfo mInfo = Muhurtham2027Data.getMonth(calMonth);
+        boolean en = WidgetPrefs.isEnglish(this);
+        boolean taNum = WidgetPrefs.isCalTamilNumerals(this);
+
         Calendar sel = Calendar.getInstance();
-        sel.set(calYear, calMonth, selectedDay, 0, 0, 0);
-        sel.set(Calendar.MILLISECOND, 0);
+        sel.clear();
+        sel.set(calYear, calMonth, selectedDay);
 
         PanchangamData.DayInfo info = PanchangamData.getDayInfo(sel);
-        FestivalData.EventItem fest = FestivalData.getFestivalForDate(calYear, calMonth, selectedDay);
+        List<FestivalData.EventItem> events = FestivalData.getEventsForDate(calYear, calMonth, selectedDay);
+        List<NotesHelper.NoteItem> notes = NotesHelper.getForDate(this, calYear, calMonth, selectedDay);
         boolean isValar = calYear == 2027 && containsDay(mInfo.valarpiraiDays, selectedDay);
         boolean isThei = calYear == 2027 && containsDay(mInfo.theipiraiDays, selectedDay);
 
         tvSelectedDayTitle.setText(selectedDay + " " + mInfo.taName + " " + calYear
-                + " • " + RasiData.getTamilDayShort(sel) + " (" + info.tamilMonthDate + ")");
+                + " • " + RasiData.getTamilDayShort(sel));
 
         StringBuilder sb = new StringBuilder();
-        sb.append("பட்சம்: ").append(info.paksham).append("  •  ").append(info.nokkuNaal).append("\n");
-        sb.append("நல்ல நேரம்: ").append(info.nallaNeram).append("  •  ராகு: ").append(info.kettaNeram).append("\n");
-        sb.append("கௌரி: காலை ").append(info.gowriMorning).append(" • மாலை ").append(info.gowriEvening);
-        if (isValar) sb.append("\n🟡 வளர்பிறை சுபமுகூர்த்த நாள்!");
-        if (isThei) sb.append("\n🔵 தேய்பிறை சுபமுகூர்த்த நாள்!");
-        if (fest != null) sb.append("\n").append(fest.icon).append(" ").append(fest.title);
+        sb.append("🗓️ ").append(info.tamilDate.formatFull(en, taNum)).append("\n");
+        sb.append("பட்சம்: ").append(info.paksham).append("\n");
+        sb.append("நோக்கு: ").append(info.nokkuNaal).append("\n");
+        sb.append("🟢 நல்ல நேரம்: ").append(info.nallaNeram).append("  •  🔴 ராகு: ").append(info.kettaNeram).append("\n");
+        sb.append("எமகண்டம்: ").append(info.yamagandam).append("  •  குளிகை: ").append(info.guligai).append("\n");
+        sb.append("கௌரி: காலை ").append(info.gowriMorning).append(" • மாலை ").append(info.gowriEvening).append("\n");
+        sb.append("🌅 உதயம்: ").append(info.sunrise).append("  •  🌇 அஸ்தமனம்: ").append(info.sunset);
+        if (isValar) sb.append("\n★ வளர்பிறை சுபமுகூர்த்த நாள் (reference)");
+        if (isThei) sb.append("\n◇ தேய்பிறை சுபமுகூர்த்த நாள் (reference)");
+        for (FestivalData.EventItem ev : events) {
+            sb.append("\n").append(ev.icon).append(" ").append(ev.getDisplayTitle(en));
+            if (!ev.note.isEmpty()) {
+                sb.append("\n   ↳ ").append(ev.note);
+            }
+        }
+        if (!notes.isEmpty()) {
+            sb.append("\n\n✎ குறிப்புகள்:");
+            for (NotesHelper.NoteItem n : notes) {
+                sb.append("\n  • ").append(n.completed ? "✓ " : "").append(n.text);
+            }
+        }
         tvSelectedDayDetails.setText(sb.toString());
     }
 
@@ -928,12 +1123,27 @@ public class MainActivity extends Activity {
         btnFilterAll.setOnClickListener(v -> { eventFilter = "all"; renderEventsList(); });
         btnFilterFest.setOnClickListener(v -> { eventFilter = "festival"; renderEventsList(); });
         btnFilterVir.setOnClickListener(v -> { eventFilter = "viratham"; renderEventsList(); });
+        if (btnFilterHol != null) {
+            btnFilterHol.setOnClickListener(v -> { eventFilter = FestivalData.CAT_HOLIDAY; renderEventsList(); });
+        }
+        if (etEventSearch != null) {
+            etEventSearch.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    eventSearchQuery = s.toString().trim().toLowerCase(Locale.ROOT);
+                    renderEventsList();
+                }
+                @Override public void afterTextChanged(Editable s) {}
+            });
+        }
     }
 
     private void renderEventsList() {
         boolean all = "all".equals(eventFilter);
         boolean fest = "festival".equals(eventFilter);
         boolean vir = "viratham".equals(eventFilter);
+        boolean hol = FestivalData.CAT_HOLIDAY.equals(eventFilter);
+        boolean en = WidgetPrefs.isEnglish(this);
 
         btnFilterAll.setBackgroundResource(all ? R.drawable.bg_nav_active : R.drawable.bg_row_item);
         btnFilterAll.setTextColor(all ? Color.WHITE : Color.parseColor("#1F2937"));
@@ -941,16 +1151,39 @@ public class MainActivity extends Activity {
         btnFilterFest.setTextColor(fest ? Color.WHITE : Color.parseColor("#1F2937"));
         btnFilterVir.setBackgroundResource(vir ? R.drawable.bg_nav_active : R.drawable.bg_row_item);
         btnFilterVir.setTextColor(vir ? Color.WHITE : Color.parseColor("#1F2937"));
+        if (btnFilterHol != null) {
+            btnFilterHol.setBackgroundResource(hol ? R.drawable.bg_nav_active : R.drawable.bg_row_item);
+            btnFilterHol.setTextColor(hol ? Color.WHITE : Color.parseColor("#1F2937"));
+        }
 
         llEventsList.removeAllViews();
-        List<FestivalData.EventItem> items = FestivalData.getAllEvents2027(eventFilter);
-        int limit = Math.min(items.size(), 60);
-        for (int i = 0; i < limit; i++) {
-            FestivalData.EventItem item = items.get(i);
-            String mName = Muhurtham2027Data.getMonth(item.monthIndex).taName;
+        int targetYear = (calYear == 2028) ? 2028 : 2027;
+        List<FestivalData.EventItem> items = FestivalData.getEventsForYear(targetYear, eventFilter);
+
+        int shown = 0;
+        for (FestivalData.EventItem item : items) {
+            String dispTitle = item.getDisplayTitle(en);
+            if (!eventSearchQuery.isEmpty()) {
+                String hay = (item.title + " " + item.titleEn + " " + item.note).toLowerCase(Locale.ROOT);
+                if (!hay.contains(eventSearchQuery)) continue;
+            }
+            if (shown >= 80) break;
+
+            String mName = en ? Muhurtham2027Data.getMonth(item.monthIndex).enName
+                    : Muhurtham2027Data.getMonth(item.monthIndex).taName;
             TextView row = new TextView(this);
-            row.setText(item.icon + "  " + item.day + " " + mName + " 2027 — " + item.title);
-            row.setTextColor("festival".equals(item.category) ? Color.parseColor("#9D174D") : Color.parseColor("#1F2937"));
+            StringBuilder text = new StringBuilder();
+            text.append(item.icon).append("  ").append(item.day).append(" ")
+                .append(mName).append(" ").append(item.year).append(" — ").append(dispTitle);
+            if (FestivalData.CAT_HOLIDAY.equals(item.category)) {
+                text.append(" [விடுமுறை]");
+            }
+            if (!item.note.isEmpty()) {
+                text.append("\n     ").append(item.note);
+            }
+            row.setText(text.toString());
+            row.setTextColor(FestivalData.CAT_HOLIDAY.equals(item.category) ? Color.parseColor("#9A1B32")
+                    : ("festival".equals(item.category) ? Color.parseColor("#9D174D") : Color.parseColor("#1F2937")));
             row.setTextSize(12f);
             row.setPadding(24, 15, 24, 15);
             row.setBackgroundResource(R.drawable.bg_row_item);
@@ -959,6 +1192,17 @@ public class MainActivity extends Activity {
             lp.setMargins(0, 0, 0, 7);
             row.setLayoutParams(lp);
             llEventsList.addView(row);
+            shown++;
+        }
+
+        if (shown == 0) {
+            TextView empty = new TextView(this);
+            empty.setText(en ? "No matching events for " + targetYear
+                    : targetYear + " ஆண்டிற்குப் பொருந்தும் நிகழ்வுகள் இல்லை");
+            empty.setTextColor(Color.parseColor("#6B7280"));
+            empty.setTextSize(12f);
+            empty.setPadding(16, 20, 16, 20);
+            llEventsList.addView(empty);
         }
     }
 
@@ -1043,7 +1287,126 @@ public class MainActivity extends Activity {
     private void setupExpenseSection() {
         findViewById(R.id.btn_add_income).setOnClickListener(v -> addExpenseItem(true));
         findViewById(R.id.btn_add_expense).setOnClickListener(v -> addExpenseItem(false));
+        View btnBudget = findViewById(R.id.btn_set_budget);
+        if (btnBudget != null) {
+            btnBudget.setOnClickListener(v -> {
+                final EditText input = new EditText(this);
+                input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+                int cur = WidgetPrefs.getMonthlyBudget(this);
+                if (cur > 0) input.setText(String.valueOf(cur));
+                input.setHint("மாதாந்திர பட்ஜெட் ₹");
+                input.setPadding(36, 28, 36, 28);
+                new AlertDialog.Builder(this)
+                        .setTitle("🎯 மாதாந்திர செலவு பட்ஜெட்")
+                        .setView(input)
+                        .setPositiveButton("சேமி", (d, w) -> {
+                            try {
+                                String s = input.getText().toString().trim();
+                                int b = s.isEmpty() ? 0 : Integer.parseInt(s);
+                                WidgetPrefs.setMonthlyBudget(this, b);
+                                renderExpensesList();
+                            } catch (Exception ignored) {}
+                        })
+                        .setNegativeButton("ரத்து", null)
+                        .show();
+            });
+        }
+        View btnCsv = findViewById(R.id.btn_export_csv);
+        if (btnCsv != null) {
+            btnCsv.setOnClickListener(v -> {
+                new AlertDialog.Builder(this)
+                        .setTitle("📤 CSV Export")
+                        .setMessage("வரவு/செலவு தரவு unencrypted CSV கோப்பாக உங்கள் சாதனத்தில் சேமிக்கப்படும். தொடரலாமா?")
+                        .setPositiveButton("Save CSV", (d, w) -> {
+                            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                            intent.addCategory(Intent.CATEGORY_OPENABLE);
+                            intent.setType("text/csv");
+                            intent.putExtra(Intent.EXTRA_TITLE, "tamil_calendar_expenses.csv");
+                            startActivityForResult(intent, REQ_EXPORT_CSV);
+                        })
+                        .setNegativeButton("ரத்து", null)
+                        .show();
+            });
+        }
+        View btnExpBackup = findViewById(R.id.btn_backup_export);
+        if (btnExpBackup != null) {
+            btnExpBackup.setOnClickListener(v -> {
+                new AlertDialog.Builder(this)
+                        .setTitle("⚠️ Unencrypted Local Backup")
+                        .setMessage("இந்த backup கோப்பு (குறிப்புகள், வரவு/செலவு, ரிமைண்டர்) unencrypted JSON ஆக சேமிக்கப்படும். பாதுகாப்பான இடத்தில் வைக்கவும். தொடரலாமா?")
+                        .setPositiveButton("Export", (d, w) -> {
+                            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                            intent.addCategory(Intent.CATEGORY_OPENABLE);
+                            intent.setType("application/json");
+                            intent.putExtra(Intent.EXTRA_TITLE, "tamil_calendar_backup_v1.json");
+                            startActivityForResult(intent, REQ_EXPORT_BACKUP);
+                        })
+                        .setNegativeButton("ரத்து", null)
+                        .show();
+            });
+        }
+        View btnImpBackup = findViewById(R.id.btn_backup_import);
+        if (btnImpBackup != null) {
+            btnImpBackup.setOnClickListener(v -> {
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                startActivityForResult(intent, REQ_IMPORT_BACKUP);
+            });
+        }
         renderExpensesList();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        if (requestCode == REQ_EXPORT_CSV) {
+            try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+                os.write(BackupHelper.buildExpensesCsv(this).getBytes("UTF-8"));
+                Toast.makeText(this, "CSV Export முடிந்தது!", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "CSV Export தோல்வி: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        } else if (requestCode == REQ_EXPORT_BACKUP) {
+            try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+                os.write(BackupHelper.buildBackupJson(this).getBytes("UTF-8"));
+                Toast.makeText(this, "Backup சேமிக்கப்பட்டது!", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Backup தோல்வி: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        } else if (requestCode == REQ_IMPORT_BACKUP) {
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(getContentResolver().openInputStream(uri), "UTF-8"))) {
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = br.readLine()) != null) sb.append(line).append('\n');
+                final String jsonStr = sb.toString();
+                String summary = BackupHelper.getBackupSummary(jsonStr);
+                new AlertDialog.Builder(this)
+                        .setTitle("📥 Backup மீட்டமைக்கவா?")
+                        .setMessage("கண்டறியப்பட்ட தரவு:\n" + summary + "\n\nதற்போது உள்ள தரவுகள் இந்த backup மூலம் புதுப்பிக்கப்படும். தொடரலாமா?")
+                        .setPositiveButton("Restore", (d, w) -> {
+                            try {
+                                BackupHelper.restoreBackupJson(this, jsonStr);
+                                renderExpensesList();
+                                renderRemindersList();
+                                renderCalendarGrid();
+                                renderPreview();
+                                TamilRasiWidgetProvider.updateAllWidgets(this);
+                                MuhurthamCalendarWidgetProvider.updateAllWidgets(this);
+                                CountdownWidgetProvider.updateAllWidgets(this);
+                                Toast.makeText(this, "Backup வெற்றிகரமாக மீட்டமைக்கப்பட்டது!", Toast.LENGTH_LONG).show();
+                            } catch (Exception ex) {
+                                Toast.makeText(this, "Restore தோல்வி: " + ex.getMessage(), Toast.LENGTH_LONG).show();
+                            }
+                        })
+                        .setNegativeButton("ரத்து", null)
+                        .show();
+            } catch (Exception e) {
+                Toast.makeText(this, "தவறான backup கோப்பு: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     private void addExpenseItem(boolean isIncome) {
@@ -1117,7 +1480,13 @@ public class MainActivity extends Activity {
             }
         }
         int balance = incomeTotal - expenseTotal;
-        tvExpenseSummary.setText("வரவு: ₹" + incomeTotal + "  •  செலவு: ₹" + expenseTotal + "  •  இருப்பு: ₹" + balance);
+        int budget = WidgetPrefs.getMonthlyBudget(this);
+        String summary = "வரவு: ₹" + incomeTotal + "  •  செலவு: ₹" + expenseTotal + "  •  இருப்பு: ₹" + balance;
+        if (budget > 0) {
+            int pct = Math.min(999, (expenseTotal * 100) / budget);
+            summary += "\n🎯 பட்ஜெட்: ₹" + expenseTotal + " / ₹" + budget + " (" + pct + "%)";
+        }
+        tvExpenseSummary.setText(summary);
     }
 
     private void setupToolsTab() {

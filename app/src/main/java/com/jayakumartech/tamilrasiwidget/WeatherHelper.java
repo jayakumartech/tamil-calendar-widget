@@ -43,6 +43,8 @@ public final class WeatherHelper {
         new City("வேலூர்", "Vellore", 12.9165, 79.1325),
         new City("தஞ்சாவூர்", "Thanjavur", 10.7870, 79.1378),
         new City("தூத்துக்குடி", "Thoothukudi", 8.7642, 78.1348),
+        new City("கள்ளக்குறிச்சி", "Kallakurichi", 11.7384, 78.9639),
+        new City("பெரம்பலூர்", "Perambalur", 11.2342, 78.8807),
         new City("பெங்களூரு", "Bengaluru", 12.9716, 77.5946)
     };
 

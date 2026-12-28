@@ -1,39 +1,47 @@
-# தமிழ் காலண்டர் & ராசி விட்ஜெட் (Tamil Calendar Widget)
+# Tamil Calendar Widget (`com.jayakumartech.tamilrasiwidget`)
 
-நெத்ரா தமிழ் காலண்டர் (Nithra Tamil Calendar) பாணியிலான இலகுவான, கலர்ஃபுல்லான **Android App + Home Screen Widgets** (v2.0).
+Offline-first native Android (Java/XML, zero third-party dependencies) Tamil Calendar, Panchangam, Rasi Palan, Suba Muhurtham, and Personal Utility app with 3 home screen widgets.
 
-## ✨ முக்கிய அம்சங்கள் (Current Features — v2.0)
+## Current Local Version
+- **Version:** `v7.1` (`versionCode = 19`)
+- **Package ID:** `com.jayakumartech.tamilrasiwidget`
+- **minSdk / targetSdk / compileSdk:** `26 / 35 / 35`
 
-1. **முதன்மை விட்ஜெட் (`தமிழ் கேலண்டர் & ராசி பலன்`):**
-   - Live Clock (`12h` / `24h` format)
-   - ஆங்கில & தமிழ் மாத தேதி (`சனி • 26 டிச • மார்கழி 11`)
-   - Battery % indicator
-   - நல்ல நேரம் & கெட்ட நேரம் (ராகு காலம்)
-   - நோக்கு நாள் (`மேல்நோக்கு` / `கீழ்நோக்கு` / `சமநோக்கு`)
-   - சுபமுகூர்த்தம் countdown
-   - உங்கள் **Default ராசி பலன்** + அதிர்ஷ்ட எண் + சுப நிலை
-   - **5 Themes:** `Royal`, `Sunset`, `Ocean`, `Glass`, `Gold` + **Auto Night Mode** (6 PM – 6 AM)
-   - **தமிழ் / English** மொழி switch & **Tap-to-Refresh** calendar leaf
+## Key Features
+- **Dual English + Tamil Primary Monthly Calendar** powered by `TamilDateEngine` (verified 2027 Tamil solar boundaries, Lahiri ayanamsa, Chennai sunset rule, IST).
+  - Supports `Dual`, `Tamil-focused`, and `Gregorian-focused` display modes.
+  - Optional Tamil numerals (`௧௨௩`).
+  - Today, Go-to-Date, and Tamil-month-jump navigation.
+  - Distinct accessible markers (`●`, `★`, `◇`, `✎`) and TalkBack descriptions.
+- **Verified 2027 Holidays & Festivals (`FestivalData.java`)**
+  - All 22 official Tamil Nadu Government holidays (G.O. Ms. No. 613, Gazette Extraordinary No. 437, 6 Oct 2026) + 1 Apr bank-only annual closing note.
+  - Distinguishes official holidays from Panchangam observance dates (e.g., Ayutha Pooja 08 Oct holiday vs 09 Oct observance).
+  - Strict year separation (2027 vs 2028), multi-event date support, live search, and holiday category filter.
+- **3 Home Screen Widgets** (component IDs preserved for in-place updates):
+  1. `TamilRasiWidgetProvider` — Daily Tamil Calendar, live clock, Panchangam, battery %, weather badge & Rasi Palan.
+  2. `MuhurthamCalendarWidgetProvider` — 2027 Suba Muhurtham calendar (circled Valarpirai & plain Theipirai) with independent theme/language.
+  3. `CountdownWidgetProvider` — Compact 2×1 custom countdown widget.
+- **Everyday Utilities**
+  - Per-date Personal Notes (`NotesHelper`), Reminders (`ReminderHelper`), Daily Morning Alert (`DailyAlertReceiver`), Reboot/Update receiver (`BootReceiver`).
+  - 10-Porutham Checker, Age & Date-Difference Calculators, Expense Tracker with monthly budget & SAF CSV export.
+  - Versioned Local JSON Backup & Restore (`BackupHelper`) with unencrypted export warning & preview confirmation.
 
-2. **இரண்டாம் விட்ஜெட் (`2027 சுபமுகூர்த்த கேலண்டர்`):**
-   - `◀ / ▶` மாதங்களை மாற்றும் பட்டன்கள் (Jan–Dec 2027)
-   - மாத வாரியான **மொத்தம் | வளர்பிறை | தேய்பிறை** எண்ணிக்கை & தேதிகள்
+## Data Sources & Limitations
+- **Tamil Solar Boundaries (16 Dec 2026 – 31 Dec 2027):** Vedic Ephemeris 2027 sidereal Sankranti tables (Lahiri ayanamsa, Chennai sunset rule, IST) & DrikPanchang Chennai 2027. Years outside this verified range return `verified = false` instead of repeating 2027 data.
+- **2027 Public Holidays:** Tamil Nadu Government Gazette Extraordinary No. 437 (G.O. Ms. No. 613, 6 Oct 2026).
+- **Approximations:** Sunrise/sunset, lunar paksham, viratham lunar days, and Nokku Naal cycle are offline approximate reference values — verify auspicious ceremonies with a local Panchangam.
 
-3. **ஆப் உள்ள (App Dashboard):**
-   - 2027 முழு ஆண்டு சுபமுகூர்த்த பட்டியல்
-   - எமகண்டம், பட்சம் (`வளர்பிறை / தேய்பிறை`)
-   - பௌர்ணமி & அமாவாசை countdown
-   - வரவிருக்கும் பண்டிகை countdown
-   - தினசரி திருக்குறள் + பொருள்
-   - 1-Line Personal Note / Reminder
-   - 12 ராசி இன்றைய பலன்
-
-> **குறிப்பு:** சுபமுகூர்த்தம், நோக்கு நாள், பட்சம், அமாவாசை/பௌர்ணமி ஆகியவை ஆஃப்லைன் குறிப்புகளாகும். முக்கிய குடும்ப/கோயில் நிகழ்வுகளுக்கு உள்ளூர் பஞ்சாங்கத்தோடு சரிபார்த்துக்கோங்க.
-
-## 🏗️ Build APK
-GitHub Actions (`Build Android APK`) தானாகவே debug APK-ஐ build செய்து Artifacts-ல் upload செய்யும்.
-உங்கள் கணினியில் build செய்ய:
+## Build & Verify
 ```bash
-gradle assembleDebug
+# Run pure-Java regression tests
+mkdir -p /tmp/ytc_test
+javac -encoding UTF-8 -d /tmp/ytc_test \
+  app/src/main/java/com/jayakumartech/tamilrasiwidget/TamilDateEngine.java \
+  app/src/main/java/com/jayakumartech/tamilrasiwidget/Muhurtham2027Data.java \
+  app/src/main/java/com/jayakumartech/tamilrasiwidget/FestivalData.java \
+  tests/CalendarRegressionTest.java
+java -cp /tmp/ytc_test CalendarRegressionTest
+
+# Build signed Release APK
+gradle assembleRelease --no-daemon
 ```
-Output: `app/build/outputs/apk/debug/app-debug.apk`
