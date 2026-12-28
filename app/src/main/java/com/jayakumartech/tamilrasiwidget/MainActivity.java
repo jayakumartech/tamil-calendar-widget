@@ -186,8 +186,17 @@ public class MainActivity extends Activity {
         if (versionBadge != null) {
             versionBadge.setOnClickListener(v -> AppUpdater.checkForUpdate(this, true));
         }
+        RemoteCalendarSync.applyCachedIfPresent(this);
         setupV73Features();
         WhatsNewHelper.showIfUpdated(this);
+        RemoteCalendarSync.syncAsync(this, false, (updated, msg) -> {
+            if (updated) {
+                renderMuhPreview();
+                renderPreview();
+                renderCalendarGrid();
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+            }
+        });
         AppUpdater.checkForUpdate(this, false);
     }
 
@@ -271,27 +280,26 @@ public class MainActivity extends Activity {
         muhPreviewSummary = muhPreview.findViewById(R.id.muh_summary_line);
         muhPreviewLegend = muhPreview.findViewById(R.id.muh_legend_line);
         muhPreviewRow1 = muhPreview.findViewById(R.id.md_row_1);
-        muhPreviewRow2 = muhPreview.findViewById(R.id.md_row_2);
         muhPreviewSlots = new View[]{
             muhPreview.findViewById(R.id.md_slot_0), muhPreview.findViewById(R.id.md_slot_1),
             muhPreview.findViewById(R.id.md_slot_2), muhPreview.findViewById(R.id.md_slot_3),
             muhPreview.findViewById(R.id.md_slot_4), muhPreview.findViewById(R.id.md_slot_5),
             muhPreview.findViewById(R.id.md_slot_6), muhPreview.findViewById(R.id.md_slot_7),
-            muhPreview.findViewById(R.id.md_slot_8)
+            muhPreview.findViewById(R.id.md_slot_8), muhPreview.findViewById(R.id.md_slot_9)
         };
         muhPreviewNums = new TextView[]{
             muhPreview.findViewById(R.id.md_num_0), muhPreview.findViewById(R.id.md_num_1),
             muhPreview.findViewById(R.id.md_num_2), muhPreview.findViewById(R.id.md_num_3),
             muhPreview.findViewById(R.id.md_num_4), muhPreview.findViewById(R.id.md_num_5),
             muhPreview.findViewById(R.id.md_num_6), muhPreview.findViewById(R.id.md_num_7),
-            muhPreview.findViewById(R.id.md_num_8)
+            muhPreview.findViewById(R.id.md_num_8), muhPreview.findViewById(R.id.md_num_9)
         };
         muhPreviewDows = new TextView[]{
             muhPreview.findViewById(R.id.md_dow_0), muhPreview.findViewById(R.id.md_dow_1),
             muhPreview.findViewById(R.id.md_dow_2), muhPreview.findViewById(R.id.md_dow_3),
             muhPreview.findViewById(R.id.md_dow_4), muhPreview.findViewById(R.id.md_dow_5),
             muhPreview.findViewById(R.id.md_dow_6), muhPreview.findViewById(R.id.md_dow_7),
-            muhPreview.findViewById(R.id.md_dow_8)
+            muhPreview.findViewById(R.id.md_dow_8), muhPreview.findViewById(R.id.md_dow_9)
         };
 
         tvCalYear = findViewById(R.id.tv_cal_year);
@@ -549,18 +557,14 @@ public class MainActivity extends Activity {
 
         List<MuhurthamCalendarWidgetProvider.DayEntry> entries =
                 MuhurthamCalendarWidgetProvider.getSortedEntries(monthIndex);
-        muhPreviewRow1.setVisibility(entries.size() > 3 ? View.VISIBLE : View.GONE);
-        if (muhPreviewRow2 != null) {
-            muhPreviewRow2.setVisibility(entries.size() > 6 ? View.VISIBLE : View.GONE);
-        }
+        muhPreviewRow1.setVisibility(entries.size() > 5 ? View.VISIBLE : View.GONE);
 
         for (int i = 0; i < muhPreviewSlots.length; i++) {
             if (i < entries.size()) {
                 MuhurthamCalendarWidgetProvider.DayEntry e = entries.get(i);
                 muhPreviewSlots[i].setVisibility(View.VISIBLE);
                 muhPreviewNums[i].setText(String.valueOf(e.day));
-                String dow = en ? e.enDow : e.taDow;
-                if (dow.length() > 4 && !en) dow = dow.substring(0, 3);
+                String dow = en ? e.enDow : e.taDowShort;
                 String tDate = en ? e.enDateShort : e.taDateShort;
                 muhPreviewDows[i].setText(tDate.isEmpty() ? dow : (tDate + " • " + dow));
                 if (e.isValarpirai) {
@@ -2017,6 +2021,7 @@ public class MainActivity extends Activity {
         boolean use24h = WidgetPrefs.isUse24Hour(this);
         boolean dark = WidgetPrefs.isAppDarkMode(this);
 
+        String revInfo = RemoteCalendarSync.getRevisionInfo(this);
         String[] options = new String[]{
             "🌐 மொழி / Language: " + langLabel,
             "📏 விட்ஜெட் எழுத்து அளவு: " + scaleLabel,
@@ -2024,6 +2029,7 @@ public class MainActivity extends Activity {
             "⏰ 24-Hour Clock: " + (use24h ? "ON" : "OFF"),
             "🏠 4×3 மாதாந்திர காலண்டர் விட்ஜெட் சேர்",
             "📚 சேமித்த திருக்குறள்கள்",
+            "🔄 Online டேட்டா Sync (" + revInfo + ")",
             "🎉 புதிய மாற்றங்கள் (What's New)",
             "↻ அப்டேட் சரிபார் (Check Update)"
         };
@@ -2065,8 +2071,16 @@ public class MainActivity extends Activity {
                     } else if (which == 5) {
                         showSavedKuralsDialog();
                     } else if (which == 6) {
-                        WhatsNewHelper.showDialog(this, "7.3");
+                        Toast.makeText(this, "Online டேட்டா செக் செய்கிறது...", Toast.LENGTH_SHORT).show();
+                        RemoteCalendarSync.syncAsync(this, true, (updated, msg) -> {
+                            renderMuhPreview();
+                            renderPreview();
+                            renderCalendarGrid();
+                            Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+                        });
                     } else if (which == 7) {
+                        WhatsNewHelper.showDialog(this, "7.4");
+                    } else if (which == 8) {
                         AppUpdater.checkForUpdate(this, true);
                     }
                 })

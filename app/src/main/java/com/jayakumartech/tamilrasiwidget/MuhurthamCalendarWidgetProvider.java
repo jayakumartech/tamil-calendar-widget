@@ -23,16 +23,16 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
     public static final class DayEntry implements Comparable<DayEntry> {
         public final int day;
         public final boolean isValarpirai;
-        public final String taDow;
+        public final String taDowShort;
         public final String enDow;
         public final String taDateShort;
         public final String enDateShort;
 
-        public DayEntry(int day, boolean isValarpirai, String taDow, String enDow,
+        public DayEntry(int day, boolean isValarpirai, String taDowShort, String enDow,
                         String taDateShort, String enDateShort) {
             this.day = day;
             this.isValarpirai = isValarpirai;
-            this.taDow = taDow;
+            this.taDowShort = taDowShort;
             this.enDow = enDow;
             this.taDateShort = taDateShort;
             this.enDateShort = enDateShort;
@@ -44,20 +44,19 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
         }
     }
 
+    private static final String[] TA_DOW_COMPACT = {"ஞா", "தி", "செ", "பு", "வி", "வெ", "ச"};
+
     private static final int[] SLOT_IDS = {
-        R.id.md_slot_0, R.id.md_slot_1, R.id.md_slot_2,
-        R.id.md_slot_3, R.id.md_slot_4, R.id.md_slot_5,
-        R.id.md_slot_6, R.id.md_slot_7, R.id.md_slot_8
+        R.id.md_slot_0, R.id.md_slot_1, R.id.md_slot_2, R.id.md_slot_3, R.id.md_slot_4,
+        R.id.md_slot_5, R.id.md_slot_6, R.id.md_slot_7, R.id.md_slot_8, R.id.md_slot_9
     };
     private static final int[] NUM_IDS = {
-        R.id.md_num_0, R.id.md_num_1, R.id.md_num_2,
-        R.id.md_num_3, R.id.md_num_4, R.id.md_num_5,
-        R.id.md_num_6, R.id.md_num_7, R.id.md_num_8
+        R.id.md_num_0, R.id.md_num_1, R.id.md_num_2, R.id.md_num_3, R.id.md_num_4,
+        R.id.md_num_5, R.id.md_num_6, R.id.md_num_7, R.id.md_num_8, R.id.md_num_9
     };
     private static final int[] DOW_IDS = {
-        R.id.md_dow_0, R.id.md_dow_1, R.id.md_dow_2,
-        R.id.md_dow_3, R.id.md_dow_4, R.id.md_dow_5,
-        R.id.md_dow_6, R.id.md_dow_7, R.id.md_dow_8
+        R.id.md_dow_0, R.id.md_dow_1, R.id.md_dow_2, R.id.md_dow_3, R.id.md_dow_4,
+        R.id.md_dow_5, R.id.md_dow_6, R.id.md_dow_7, R.id.md_dow_8, R.id.md_dow_9
     };
 
     public static List<DayEntry> getSortedEntries(int monthIndex) {
@@ -68,18 +67,24 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
         for (int d : m.valarpiraiDays) {
             c.clear();
             c.set(2027, m.monthIndex, d);
+            int dowIdx = Math.max(0, Math.min(6, c.get(Calendar.DAY_OF_WEEK) - 1));
             TamilDateEngine.TamilDate td = TamilDateEngine.fromYmd(2027, m.monthIndex, d);
-            String taShort = td.verified ? td.formatShort(false, false) : "";
-            String enShort = td.verified ? td.formatShort(true, false) : "";
-            entries.add(new DayEntry(d, true, RasiData.getTamilDayShort(c), RasiData.getEnglishDayShort(c), taShort, enShort));
+            entries.add(new DayEntry(
+                    d, true, TA_DOW_COMPACT[dowIdx], RasiData.getEnglishDayShort(c),
+                    td.verified ? td.formatShort(false, false) : "",
+                    td.verified ? td.formatShort(true, false) : ""
+            ));
         }
         for (int d : m.theipiraiDays) {
             c.clear();
             c.set(2027, m.monthIndex, d);
+            int dowIdx = Math.max(0, Math.min(6, c.get(Calendar.DAY_OF_WEEK) - 1));
             TamilDateEngine.TamilDate td = TamilDateEngine.fromYmd(2027, m.monthIndex, d);
-            String taShort = td.verified ? td.formatShort(false, false) : "";
-            String enShort = td.verified ? td.formatShort(true, false) : "";
-            entries.add(new DayEntry(d, false, RasiData.getTamilDayShort(c), RasiData.getEnglishDayShort(c), taShort, enShort));
+            entries.add(new DayEntry(
+                    d, false, TA_DOW_COMPACT[dowIdx], RasiData.getEnglishDayShort(c),
+                    td.verified ? td.formatShort(false, false) : "",
+                    td.verified ? td.formatShort(true, false) : ""
+            ));
         }
         Collections.sort(entries);
         return entries;
@@ -138,29 +143,26 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.muh_month_name, m.enName + " 2027 • " + tamilSpan);
             views.setTextViewText(R.id.muh_summary_line,
                     "Muhurtham: " + m.getTotal() + "  •  Valar: " + m.getValarCount() + "  •  Thei: " + m.getTheiCount());
-            views.setTextViewText(R.id.muh_legend_line, "⭕ Valarpirai (Circled)    ▫ Theipirai (Plain)");
+            views.setTextViewText(R.id.muh_legend_line, "⭕ Valarpirai    ▫ Theipirai");
         } else {
             views.setTextViewText(R.id.muh_month_name, m.taName + " 2027 • " + tamilSpan);
             views.setTextViewText(R.id.muh_summary_line,
                     "முகூர்த்தம்: " + m.getTotal() + "  •  வளர்: " + m.getValarCount() + "  •  தேய்: " + m.getTheiCount());
-            views.setTextViewText(R.id.muh_legend_line, "⭕ வளர்பிறை (ரவுண்ட்)    ▫ தேய்பிறை (சாதாரணம்)");
+            views.setTextViewText(R.id.muh_legend_line, "⭕ வளர்பிறை    ▫ தேய்பிறை");
         }
         views.setViewVisibility(R.id.muh_legend_line, showLegend ? View.VISIBLE : View.GONE);
 
         List<DayEntry> entries = getSortedEntries(monthIndex);
-        views.setViewVisibility(R.id.md_row_1, entries.size() > 3 ? View.VISIBLE : View.GONE);
-        views.setViewVisibility(R.id.md_row_2, entries.size() > 6 ? View.VISIBLE : View.GONE);
+        views.setViewVisibility(R.id.md_row_1, entries.size() > 5 ? View.VISIBLE : View.GONE);
 
         for (int i = 0; i < SLOT_IDS.length; i++) {
             if (i < entries.size()) {
                 DayEntry e = entries.get(i);
                 views.setViewVisibility(SLOT_IDS[i], View.VISIBLE);
                 views.setTextViewText(NUM_IDS[i], String.valueOf(e.day));
-                String dow = en ? e.enDow : e.taDow;
-                if (dow.length() > 4 && !en) dow = dow.substring(0, 3);
+                String dow = en ? e.enDow : e.taDowShort;
                 String tDate = en ? e.enDateShort : e.taDateShort;
-                String subLabel = tDate.isEmpty() ? dow : (tDate + " • " + dow);
-                views.setTextViewText(DOW_IDS[i], subLabel);
+                views.setTextViewText(DOW_IDS[i], tDate.isEmpty() ? dow : (tDate + " • " + dow));
 
                 if (e.isValarpirai) {
                     views.setInt(NUM_IDS[i], "setBackgroundResource", R.drawable.bg_muh_circle_valar);

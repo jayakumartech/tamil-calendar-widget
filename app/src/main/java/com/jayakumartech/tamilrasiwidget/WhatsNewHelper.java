@@ -34,15 +34,13 @@ public final class WhatsNewHelper {
     public static void showDialog(Activity activity, String versionName) {
         String ver = (versionName == null || versionName.isEmpty()) ? "7.3" : versionName;
         String body =
-                "• ⏰ Live Time Status & இன்றைய ஹோரை (Hora)\n"
-                + "• 📝 முழு Notes & Tasks Manager (Search, Pin, Edit, Done)\n"
-                + "• 🎂 Yearly Repeating Birthdays & Anniversaries (1-day alert)\n"
-                + "• ⭐ திருக்குறள் Bookmark & விரிவாக்கப்பட்ட தொகுப்பு\n"
-                + "• 🏠 புதிய 4×3 Dual English+Tamil மாதாந்திர விட்ஜெட்\n"
-                + "• 📏 Widget Font Size & Transparency Settings\n"
-                + "• ⚙️ Organized Settings (Language, Theme, Clock, Week Start)\n"
-                + "• 🔔 Update Push Notification + Post-Update What's New!\n"
-                + "• 📅 முந்தைய v7.2: 63 சரிபார்க்கப்பட்ட 2027 முகூர்த்த தேதிகள் & தமிழ் தேதி!";
+                "• 📐 2வது முகூர்த்த விட்ஜெட் 5×2 layout (எந்த மாதமும் cut ஆகாது!)\n"
+                + "• 🌐 Online Verified Data Auto-Sync (calendar_2027.json)\n"
+                + "• 🏷️ சுத்தமான தமிழ் கிழமைகள் (ஞா, தி, செ, பு, வி, வெ, ச)\n"
+                + "• ⚙️ Settings-ல் 'Online டேட்டா Sync' ஆப்ஷன் & Revision தேதி\n"
+                + "• ⏰ Live Time Status & இன்றைய ஹோரை (Hora)\n"
+                + "• 📝 முழு Notes & Tasks Manager (Search, Pin, Done, Delete)\n"
+                + "• 🔔 Update Push Notification + Post-Update What's New!";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "year": 2027,
+  "revision_date": "2026-12-28",
+  "sources": [
+    "Tamil Nadu Government Gazette Extraordinary No. 437 (G.O. Ms. No. 613, 6 Oct 2026)",
+    "Vedic Ephemeris 2027 Sidereal Sankranti tables (Lahiri ayanamsa, Chennai sunset rule, IST)",
+    "Om Tamil Calendar Chennai / Indian Wedding Planners 2027 Muhurtham Guide"
+  ],
+  "muhurtham_2027": [
+    {"month": 0,  "valarpirai": [20],                "theipirai": [28]},
+    {"month": 1,  "valarpirai": [8, 10, 11, 18],     "theipirai": [1, 5, 25, 26]},
+    {"month": 2,  "valarpirai": [10, 11, 17, 18],    "theipirai": [4, 24, 25]},
+    {"month": 3,  "valarpirai": [11, 12, 18],        "theipirai": [1, 4, 23, 26]},
+    {"month": 4,  "valarpirai": [9, 12, 16, 17, 19], "theipirai": [3, 23, 26, 27]},
+    {"month": 5,  "valarpirai": [7, 10, 13, 17],     "theipirai": [24, 25]},
+    {"month": 6,  "valarpirai": [5, 9, 14],          "theipirai": []},
+    {"month": 7,  "valarpirai": [],                  "theipirai": [20, 29]},
+    {"month": 8,  "valarpirai": [3, 5, 12, 13],      "theipirai": [17]},
+    {"month": 9,  "valarpirai": [],                  "theipirai": [20, 22, 27, 28]},
+    {"month": 10, "valarpirai": [1, 5, 10, 11],      "theipirai": [18, 25]},
+    {"month": 11, "valarpirai": [2, 8, 9],           "theipirai": [16]}
+  ],
+  "notes": "Online-synced verified dataset. Updated automatically without requiring an APK reinstall."
+}
