@@ -7,4 +7,6 @@
     <string name="muhurtham_widget_desc">2027 மாத வாரியான சுபமுகூர்த்த நாட்கள் (வளர்பிறை &amp; தேய்பிறை) விட்ஜெட்.</string>
     <string name="countdown_widget_name">சிறப்பு நாள் Countdown (2×1)</string>
     <string name="countdown_widget_desc">உங்கள் பிறந்தநாள் அல்லது முக்கிய நிகழ்வுக்கு Countdown காட்டும் சிறிய விட்ஜெட்.</string>
+    <string name="month_widget_name">தமிழ் மாத காலண்டர் (4×3)</string>
+    <string name="month_widget_desc">தமிழ் மாத இணைப்பு, இன்றைய நாள், முகூர்த்தம் மற்றும் பண்டிகை குறிப்பான்களுடன் மாதாந்திர விட்ஜெட்.</string>
 </resources>

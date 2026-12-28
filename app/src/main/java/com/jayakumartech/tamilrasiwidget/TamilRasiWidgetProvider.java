@@ -164,6 +164,16 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_rasi_trend, rasi.trends[trendIdx]);
         views.setTextViewText(R.id.widget_rasi_text, rasi.messages[idx]);
 
+        // Configurable font scale (0=small, 1=normal, 2=large)
+        int fScale = WidgetPrefs.getWidgetFontScale(context);
+        float mult = fScale == 0 ? 0.88f : (fScale == 2 ? 1.14f : 1.0f);
+        views.setTextViewTextSize(R.id.widget_date_line, android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f * mult);
+        views.setTextViewTextSize(R.id.widget_nalla_neram, android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f * mult);
+        views.setTextViewTextSize(R.id.widget_ketta_neram, android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f * mult);
+        views.setTextViewTextSize(R.id.widget_muhurtham_status, android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f * mult);
+        views.setTextViewTextSize(R.id.widget_rasi_name, android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f * mult);
+        views.setTextViewTextSize(R.id.widget_rasi_text, android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f * mult);
+
         // Tap anywhere on widget -> open MainActivity
         Intent launchIntent = new Intent(context, MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

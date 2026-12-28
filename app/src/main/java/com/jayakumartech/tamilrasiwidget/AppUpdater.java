@@ -2,9 +2,16 @@ package com.jayakumartech.tamilrasiwidget;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
@@ -116,6 +123,7 @@ public final class AppUpdater {
                 final String finalDownloadUrl = downloadUrl;
 
                 mainHandler.post(() -> {
+                    showUpdateNotification(activity, finalTag, finalNotes, finalDownloadUrl);
                     if (!activity.isFinishing() && !dialogShowing) {
                         showUpdateDialog(activity, finalTag, currentVersion, finalNotes, finalDownloadUrl, forceUpdate);
                     }
@@ -197,6 +205,42 @@ public final class AppUpdater {
         AlertDialog dialog = builder.create();
         dialog.setCanceledOnTouchOutside(!forceUpdate);
         dialog.show();
+    }
+
+    private static void showUpdateNotification(Activity activity, String newTag, String notes, String downloadUrl) {
+        try {
+            if (Build.VERSION.SDK_INT >= 33
+                    && activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                    != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+            NotificationManager nm = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            String chId = "tamil_app_updates";
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                NotificationChannel ch = new NotificationChannel(chId, "ஆப் அப்டேட்கள்", NotificationManager.IMPORTANCE_DEFAULT);
+                ch.setDescription("புதிய version அப்டேட் மற்றும் மாற்றங்கள்");
+                nm.createNotificationChannel(ch);
+            }
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl));
+            PendingIntent pi = PendingIntent.getActivity(
+                    activity, 9501, intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+            );
+            String cleanNotes = notes.replace("\r", "").trim();
+            String shortNotes = cleanNotes.length() > 140 ? cleanNotes.substring(0, 140) + "..." : cleanNotes;
+
+            Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                    ? new Notification.Builder(activity, chId)
+                    : new Notification.Builder(activity);
+            b.setSmallIcon(R.drawable.ic_launcher)
+                    .setContentTitle("🔔 புதிய அப்டேட் " + newTag + " தயார்!")
+                    .setContentText(shortNotes)
+                    .setStyle(new Notification.BigTextStyle().bigText(cleanNotes))
+                    .setAutoCancel(true)
+                    .setContentIntent(pi);
+            nm.notify(9501, b.build());
+        } catch (Exception ignored) {}
     }
 
     private static void openDownload(Activity activity, String url) {

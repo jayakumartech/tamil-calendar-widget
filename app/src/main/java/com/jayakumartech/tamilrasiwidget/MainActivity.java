@@ -186,6 +186,8 @@ public class MainActivity extends Activity {
         if (versionBadge != null) {
             versionBadge.setOnClickListener(v -> AppUpdater.checkForUpdate(this, true));
         }
+        setupV73Features();
+        WhatsNewHelper.showIfUpdated(this);
         AppUpdater.checkForUpdate(this, false);
     }
 
@@ -695,6 +697,7 @@ public class MainActivity extends Activity {
                     if (!text.isEmpty()) {
                         NotesHelper.addNote(this, calYear, calMonth, selectedDay, text);
                         renderCalendarGrid();
+                        renderNotesManager();
                         Toast.makeText(this, "குறிப்பு சேமிக்கப்பட்டது!", Toast.LENGTH_SHORT).show();
                     }
                 })
@@ -1802,5 +1805,284 @@ public class MainActivity extends Activity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    // ==================== v7.3 Features ====================
+    private String notesSearchQuery = "";
+
+    private void setupV73Features() {
+        View btnSettings = findViewById(R.id.btn_settings);
+        if (btnSettings != null) {
+            btnSettings.setOnClickListener(v -> showSettingsDialog());
+        }
+
+        updateHoraStrip();
+        View horaView = findViewById(R.id.tv_live_hora_status);
+        if (horaView != null) {
+            horaView.setOnClickListener(v -> {
+                String sched = HoraHelper.buildDayHoraSchedule(Calendar.getInstance());
+                new AlertDialog.Builder(this)
+                        .setTitle("⏰ இன்றைய ஹோரை அட்டவணை")
+                        .setMessage(sched)
+                        .setPositiveButton("சரி", null)
+                        .show();
+            });
+        }
+
+        // Expanded Thirukkural & Bookmark / Share
+        final Calendar today = Calendar.getInstance();
+        final DailyContentHelper.Kural dailyKural = DailyContentHelper.getDailyKural(today);
+        if (tvKuralLine != null) {
+            tvKuralLine.setText("குறள் " + dailyKural.number + ": " + dailyKural.line);
+        }
+        if (tvKuralMeaning != null) {
+            tvKuralMeaning.setText(dailyKural.meaning);
+        }
+        if (tvProverb != null) {
+            tvProverb.setText("💡 " + DailyContentHelper.getDailyProverb(today));
+        }
+
+        final Button btnBm = findViewById(R.id.btn_kural_bookmark);
+        if (btnBm != null) {
+            updateKuralBmLabel(btnBm, dailyKural.number);
+            btnBm.setOnClickListener(v -> {
+                boolean added = DailyContentHelper.toggleBookmark(this, dailyKural.number);
+                updateKuralBmLabel(btnBm, dailyKural.number);
+                Toast.makeText(this, added ? "குறள் சேமிக்கப்பட்டது ★" : "Bookmark நீக்கப்பட்டது", Toast.LENGTH_SHORT).show();
+            });
+        }
+        View btnSaved = findViewById(R.id.btn_kural_saved);
+        if (btnSaved != null) {
+            btnSaved.setOnClickListener(v -> showSavedKuralsDialog());
+        }
+        View btnKShare = findViewById(R.id.btn_kural_share);
+        if (btnKShare != null) {
+            btnKShare.setOnClickListener(v -> {
+                String msg = "📜 திருக்குறள் (" + dailyKural.number + ")\n"
+                        + dailyKural.line + "\n\nபொருள்: " + dailyKural.meaning
+                        + "\n\n💡 " + DailyContentHelper.getDailyProverb(today);
+                Intent si = new Intent(Intent.ACTION_SEND);
+                si.setType("text/plain");
+                si.putExtra(Intent.EXTRA_TEXT, msg);
+                startActivity(Intent.createChooser(si, "திருக்குறள் பகிர்க"));
+            });
+        }
+
+        // Full Notes & Tasks Manager
+        EditText etNotesSearch = findViewById(R.id.et_notes_search);
+        if (etNotesSearch != null) {
+            etNotesSearch.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    notesSearchQuery = s.toString().trim().toLowerCase(Locale.ROOT);
+                    renderNotesManager();
+                }
+                @Override public void afterTextChanged(Editable s) {}
+            });
+        }
+        renderNotesManager();
+
+        // Pin 4x3 Dual Month Calendar Widget
+        View btnAddMonth = findViewById(R.id.btn_add_month_widget);
+        if (btnAddMonth != null) {
+            btnAddMonth.setOnClickListener(v -> pinMonthWidget());
+        }
+    }
+
+    private void updateHoraStrip() {
+        TextView tv = findViewById(R.id.tv_live_hora_status);
+        if (tv == null) return;
+        Calendar now = Calendar.getInstance();
+        boolean en = WidgetPrefs.isEnglish(this);
+        tv.setText(HoraHelper.getCurrentTimeStatus(now, en) + "  •  " + HoraHelper.getCurrentHoraLine(now, en));
+    }
+
+    private void updateKuralBmLabel(Button btn, int kuralNum) {
+        boolean saved = DailyContentHelper.isBookmarked(this, kuralNum);
+        btn.setText(saved ? "★ சேமிக்கப்பட்டது" : "☆ Bookmark");
+    }
+
+    private void showSavedKuralsDialog() {
+        List<DailyContentHelper.Kural> saved = DailyContentHelper.getBookmarkedKurals(this);
+        if (saved.isEmpty()) {
+            new AlertDialog.Builder(this)
+                    .setTitle("📚 சேமித்த திருக்குறள்கள்")
+                    .setMessage("இன்னும் எந்தக் குறளையும் சேமிக்கவில்லை. '☆ Bookmark' பட்டனைத் தட்டவும்.")
+                    .setPositiveButton("சரி", null)
+                    .show();
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (DailyContentHelper.Kural k : saved) {
+            sb.append("★ குறள் ").append(k.number).append("\n")
+              .append(k.line).append("\n")
+              .append("→ ").append(k.meaning).append("\n\n");
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("📚 சேமித்த திருக்குறள்கள் (" + saved.size() + ")")
+                .setMessage(sb.toString().trim())
+                .setPositiveButton("சரி", null)
+                .show();
+    }
+
+    private void renderNotesManager() {
+        LinearLayout box = findViewById(R.id.ll_notes_manager);
+        if (box == null) return;
+        box.removeAllViews();
+
+        List<NotesHelper.NoteItem> all = NotesHelper.loadAll(this);
+        int shown = 0;
+        for (NotesHelper.NoteItem n : all) {
+            if (!notesSearchQuery.isEmpty()
+                    && !(n.text + " " + n.dateKey).toLowerCase(Locale.ROOT).contains(notesSearchQuery)) {
+                continue;
+            }
+            if (shown >= 20) break;
+
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackgroundResource(R.drawable.bg_row_item);
+            row.setPadding(16, 10, 8, 10);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rlp.setMargins(0, 0, 0, 6);
+            row.setLayoutParams(rlp);
+
+            TextView tv = new TextView(this);
+            tv.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            String prefix = (n.pinned ? "📌 " : "") + (n.completed ? "✓ " : "");
+            tv.setText(prefix + n.text + "\n   📅 " + n.dateKey);
+            tv.setTextColor(Color.parseColor(n.completed ? "#6B7280" : "#1F2937"));
+            tv.setTextSize(11.5f);
+
+            Button bDone = new Button(this);
+            bDone.setText(n.completed ? "↩" : "✓");
+            bDone.setTextSize(11f);
+            bDone.setBackgroundColor(Color.TRANSPARENT);
+            bDone.setLayoutParams(new LinearLayout.LayoutParams(dp(32), dp(32)));
+            final int id = n.id;
+            bDone.setOnClickListener(v -> {
+                NotesHelper.toggleDone(this, id);
+                renderNotesManager();
+                renderCalendarGrid();
+            });
+
+            Button bPin = new Button(this);
+            bPin.setText("📌");
+            bPin.setAlpha(n.pinned ? 1.0f : 0.4f);
+            bPin.setTextSize(11f);
+            bPin.setBackgroundColor(Color.TRANSPARENT);
+            bPin.setLayoutParams(new LinearLayout.LayoutParams(dp(32), dp(32)));
+            bPin.setOnClickListener(v -> {
+                NotesHelper.togglePin(this, id);
+                renderNotesManager();
+            });
+
+            Button bDel = new Button(this);
+            bDel.setText("✕");
+            bDel.setTextColor(Color.parseColor("#B91C1C"));
+            bDel.setTextSize(11f);
+            bDel.setBackgroundColor(Color.TRANSPARENT);
+            bDel.setLayoutParams(new LinearLayout.LayoutParams(dp(32), dp(32)));
+            bDel.setOnClickListener(v -> {
+                NotesHelper.deleteNote(this, id);
+                renderNotesManager();
+                renderCalendarGrid();
+            });
+
+            row.addView(tv);
+            row.addView(bDone);
+            row.addView(bPin);
+            row.addView(bDel);
+            box.addView(row);
+            shown++;
+        }
+
+        if (shown == 0) {
+            TextView empty = new TextView(this);
+            empty.setText("குறிப்புகள் எதுவும் இல்லை. 'மாதம்' டேப்பில் தேதியைத் தட்டி '✎ குறிப்பு சேர்' அழுத்தவும்.");
+            empty.setTextColor(Color.parseColor("#6B7280"));
+            empty.setTextSize(11f);
+            empty.setPadding(10, 12, 10, 12);
+            box.addView(empty);
+        }
+    }
+
+    private void showSettingsDialog() {
+        boolean en = WidgetPrefs.isEnglish(this);
+        int fScale = WidgetPrefs.getWidgetFontScale(this);
+        String scaleLabel = fScale == 0 ? "சிறியது (Small)" : (fScale == 2 ? "பெரியது (Large)" : "நடுத்தரம் (Normal)");
+        String langLabel = en ? "English" : "தமிழ்";
+        boolean use24h = WidgetPrefs.isUse24Hour(this);
+        boolean dark = WidgetPrefs.isAppDarkMode(this);
+
+        String[] options = new String[]{
+            "🌐 மொழி / Language: " + langLabel,
+            "📏 விட்ஜெட் எழுத்து அளவு: " + scaleLabel,
+            "🌙 Dark Mode: " + (dark ? "ON" : "OFF"),
+            "⏰ 24-Hour Clock: " + (use24h ? "ON" : "OFF"),
+            "🏠 4×3 மாதாந்திர காலண்டர் விட்ஜெட் சேர்",
+            "📚 சேமித்த திருக்குறள்கள்",
+            "🎉 புதிய மாற்றங்கள் (What's New)",
+            "↻ அப்டேட் சரிபார் (Check Update)"
+        };
+
+        new AlertDialog.Builder(this)
+                .setTitle("⚙️ அமைப்புகள் (Settings)")
+                .setItems(options, (d, which) -> {
+                    if (which == 0) {
+                        WidgetPrefs.setLanguage(this, en ? WidgetPrefs.LANG_TA : WidgetPrefs.LANG_EN);
+                        renderPreview();
+                        renderCalendarGrid();
+                        renderEventsList();
+                        updateHoraStrip();
+                        TamilRasiWidgetProvider.updateAllWidgets(this);
+                        MonthDualWidgetProvider.updateAllWidgets(this);
+                        Toast.makeText(this, en ? "தமிழ் தேர்ந்தெடுக்கப்பட்டது" : "English selected", Toast.LENGTH_SHORT).show();
+                    } else if (which == 1) {
+                        String[] scales = {"சிறியது (Small)", "நடுத்தரம் (Normal)", "பெரியது (Large)"};
+                        new AlertDialog.Builder(this)
+                                .setTitle("📏 விட்ஜெட் எழுத்து அளவு")
+                                .setSingleChoiceItems(scales, fScale, (dlg, idx) -> {
+                                    WidgetPrefs.setWidgetFontScale(this, idx);
+                                    TamilRasiWidgetProvider.updateAllWidgets(this);
+                                    dlg.dismiss();
+                                    Toast.makeText(this, "எழுத்து அளவு: " + scales[idx], Toast.LENGTH_SHORT).show();
+                                }).show();
+                    } else if (which == 2) {
+                        boolean next = !dark;
+                        WidgetPrefs.setAppDarkMode(this, next);
+                        applyAppDarkMode(next);
+                    } else if (which == 3) {
+                        boolean next = !use24h;
+                        WidgetPrefs.setUse24Hour(this, next);
+                        if (chkUse24h != null) chkUse24h.setChecked(next);
+                        renderPreview();
+                        TamilRasiWidgetProvider.updateAllWidgets(this);
+                    } else if (which == 4) {
+                        pinMonthWidget();
+                    } else if (which == 5) {
+                        showSavedKuralsDialog();
+                    } else if (which == 6) {
+                        WhatsNewHelper.showDialog(this, "7.3");
+                    } else if (which == 7) {
+                        AppUpdater.checkForUpdate(this, true);
+                    }
+                })
+                .setNegativeButton("மூடு", null)
+                .show();
+    }
+
+    private void pinMonthWidget() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            AppWidgetManager mgr = getSystemService(AppWidgetManager.class);
+            ComponentName provider = new ComponentName(this, MonthDualWidgetProvider.class);
+            if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
+                mgr.requestPinAppWidget(provider, null, null);
+                return;
+            }
+        }
+        Toast.makeText(this, "Home Screen long-press → Widgets → தமிழ் மாத காலண்டர் (4×3)", Toast.LENGTH_LONG).show();
     }
 }

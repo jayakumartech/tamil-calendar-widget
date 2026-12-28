@@ -57,6 +57,8 @@ public final class WidgetPrefs {
     private static final String KEY_CAL_TAMIL_NUMERALS = "cal_tamil_numerals";
     private static final String KEY_CAL_FIRST_DAY = "cal_first_day_of_week";
     private static final String KEY_MONTHLY_BUDGET = "expense_monthly_budget";
+    private static final String KEY_WIDGET_FONT_SCALE = "widget_font_scale"; // 0=small, 1=normal, 2=large
+    private static final String KEY_WIDGET_BG_ALPHA = "widget_bg_alpha";     // 100, 80, 60
 
     private WidgetPrefs() {}
 
@@ -277,6 +279,23 @@ public final class WidgetPrefs {
 
     public static void setMonthlyBudget(Context context, int budget) {
         prefs(context).edit().putInt(KEY_MONTHLY_BUDGET, Math.max(0, budget)).commit();
+    }
+
+    public static int getWidgetFontScale(Context context) {
+        return prefs(context).getInt(KEY_WIDGET_FONT_SCALE, 1); // 0=small, 1=normal, 2=large
+    }
+
+    public static void setWidgetFontScale(Context context, int scale) {
+        int safe = Math.max(0, Math.min(2, scale));
+        prefs(context).edit().putInt(KEY_WIDGET_FONT_SCALE, safe).commit();
+    }
+
+    public static int getWidgetBgAlpha(Context context) {
+        return prefs(context).getInt(KEY_WIDGET_BG_ALPHA, 100);
+    }
+
+    public static void setWidgetBgAlpha(Context context, int alpha) {
+        prefs(context).edit().putInt(KEY_WIDGET_BG_ALPHA, Math.max(40, Math.min(100, alpha))).commit();
     }
 
     public static int getThemeBackgroundRes(String theme) {

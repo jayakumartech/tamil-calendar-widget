@@ -49,11 +49,24 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/btn_settings"
+            android:layout_width="32dp"
+            android:layout_height="30dp"
+            android:layout_marginEnd="5dp"
+            android:background="@drawable/bg_chip_light"
+            android:contentDescription="Settings"
+            android:gravity="center"
+            android:text="⚙️"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <TextView
             android:id="@+id/btn_dark_mode"
             android:layout_width="32dp"
             android:layout_height="30dp"
             android:layout_marginEnd="6dp"
             android:background="@drawable/bg_chip_light"
+            android:contentDescription="Toggle dark mode"
             android:gravity="center"
             android:text="🌙"
             android:textColor="#FFFFFF"
@@ -68,7 +81,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="9dp"
             android:paddingBottom="4dp"
-            android:text="v7.2 ↻"
+            android:text="v7.3 ↻"
             android:textColor="#451A03"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -189,6 +202,21 @@
                                 android:text="🌅 06:24 AM  •  🌇 05:48 PM"
                                 android:textColor="#B45309"
                                 android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_live_hora_status"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/bg_row_item"
+                                android:paddingStart="7dp"
+                                android:paddingTop="3dp"
+                                android:paddingEnd="7dp"
+                                android:paddingBottom="3dp"
+                                android:text="⏰ ஹோரை பார்க்க தட்டவும்"
+                                android:textColor="#9A1B32"
+                                android:textSize="10sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </LinearLayout>
@@ -361,6 +389,16 @@
                         android:text=""
                         android:textColor="#4B5563"
                         android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+                        <Button android:id="@+id/btn_kural_bookmark" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="☆ Bookmark" android:textAllCaps="false" android:textColor="#9A1B32" android:textSize="10.5sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_kural_saved" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="📚 சேமித்தவை" android:textAllCaps="false" android:textColor="#1D4ED8" android:textSize="10.5sp" />
+                        <Button android:id="@+id/btn_kural_share" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginStart="4dp" android:layout_weight="0.9" android:background="@drawable/bg_row_item" android:text="📤 Share" android:textAllCaps="false" android:textColor="#047857" android:textSize="10.5sp" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tv_proverb"
@@ -857,6 +895,26 @@
                         <Button android:id="@+id/btn_backup_import" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_row_item" android:text="📥 Restore Backup" android:textAllCaps="false" android:textColor="#9A1B32" android:textSize="11.5sp" android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
+
+                <!-- Notes & Tasks Manager (all dates: search, pin, done, delete) -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📝 குறிப்புகள் மேனேஜர் (Notes &amp; Tasks)" android:textColor="#9A1B32" android:textSize="14sp" android:textStyle="bold" />
+                    <EditText android:id="@+id/et_notes_search" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:hint="🔍 குறிப்புகளைத் தேடு..." android:inputType="text" android:maxLines="1" android:paddingStart="10dp" android:paddingEnd="10dp" android:textColor="#1F2937" android:textColorHint="#9CA3AF" android:textSize="11.5sp" />
+                    <LinearLayout android:id="@+id/ll_notes_manager" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- 4x3 Dual Month Calendar Widget Shortcut -->
+                <Button
+                    android:id="@+id/btn_add_month_widget"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="🏠 4×3 மாதாந்திர காலண்டர் விட்ஜெட் சேர்"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
 
                 <!-- Age Calculator -->
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_settings_card" android:orientation="vertical" android:padding="14dp">

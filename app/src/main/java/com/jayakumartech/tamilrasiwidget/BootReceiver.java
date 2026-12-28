@@ -20,6 +20,7 @@ public class BootReceiver extends BroadcastReceiver {
             TamilRasiWidgetProvider.updateAllWidgets(context);
             MuhurthamCalendarWidgetProvider.updateAllWidgets(context);
             CountdownWidgetProvider.updateAllWidgets(context);
+            MonthDualWidgetProvider.updateAllWidgets(context);
         }
     }
 }
