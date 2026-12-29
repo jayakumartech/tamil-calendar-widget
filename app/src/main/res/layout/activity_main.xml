@@ -81,7 +81,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="9dp"
             android:paddingBottom="4dp"
-            android:text="v8.5 ↻"
+            android:text="v8.7 ↻"
             android:textColor="#451A03"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -692,6 +692,12 @@
                         <Button android:id="@+id/btn_browse_srardham" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_heritage" android:text="🙏 திதி" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
                         <Button android:id="@+id/btn_browse_longwknd" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_heritage" android:text="🎉 விடுப்பு" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
                         <Button android:id="@+id/btn_global_search" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_weight="0.9" android:background="@drawable/bg_widget_heritage" android:text="🔍 தேடு" android:textAllCaps="false" android:textColor="#FDE68A" android:textSize="9.5sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_browse_viratham" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_midnight" android:text="🌙 விரதம் 2027" android:textAllCaps="false" android:textColor="#FDE68A" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_live_panchangam" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_midnight" android:text="🕉️ பஞ்சாங்கம்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_export_ics" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_midnight" android:text="📅 .ICS Export" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">

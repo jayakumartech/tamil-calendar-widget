@@ -32,14 +32,13 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "8.5" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "8.7" : versionName;
         String body =
-                "• 🏠 வாஸ்து நாட்கள் (8) — நேர விவரங்களுடன் தனிப் பட்டியல் & பகிர்வு\n"
-                + "• ✨ மைத்ர முகூர்த்தம் (29) — லக்ன நேரங்களுடன் தனிப் பட்டியல்\n"
-                + "• 🙏 சிரார்த்தம் / திதி நாட்கள் (56) முழுப் பட்டியல்\n"
-                + "• 🎉 2027 நீண்ட வார இறுதி விடுமுறைகள் (Long Weekend Finder)\n"
-                + "• 🔍 2027 உலகளாவிய தேடல் (விழா, விடுமுறை, வாஸ்து, மைத்ரம், திதி)\n"
-                + "• 🎨 புதிய Tamil Heritage (Forest Emerald + Temple Gold) வடிவமைப்பு!";
+                "• 🕉️ துல்லிய வானியல் பஞ்சாங்கம் (NOAA Sunrise/Sunset + Meeus/Lahiri Tithi, Nakshatra, Yoga, Karana, Chandrashtamam)\n"
+                + "• ⏱️ Live ராகு / எமகண்டம் / குளிகை மீதமுள்ள நேரம் + பிரம்ம/அபிஜித் முகூர்த்தம் + சூலம்/பரிகாரம்\n"
+                + "• 🌆 8 தமிழ்நாடு நகரங்களுக்குத் தனித்தனி சூரிய உதயம்/அஸ்தமனம்\n"
+                + "• 🌙 2027 முழு விரத நாட்கள் பட்டியல் (அமாவாசை, பௌர்ணமி, ஏகாதசி, பிரதோஷம், சஷ்டி, கிருத்திகை, சிவராத்திரி, திருவோணம்)\n"
+                + "• 📅 One-click .ICS Calendar Export (Google / Phone Calendar import)";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")

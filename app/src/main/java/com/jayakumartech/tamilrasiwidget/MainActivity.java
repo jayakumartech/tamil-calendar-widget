@@ -485,6 +485,12 @@ public class MainActivity extends Activity {
         if (bLong != null) bLong.setOnClickListener(v -> AnnualBrowserHelper.showLongWeekendsDialog(this));
         android.view.View bSearch = findViewById(R.id.btn_global_search);
         if (bSearch != null) bSearch.setOnClickListener(v -> AnnualBrowserHelper.showGlobalSearchDialog(this));
+        android.view.View bVir = findViewById(R.id.btn_browse_viratham);
+        if (bVir != null) bVir.setOnClickListener(v -> VirathamAndIcsHelper.showVirathamMenu(this));
+        android.view.View bPanch = findViewById(R.id.btn_live_panchangam);
+        if (bPanch != null) bPanch.setOnClickListener(v -> VirathamAndIcsHelper.showLivePanchangamDialog(this, calYear, calMonth, selectedDay));
+        android.view.View bIcs = findViewById(R.id.btn_export_ics);
+        if (bIcs != null) bIcs.setOnClickListener(v -> VirathamAndIcsHelper.export2027Ics(this));
 
         muhPreviewPrev.setOnClickListener(v -> {
             int cur = WidgetPrefs.getMuhurthamMonth(this);
@@ -915,6 +921,13 @@ public class MainActivity extends Activity {
         sb.append("🌅 உதயம்: ").append(info.sunrise).append("  •  🌇 அஸ்தமனம்: ").append(info.sunset);
         if (isValar) sb.append("\n★ வளர்பிறை சுபமுகூர்த்த நாள் (reference)");
         if (isThei) sb.append("\n◇ தேய்பிறை சுபமுகூர்த்த நாள் (reference)");
+        SunMoonCalc.City astroCity = VirathamAndIcsHelper.resolveCity(this);
+        SunMoonCalc.AstroDay ad = SunMoonCalc.compute(calYear, calMonth, selectedDay, astroCity);
+        sb.append("\n\n🕉️ ").append(ad.cityNameTa).append(" • திதி: ").append(ad.tithiTa)
+                .append(" → ").append(ad.tithiEnd12).append(ad.tithiOvernight ? " (+1d)" : "")
+                .append("\n⭐ நட்சத்திரம்: ").append(ad.nakshatraTa).append(" (பாதம் ").append(ad.pada).append(")")
+                .append("  •  சந்திராஷ்டமம்: ").append(ad.chandrashtamamTa)
+                .append("\n🌟 பிரம்ம: ").append(ad.brahma12).append("  •  சூலம்: ").append(ad.soolamTa).append(" (").append(ad.parikaramTa).append(")");
         Calendar2027RefData.DayRef dayRef = Calendar2027RefData.getDay(this, calYear, calMonth, selectedDay);
         String refExtras = Calendar2027RefData.formatDayExtras(dayRef);
         if (!refExtras.isEmpty()) {

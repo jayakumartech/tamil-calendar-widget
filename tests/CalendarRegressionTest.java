@@ -1,5 +1,6 @@
 import com.jayakumartech.tamilrasiwidget.FestivalData;
 import com.jayakumartech.tamilrasiwidget.Muhurtham2027Data;
+import com.jayakumartech.tamilrasiwidget.SunMoonCalc;
 import com.jayakumartech.tamilrasiwidget.TamilDateEngine;
 
 import java.util.List;
@@ -125,6 +126,18 @@ public class CalendarRegressionTest {
         for (int m = 0; m < 12; m++) {
             assertTrue("Month " + m + " fits in 6x2 widget (<=12)", Muhurtham2027Data.getMonth(m).getTotal() <= 12);
         }
+
+        // 9. Check real astronomical engine (SunMoonCalc)
+        assertTrue("2024 leap year", SunMoonCalc.isLeapYear(2024));
+        assertTrue("2027 not leap year", !SunMoonCalc.isLeapYear(2027));
+        assertTrue("2028 leap year", SunMoonCalc.isLeapYear(2028));
+        SunMoonCalc.AstroDay jan15 = SunMoonCalc.compute(2027, 0, 15, SunMoonCalc.CITIES[0]);
+        assertTrue("Chennai Jan 15 sunrise around 6:35 AM", jan15.sunrise12.startsWith("6:3"));
+        assertTrue("Chennai Jan 15 sunset around 6:01 PM", jan15.sunset12.startsWith("6:0"));
+        SunMoonCalc.AstroDay apr20 = SunMoonCalc.compute(2027, 3, 20, SunMoonCalc.CITIES[0]);
+        assertEq("Apr 20 2027 is Pournami (idx 14)", 14, apr20.tithiIdx);
+        SunMoonCalc.AstroDay aug02 = SunMoonCalc.compute(2027, 7, 2, SunMoonCalc.CITIES[0]);
+        assertEq("Aug 02 2027 is Amavasai (idx 29)", 29, aug02.tithiIdx);
 
         System.out.println("RESULTS: " + passed + " passed, " + failed + " failed.");
         if (failed > 0) System.exit(1);
