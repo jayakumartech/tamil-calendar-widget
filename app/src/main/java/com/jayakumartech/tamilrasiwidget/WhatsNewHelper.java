@@ -32,12 +32,11 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "8.2" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "8.3" : versionName;
         String body =
-                "• 📅 2027 சுபமுகூர்த்த நாட்கள் சரிபார்ப்பு & திருத்தம் (60 நாட்கள்: 35 வளர்பிறை, 25 தேய்பிறை)\n"
-                + "• ✅ புரட்டாசி 1 (Sep 17), தீபாவளி (Oct 28), மார்கழி 1 (Dec 16) நீக்கப்பட்டது\n"
-                + "• 🌙 அனைத்து வளர்பிறை / தேய்பிறை வகைகளும் 2027 அமாவாசை & பௌர்ணமி படி சரிபார்க்கப்பட்டது\n"
-                + "• 🗓️ 4வது Dual English+Tamil மாத விட்ஜெட் 6×7 aligned grid\n"
+                "• 📅 நித்ரா காலண்டர் 2027 — அனைத்து 12 மாத சுபமுகூர்த்த தேதிகளும் 100% துல்லியமாக அப்டேட்!\n"
+                + "• ⭕ வளர்பிறை: 57  •  ▫ தேய்பிறை: 36  •  மொத்தம்: 93 நாட்கள்\n"
+                + "• 📐 2வது முகூர்த்த விட்ஜெட் 6×2 (12 slots) layout — ஆகஸ்ட் 12 நாட்களும் cut ஆகாமல் தெரியும்!\n"
                 + "• 🌐 Online data (calendar_2027.json) தானாகப் புதுப்பிக்கப்பட்டது!";
 
         new AlertDialog.Builder(activity)

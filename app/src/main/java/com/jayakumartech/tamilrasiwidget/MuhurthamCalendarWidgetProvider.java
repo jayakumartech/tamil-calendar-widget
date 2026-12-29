@@ -47,16 +47,16 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
     private static final String[] TA_DOW_COMPACT = {"ஞா", "தி", "செ", "பு", "வி", "வெ", "ச"};
 
     private static final int[] SLOT_IDS = {
-        R.id.md_slot_0, R.id.md_slot_1, R.id.md_slot_2, R.id.md_slot_3, R.id.md_slot_4,
-        R.id.md_slot_5, R.id.md_slot_6, R.id.md_slot_7, R.id.md_slot_8, R.id.md_slot_9
+        R.id.md_slot_0, R.id.md_slot_1, R.id.md_slot_2, R.id.md_slot_3, R.id.md_slot_4, R.id.md_slot_5,
+        R.id.md_slot_6, R.id.md_slot_7, R.id.md_slot_8, R.id.md_slot_9, R.id.md_slot_10, R.id.md_slot_11
     };
     private static final int[] NUM_IDS = {
-        R.id.md_num_0, R.id.md_num_1, R.id.md_num_2, R.id.md_num_3, R.id.md_num_4,
-        R.id.md_num_5, R.id.md_num_6, R.id.md_num_7, R.id.md_num_8, R.id.md_num_9
+        R.id.md_num_0, R.id.md_num_1, R.id.md_num_2, R.id.md_num_3, R.id.md_num_4, R.id.md_num_5,
+        R.id.md_num_6, R.id.md_num_7, R.id.md_num_8, R.id.md_num_9, R.id.md_num_10, R.id.md_num_11
     };
     private static final int[] DOW_IDS = {
-        R.id.md_dow_0, R.id.md_dow_1, R.id.md_dow_2, R.id.md_dow_3, R.id.md_dow_4,
-        R.id.md_dow_5, R.id.md_dow_6, R.id.md_dow_7, R.id.md_dow_8, R.id.md_dow_9
+        R.id.md_dow_0, R.id.md_dow_1, R.id.md_dow_2, R.id.md_dow_3, R.id.md_dow_4, R.id.md_dow_5,
+        R.id.md_dow_6, R.id.md_dow_7, R.id.md_dow_8, R.id.md_dow_9, R.id.md_dow_10, R.id.md_dow_11
     };
 
     public static List<DayEntry> getSortedEntries(int monthIndex) {
@@ -153,7 +153,7 @@ public class MuhurthamCalendarWidgetProvider extends AppWidgetProvider {
         views.setViewVisibility(R.id.muh_legend_line, showLegend ? View.VISIBLE : View.GONE);
 
         List<DayEntry> entries = getSortedEntries(monthIndex);
-        views.setViewVisibility(R.id.md_row_1, entries.size() > 5 ? View.VISIBLE : View.GONE);
+        views.setViewVisibility(R.id.md_row_1, entries.size() > 6 ? View.VISIBLE : View.GONE);
 
         for (int i = 0; i < SLOT_IDS.length; i++) {
             if (i < entries.size()) {
