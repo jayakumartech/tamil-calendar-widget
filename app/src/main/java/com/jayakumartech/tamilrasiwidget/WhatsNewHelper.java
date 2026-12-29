@@ -32,12 +32,13 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "8.3" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "8.4" : versionName;
         String body =
-                "• 📅 நித்ரா காலண்டர் 2027 — அனைத்து 12 மாத சுபமுகூர்த்த தேதிகளும் 100% துல்லியமாக அப்டேட்!\n"
-                + "• ⭕ வளர்பிறை: 57  •  ▫ தேய்பிறை: 36  •  மொத்தம்: 93 நாட்கள்\n"
-                + "• 📐 2வது முகூர்த்த விட்ஜெட் 6×2 (12 slots) layout — ஆகஸ்ட் 12 நாட்களும் cut ஆகாமல் தெரியும்!\n"
-                + "• 🌐 Online data (calendar_2027.json) தானாகப் புதுப்பிக்கப்பட்டது!";
+                "• 🏠 2027 வாஸ்து நாட்கள் (8) & நேர விவரங்கள் சேர்க்கப்பட்டது\n"
+                + "• ✨ மைத்ர முகூர்த்தம் (29) & சிரார்த்தம் / திதி நாட்கள் (56)\n"
+                + "• 💍 93 சுபமுகூர்த்த நாட்களின் முகூர்த்த நேர விண்டோக்கள்\n"
+                + "• 🌑 அமாவாசை / பௌர்ணமி தொடக்கம்–முடிவு நேரங்கள் (24)\n"
+                + "• 🕉️ தினசரி சித்த / அமிர்த / மரண யோகம் (365 நாட்கள்)";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")

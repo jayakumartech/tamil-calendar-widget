@@ -469,8 +469,11 @@ public class MainActivity extends Activity {
 
     private void setupSecondWidgetSettings() {
         tvMuh2027Summary.setText("2027 மொத்தம்: " + Muhurtham2027Data.getTotalYearCount()
-                + "  •  ⭕ வளர்பிறை: " + Muhurtham2027Data.getTotalValarCount()
-                + "  •  ▫ தேய்பிறை: " + Muhurtham2027Data.getTotalTheiCount());
+                + "  •  ⭕ வளர்: " + Muhurtham2027Data.getTotalValarCount()
+                + "  •  ▫ தேய்: " + Muhurtham2027Data.getTotalTheiCount()
+                + "\n🏠 வாஸ்து: " + Calendar2027RefData.getVastuList(this).size()
+                + "  •  ✨ மைத்ரம்: " + Calendar2027RefData.getMythraList(this).size()
+                + "  •  🙏 சிரார்த்தம்: " + Calendar2027RefData.getSrardhamList(this).size());
 
         muhPreviewPrev.setOnClickListener(v -> {
             int cur = WidgetPrefs.getMuhurthamMonth(this);
@@ -901,6 +904,11 @@ public class MainActivity extends Activity {
         sb.append("🌅 உதயம்: ").append(info.sunrise).append("  •  🌇 அஸ்தமனம்: ").append(info.sunset);
         if (isValar) sb.append("\n★ வளர்பிறை சுபமுகூர்த்த நாள் (reference)");
         if (isThei) sb.append("\n◇ தேய்பிறை சுபமுகூர்த்த நாள் (reference)");
+        Calendar2027RefData.DayRef dayRef = Calendar2027RefData.getDay(this, calYear, calMonth, selectedDay);
+        String refExtras = Calendar2027RefData.formatDayExtras(dayRef);
+        if (!refExtras.isEmpty()) {
+            sb.append("\n").append(refExtras);
+        }
         for (FestivalData.EventItem ev : events) {
             sb.append("\n").append(ev.icon).append(" ").append(ev.getDisplayTitle(en));
             if (!ev.note.isEmpty()) {
