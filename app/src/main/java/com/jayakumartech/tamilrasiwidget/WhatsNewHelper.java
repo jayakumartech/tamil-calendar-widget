@@ -32,15 +32,13 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "8.0" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "8.2" : versionName;
         String body =
-                "• ✨ முழு UI/UX Redesign (ui-ux-pro-max + frontend-design + Liquid Glass)\n"
-                + "• 🎨 Midnight-Crimson-Gold header, 20dp cards & floating glass dock\n"
-                + "• 🖼️ புதிய Modern Launcher Icon\n"
-                + "• 📐 2வது முகூர்த்த விட்ஜெட் 5×2 layout (எந்த மாதமும் cut ஆகாது!)\n"
-                + "• 🌐 Online Verified Data Auto-Sync (calendar_2027.json)\n"
-                + "• ⏰ Live Time Status & இன்றைய ஹோரை (Hora)\n"
-                + "• 📝 முழு Notes Manager, Kural Bookmark & Backup/CSV!";
+                "• 📅 2027 சுபமுகூர்த்த நாட்கள் சரிபார்ப்பு & திருத்தம் (60 நாட்கள்: 35 வளர்பிறை, 25 தேய்பிறை)\n"
+                + "• ✅ புரட்டாசி 1 (Sep 17), தீபாவளி (Oct 28), மார்கழி 1 (Dec 16) நீக்கப்பட்டது\n"
+                + "• 🌙 அனைத்து வளர்பிறை / தேய்பிறை வகைகளும் 2027 அமாவாசை & பௌர்ணமி படி சரிபார்க்கப்பட்டது\n"
+                + "• 🗓️ 4வது Dual English+Tamil மாத விட்ஜெட் 6×7 aligned grid\n"
+                + "• 🌐 Online data (calendar_2027.json) தானாகப் புதுப்பிக்கப்பட்டது!";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")

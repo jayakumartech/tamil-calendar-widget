@@ -45,9 +45,11 @@ public final class Muhurtham2027Data {
         }
     }
 
-    // Verified 2027 Suba Muhurtham dates (63 total: 35 Valarpirai, 28 Theipirai)
-    // Source: Om Tamil Calendar (Chennai) / Indian Wedding Planners 2027 Muhurtham Guide.
-    // Zero wedding muhurthams in Aadi, Purattasi, and Margazhi.
+    // Verified 2027 Suba Muhurtham dates (60 total: 35 Valarpirai, 25 Theipirai)
+    // Cross-checked: LiveChennai Valarpirai (35/35 match), Tamil Daily Calendar, TamilNaalkaati,
+    // and Om Tamil Calendar (Chennai) against 2027 Amavasai/Pournami lunar boundaries (IST).
+    // Excluded: Aadi (17 Jul–16 Aug), Purattasi (17 Sep–17 Oct), Margazhi (1–14 Jan, 16–31 Dec),
+    // and Deepavali (28 Oct 2027).
     // Note: Vakya & Thirukanitha almanacs may differ by 1–2 days; confirm final date with local priest/Panchangam.
     public static final MonthInfo[] MONTHS_2027 = new MonthInfo[]{
         new MonthInfo(0,  "ஜனவரி",      "Jan", new int[]{20},                new int[]{28}),
@@ -58,10 +60,10 @@ public final class Muhurtham2027Data {
         new MonthInfo(5,  "ஜூன்",       "Jun", new int[]{7, 10, 13, 17},     new int[]{24, 25}),
         new MonthInfo(6,  "ஜூலை",       "Jul", new int[]{5, 9, 14},          new int[]{}),
         new MonthInfo(7,  "ஆகஸ்ட்",     "Aug", new int[]{},                  new int[]{20, 29}),
-        new MonthInfo(8,  "செப்டம்பர்", "Sep", new int[]{3, 5, 12, 13},      new int[]{17}),
-        new MonthInfo(9,  "அக்டோபர்",   "Oct", new int[]{},                  new int[]{20, 22, 27, 28}),
+        new MonthInfo(8,  "செப்டம்பர்", "Sep", new int[]{3, 5, 12, 13},      new int[]{}),
+        new MonthInfo(9,  "அக்டோபர்",   "Oct", new int[]{},                  new int[]{20, 22, 27}),
         new MonthInfo(10, "நவம்பர்",    "Nov", new int[]{1, 5, 10, 11},      new int[]{18, 25}),
-        new MonthInfo(11, "டிசம்பர்",   "Dec", new int[]{2, 8, 9},           new int[]{16})
+        new MonthInfo(11, "டிசம்பர்",   "Dec", new int[]{2, 8, 9},           new int[]{})
     };
 
     private Muhurtham2027Data() {}

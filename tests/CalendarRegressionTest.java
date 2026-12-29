@@ -110,8 +110,18 @@ public class CalendarRegressionTest {
         // 7. 2028 per-date lookup still works
         assertTrue("2028 Pongal lookup works", containsTitle(FestivalData.getEventsForDate(2028, 0, 15), "தைப் பொங்கல்"));
 
-        // 8. Check Muhurtham single source sanity
-        assertTrue("2027 Muhurtham count > 0", Muhurtham2027Data.getTotalYearCount() > 0);
+        // 8. Check Muhurtham single source sanity & prohibited days
+        assertEq("2027 Muhurtham total = 60", 60, Muhurtham2027Data.getTotalYearCount());
+        assertEq("2027 Valarpirai count = 35", 35, Muhurtham2027Data.getTotalValarCount());
+        assertEq("2027 Theipirai count = 25", 25, Muhurtham2027Data.getTotalTheiCount());
+        assertTrue("17 Sep 2027 (Purattasi 1) NOT Muhurtham", !FestivalData.isMuhurthamDay(2027, 8, 17));
+        assertTrue("28 Oct 2027 (Deepavali) NOT Muhurtham", !FestivalData.isMuhurthamDay(2027, 9, 28));
+        assertTrue("16 Dec 2027 (Margazhi 1) NOT Muhurtham", !FestivalData.isMuhurthamDay(2027, 11, 16));
+        assertTrue("20 Jan 2027 IS Muhurtham", FestivalData.isMuhurthamDay(2027, 0, 20));
+        assertTrue("09 Dec 2027 IS Muhurtham", FestivalData.isMuhurthamDay(2027, 11, 9));
+        for (int m = 0; m < 12; m++) {
+            assertTrue("Month " + m + " fits in 5x2 widget (<=10)", Muhurtham2027Data.getMonth(m).getTotal() <= 10);
+        }
 
         System.out.println("RESULTS: " + passed + " passed, " + failed + " failed.");
         if (failed > 0) System.exit(1);
