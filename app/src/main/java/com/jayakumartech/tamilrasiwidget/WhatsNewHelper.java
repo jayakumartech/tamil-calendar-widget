@@ -32,15 +32,15 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "7.3" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "8.0" : versionName;
         String body =
-                "• 📐 2வது முகூர்த்த விட்ஜெட் 5×2 layout (எந்த மாதமும் cut ஆகாது!)\n"
+                "• ✨ முழு UI/UX Redesign (ui-ux-pro-max + frontend-design + Liquid Glass)\n"
+                + "• 🎨 Midnight-Crimson-Gold header, 20dp cards & floating glass dock\n"
+                + "• 🖼️ புதிய Modern Launcher Icon\n"
+                + "• 📐 2வது முகூர்த்த விட்ஜெட் 5×2 layout (எந்த மாதமும் cut ஆகாது!)\n"
                 + "• 🌐 Online Verified Data Auto-Sync (calendar_2027.json)\n"
-                + "• 🏷️ சுத்தமான தமிழ் கிழமைகள் (ஞா, தி, செ, பு, வி, வெ, ச)\n"
-                + "• ⚙️ Settings-ல் 'Online டேட்டா Sync' ஆப்ஷன் & Revision தேதி\n"
                 + "• ⏰ Live Time Status & இன்றைய ஹோரை (Hora)\n"
-                + "• 📝 முழு Notes & Tasks Manager (Search, Pin, Done, Delete)\n"
-                + "• 🔔 Update Push Notification + Post-Update What's New!";
+                + "• 📝 முழு Notes Manager, Kural Bookmark & Backup/CSV!";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")
