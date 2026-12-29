@@ -15,6 +15,7 @@ public final class WidgetPrefs {
     public static final String THEME_EMERALD = "emerald";
     public static final String THEME_CRIMSON = "crimson";
     public static final String THEME_MIDNIGHT = "midnight";
+    public static final String THEME_HERITAGE = "heritage";
 
     public static final String[] ALL_THEME_KEYS = {
         THEME_ROYAL, THEME_SUNSET, THEME_OCEAN, THEME_EMERALD,
@@ -306,6 +307,7 @@ public final class WidgetPrefs {
         if (THEME_EMERALD.equals(theme)) return R.drawable.bg_widget_emerald;
         if (THEME_CRIMSON.equals(theme)) return R.drawable.bg_widget_crimson;
         if (THEME_MIDNIGHT.equals(theme)) return R.drawable.bg_widget_midnight;
+        if (THEME_HERITAGE.equals(theme)) return R.drawable.bg_widget_heritage;
         return R.drawable.bg_widget_royal;
     }
 }

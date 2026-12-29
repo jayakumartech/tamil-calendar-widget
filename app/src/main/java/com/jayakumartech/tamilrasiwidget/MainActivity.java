@@ -475,6 +475,17 @@ public class MainActivity extends Activity {
                 + "  •  ✨ மைத்ரம்: " + Calendar2027RefData.getMythraList(this).size()
                 + "  •  🙏 சிரார்த்தம்: " + Calendar2027RefData.getSrardhamList(this).size());
 
+        android.view.View bVastu = findViewById(R.id.btn_browse_vastu);
+        if (bVastu != null) bVastu.setOnClickListener(v -> AnnualBrowserHelper.showVastuDialog(this));
+        android.view.View bMythra = findViewById(R.id.btn_browse_mythra);
+        if (bMythra != null) bMythra.setOnClickListener(v -> AnnualBrowserHelper.showMythraDialog(this));
+        android.view.View bSrardham = findViewById(R.id.btn_browse_srardham);
+        if (bSrardham != null) bSrardham.setOnClickListener(v -> AnnualBrowserHelper.showSrardhamDialog(this));
+        android.view.View bLong = findViewById(R.id.btn_browse_longwknd);
+        if (bLong != null) bLong.setOnClickListener(v -> AnnualBrowserHelper.showLongWeekendsDialog(this));
+        android.view.View bSearch = findViewById(R.id.btn_global_search);
+        if (bSearch != null) bSearch.setOnClickListener(v -> AnnualBrowserHelper.showGlobalSearchDialog(this));
+
         muhPreviewPrev.setOnClickListener(v -> {
             int cur = WidgetPrefs.getMuhurthamMonth(this);
             WidgetPrefs.setMuhurthamMonth(this, (cur + 11) % 12);

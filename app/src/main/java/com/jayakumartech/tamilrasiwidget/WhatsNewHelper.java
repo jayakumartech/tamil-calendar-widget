@@ -32,13 +32,14 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "8.4" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "8.5" : versionName;
         String body =
-                "• 🏠 2027 வாஸ்து நாட்கள் (8) & நேர விவரங்கள் சேர்க்கப்பட்டது\n"
-                + "• ✨ மைத்ர முகூர்த்தம் (29) & சிரார்த்தம் / திதி நாட்கள் (56)\n"
-                + "• 💍 93 சுபமுகூர்த்த நாட்களின் முகூர்த்த நேர விண்டோக்கள்\n"
-                + "• 🌑 அமாவாசை / பௌர்ணமி தொடக்கம்–முடிவு நேரங்கள் (24)\n"
-                + "• 🕉️ தினசரி சித்த / அமிர்த / மரண யோகம் (365 நாட்கள்)";
+                "• 🏠 வாஸ்து நாட்கள் (8) — நேர விவரங்களுடன் தனிப் பட்டியல் & பகிர்வு\n"
+                + "• ✨ மைத்ர முகூர்த்தம் (29) — லக்ன நேரங்களுடன் தனிப் பட்டியல்\n"
+                + "• 🙏 சிரார்த்தம் / திதி நாட்கள் (56) முழுப் பட்டியல்\n"
+                + "• 🎉 2027 நீண்ட வார இறுதி விடுமுறைகள் (Long Weekend Finder)\n"
+                + "• 🔍 2027 உலகளாவிய தேடல் (விழா, விடுமுறை, வாஸ்து, மைத்ரம், திதி)\n"
+                + "• 🎨 புதிய Tamil Heritage (Forest Emerald + Temple Gold) வடிவமைப்பு!";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")

@@ -81,7 +81,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="9dp"
             android:paddingBottom="4dp"
-            android:text="v8.4 ↻"
+            android:text="v8.5 ↻"
             android:textColor="#451A03"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -685,6 +685,14 @@
                         android:layout_height="wrap_content" />
 
                     <TextView android:id="@+id/tv_muh_2027_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_cal_cell_muhurtham" android:gravity="center" android:padding="8dp" android:text="" android:textColor="#92400E" android:textSize="11sp" android:textStyle="bold" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                        <Button android:id="@+id/btn_browse_vastu" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_heritage" android:text="🏠 வாஸ்து" android:textAllCaps="false" android:textColor="#FDE68A" android:textSize="9.5sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_browse_mythra" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_heritage" android:text="✨ மைத்ரம்" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_browse_srardham" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_heritage" android:text="🙏 திதி" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_browse_longwknd" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/bg_widget_heritage" android:text="🎉 விடுப்பு" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btn_global_search" android:layout_width="0dp" android:layout_height="34dp" android:layout_marginStart="2dp" android:layout_weight="0.9" android:background="@drawable/bg_widget_heritage" android:text="🔍 தேடு" android:textAllCaps="false" android:textColor="#FDE68A" android:textSize="9.5sp" android:textStyle="bold" />
+                    </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
                         <Button android:id="@+id/btn_muh_royal" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@drawable/bg_widget_royal" android:text="Royal" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
