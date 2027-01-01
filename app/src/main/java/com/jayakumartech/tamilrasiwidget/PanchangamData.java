@@ -37,6 +37,7 @@ public final class PanchangamData {
         public final int daysToNextMuhurtham;
         public final String nextMuhurthamDateTa;
         public final String nextMuhurthamDateEn;
+        public final String nextMuhurthamPirai;
         public final String muhurthamShortText;
         public final String muhurthamDetailText;
         public final List<String> upcomingMuhurthams;
@@ -52,7 +53,7 @@ public final class PanchangamData {
                        String guligai, String gowriMorning, String gowriEvening,
                        String sunrise, String sunset, String nokkuNaal,
                        boolean isMuhurthamToday, boolean hasMuhurthamData, int daysToNextMuhurtham,
-                       String nextMuhurthamDateTa, String nextMuhurthamDateEn,
+                       String nextMuhurthamDateTa, String nextMuhurthamDateEn, String nextMuhurthamPirai,
                        String muhurthamShortText, String muhurthamDetailText,
                        List<String> upcomingMuhurthams, String nextFestivalText,
                        String lunarText, String approxNote, String kuralLine,
@@ -74,6 +75,7 @@ public final class PanchangamData {
             this.daysToNextMuhurtham = daysToNextMuhurtham;
             this.nextMuhurthamDateTa = nextMuhurthamDateTa;
             this.nextMuhurthamDateEn = nextMuhurthamDateEn;
+            this.nextMuhurthamPirai = nextMuhurthamPirai;
             this.muhurthamShortText = muhurthamShortText;
             this.muhurthamDetailText = muhurthamDetailText;
             this.upcomingMuhurthams = upcomingMuhurthams;
@@ -221,9 +223,12 @@ public final class PanchangamData {
                 }
                 if (upcoming.size() < 5) {
                     Calendar mCal = fromYmd(ymd);
+                    String pType = FestivalData.getMuhurthamType(
+                            mCal.get(Calendar.YEAR), mCal.get(Calendar.MONTH), mCal.get(Calendar.DAY_OF_MONTH));
+                    String pTag = "valarpirai".equals(pType) ? " • வளர்பிறை" : ("theipirai".equals(pType) ? " • தேய்பிறை" : "");
                     String label = mCal.get(Calendar.DAY_OF_MONTH) + " "
                             + RasiData.getTamilMonthShort(mCal)
-                            + " (" + RasiData.getTamilDayShort(mCal) + ") — "
+                            + " (" + RasiData.getTamilDayShort(mCal) + pTag + ") — "
                             + diffDays + " நாளில்";
                     upcoming.add(label);
                 }
@@ -233,26 +238,38 @@ public final class PanchangamData {
         boolean hasMuhurthamData = (nextMuhYmd > 0);
         String nextDateTa = "";
         String nextDateEn = "";
+        String nextPirai = "";
         String shortText;
         String detailText;
+
+        String todayPirai = FestivalData.getMuhurthamType(
+                cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH));
+        String todayPiraiTa = "valarpirai".equals(todayPirai) ? "வளர்பிறை "
+                : ("theipirai".equals(todayPirai) ? "தேய்பிறை " : "");
 
         if (hasMuhurthamData) {
             Calendar nextMuh = fromYmd(nextMuhYmd);
             nextDateTa = nextMuh.get(Calendar.DAY_OF_MONTH) + " " + RasiData.getTamilMonthShort(nextMuh);
             nextDateEn = nextMuh.get(Calendar.DAY_OF_MONTH) + " " + RasiData.getEnglishMonthShort(nextMuh);
+            nextPirai = FestivalData.getMuhurthamType(
+                    nextMuh.get(Calendar.YEAR), nextMuh.get(Calendar.MONTH), nextMuh.get(Calendar.DAY_OF_MONTH));
         }
+        String nextPiraiShortTa = "valarpirai".equals(nextPirai) ? "வளர், "
+                : ("theipirai".equals(nextPirai) ? "தேய், " : "");
+        String nextPiraiFullTa = "valarpirai".equals(nextPirai) ? "வளர்பிறை, "
+                : ("theipirai".equals(nextPirai) ? "தேய்பிறை, " : "");
 
         if (isToday && hasMuhurthamData) {
-            shortText = "இன்று முகூர்த்தம் ✓ • அடுத்து: " + nextDateTa + " (" + daysToNext + " நா)";
-            detailText = "இன்று சுபமுகூர்த்த நாள்! அடுத்தது: "
-                    + nextDateTa + " (" + daysToNext + " நாட்கள்)";
+            shortText = "இன்று " + todayPiraiTa + "முகூர்த்தம் ✓ • அடுத்து: " + nextDateTa + " (" + nextPiraiShortTa + daysToNext + " நா)";
+            detailText = "இன்று " + todayPiraiTa + "சுபமுகூர்த்த நாள்! அடுத்தது: "
+                    + nextDateTa + " (" + nextPiraiFullTa + daysToNext + " நாட்கள்)";
         } else if (isToday) {
-            shortText = "இன்று சுபமுகூர்த்தம் ✓";
-            detailText = "இன்று சுபமுகூர்த்த நாள்! (அடுத்த முகூர்த்த தரவு இல்லை)";
+            shortText = "இன்று " + todayPiraiTa + "சுபமுகூர்த்தம் ✓";
+            detailText = "இன்று " + todayPiraiTa + "சுபமுகூர்த்த நாள்! (அடுத்த முகூர்த்த தரவு இல்லை)";
         } else if (hasMuhurthamData) {
-            shortText = "முகூர்த்தம் இல்லை • அடுத்து: " + nextDateTa + " (" + daysToNext + " நா)";
+            shortText = "முகூர்த்தம் இல்லை • அடுத்து: " + nextDateTa + " (" + nextPiraiShortTa + daysToNext + " நா)";
             detailText = "இன்று சுபமுகூர்த்தம் இல்லை. அடுத்தது: "
-                    + nextDateTa + " (இன்னும் " + daysToNext + " நாட்கள்)";
+                    + nextDateTa + " (" + nextPiraiFullTa + "இன்னும் " + daysToNext + " நாட்கள்)";
         } else {
             // Never fabricate a synthetic upcoming Muhurtham date!
             shortText = "சரிபார்க்கப்பட்ட முகூர்த்த தரவு இல்லை";
@@ -269,7 +286,7 @@ public final class PanchangamData {
         return new DayInfo(
                 td, tamilMonthDate, paksham, nalla, ketta, yama, guligai, gowriM, gowriE,
                 sunrise, sunset, nokku, isToday, hasMuhurthamData, daysToNext,
-                nextDateTa, nextDateEn,
+                nextDateTa, nextDateEn, nextPirai,
                 shortText, detailText, upcoming, nextFestival, lunarText, approxNote,
                 KURAL_LINES[kIdx], KURAL_MEANINGS[kIdx], PROVERBS[pIdx]
         );

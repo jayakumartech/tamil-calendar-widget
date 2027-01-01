@@ -1,0 +1,52 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- White dial with bright yellow/gold border -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FACC15"
+        android:strokeWidth="6"
+        android:pathData="M60,4 A56,56 0 1,1 59.99,4 Z" />
+
+    <!-- Subtle inner ring -->
+    <path
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="0.8"
+        android:pathData="M60,9 A51,51 0 1,1 59.99,9 Z" />
+
+    <!-- Hour tick marks for 1, 2, 4, 5, 7, 8, 10, 11 -->
+    <!-- 1 o'clock (30 deg) -->
+    <path android:strokeColor="#111827" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M84.5,17.6 L81.5,22.8" />
+    <!-- 2 o'clock (60 deg) -->
+    <path android:strokeColor="#111827" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M102.4,35.5 L97.2,38.5" />
+    <!-- 4 o'clock (120 deg) -->
+    <path android:strokeColor="#111827" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M102.4,84.5 L97.2,81.5" />
+    <!-- 5 o'clock (150 deg) -->
+    <path android:strokeColor="#111827" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M84.5,102.4 L81.5,97.2" />
+    <!-- 7 o'clock (210 deg) -->
+    <path android:strokeColor="#111827" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M35.5,102.4 L38.5,97.2" />
+    <!-- 8 o'clock (240 deg) -->
+    <path android:strokeColor="#111827" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M17.6,84.5 L22.8,81.5" />
+    <!-- 10 o'clock (300 deg) -->
+    <path android:strokeColor="#111827" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M17.6,35.5 L22.8,38.5" />
+    <!-- 11 o'clock (330 deg) -->
+    <path android:strokeColor="#111827" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M35.5,17.6 L38.5,22.8" />
+
+    <!-- Cardinal red markers (12, 3, 6, 9) -->
+    <!-- 12 -->
+    <path android:strokeColor="#DC2626" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M60,11 L60,19" />
+    <!-- 3 -->
+    <path android:strokeColor="#DC2626" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M109,60 L101,60" />
+    <!-- 6 -->
+    <path android:strokeColor="#DC2626" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M60,109 L60,101" />
+    <!-- 9 -->
+    <path android:strokeColor="#DC2626" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M11,60 L19,60" />
+
+    <!-- Center dot -->
+    <path
+        android:fillColor="#111827"
+        android:pathData="M60,57 A3,3 0 1,1 59.99,57 Z" />
+</vector>

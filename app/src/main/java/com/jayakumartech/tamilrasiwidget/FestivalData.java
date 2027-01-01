@@ -235,14 +235,18 @@ public final class FestivalData {
     }
 
     public static boolean isMuhurthamDay(int year, int monthIndex, int day) {
+        return getMuhurthamType(year, monthIndex, day) != null;
+    }
+
+    public static String getMuhurthamType(int year, int monthIndex, int day) {
         if (year == 2027) {
             Muhurtham2027Data.MonthInfo m = Muhurtham2027Data.getMonth(monthIndex);
-            for (int v : m.valarpiraiDays) if (v == day) return true;
-            for (int t : m.theipiraiDays) if (t == day) return true;
+            for (int v : m.valarpiraiDays) if (v == day) return "valarpirai";
+            for (int t : m.theipiraiDays) if (t == day) return "theipirai";
         } else if (year == 2026 && monthIndex == 11) {
-            return day == 28 || day == 31;
+            if (day == 28 || day == 31) return "theipirai";
         }
-        return false;
+        return null;
     }
 
     public static int getLunarDay(Calendar cal) {

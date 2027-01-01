@@ -150,6 +150,15 @@ public final class RasiData {
         return TA_DAYS_SHORT[Math.max(0, Math.min(6, dow - 1))];
     }
 
+    public static final String[] TA_DAYS_FULL = {
+        "ஞாயிறு", "திங்கள்", "செவ்வாய்", "புதன்", "வியாழன்", "வெள்ளி", "சனி"
+    };
+
+    public static String getTamilDayFull(Calendar cal) {
+        int dow = cal.get(Calendar.DAY_OF_WEEK); // 1=Sun .. 7=Sat
+        return TA_DAYS_FULL[Math.max(0, Math.min(6, dow - 1))];
+    }
+
     public static final String[] EN_DAYS_SHORT = {
         "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"
     };

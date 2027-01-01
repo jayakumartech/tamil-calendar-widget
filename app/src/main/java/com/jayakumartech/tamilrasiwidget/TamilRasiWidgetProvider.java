@@ -133,13 +133,19 @@ public class TamilRasiWidgetProvider extends AppWidgetProvider {
         if (en) {
             views.setTextViewText(R.id.widget_nalla_neram, "Good: " + dayInfo.nallaNeram);
             views.setTextViewText(R.id.widget_ketta_neram, "Rahu: " + dayInfo.kettaNeram);
+            String todayPirai = FestivalData.getMuhurthamType(
+                    cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), dayNum);
+            String todayTag = "valarpirai".equals(todayPirai) ? "Valarpirai "
+                    : ("theipirai".equals(todayPirai) ? "Theipirai " : "");
+            String nextTag = "valarpirai".equals(dayInfo.nextMuhurthamPirai) ? "Valar, "
+                    : ("theipirai".equals(dayInfo.nextMuhurthamPirai) ? "Thei, " : "");
             String muh;
             if (!dayInfo.hasMuhurthamData) {
-                muh = dayInfo.isMuhurthamToday ? "Muhurtham Today ✓" : "No verified Muhurtham data";
+                muh = dayInfo.isMuhurthamToday ? (todayTag + "Muhurtham Today ✓") : "No verified Muhurtham data";
             } else if (dayInfo.isMuhurthamToday) {
-                muh = "Muhurtham Today ✓ • Next: " + dayInfo.nextMuhurthamDateEn + " (" + dayInfo.daysToNextMuhurtham + "d)";
+                muh = todayTag + "Muhurtham ✓ • Next: " + dayInfo.nextMuhurthamDateEn + " (" + nextTag + dayInfo.daysToNextMuhurtham + "d)";
             } else {
-                muh = "No Muhurtham • Next: " + dayInfo.nextMuhurthamDateEn + " (" + dayInfo.daysToNextMuhurtham + "d)";
+                muh = "No Muhurtham • Next: " + dayInfo.nextMuhurthamDateEn + " (" + nextTag + dayInfo.daysToNextMuhurtham + "d)";
             }
             views.setTextViewText(R.id.widget_muhurtham_status, muh);
         } else {

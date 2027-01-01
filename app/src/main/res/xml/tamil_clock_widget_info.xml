@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="260dp"
+    android:minHeight="115dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:minResizeWidth="220dp"
+    android:minResizeHeight="100dp"
+    android:updatePeriodMillis="86400000"
+    android:initialLayout="@layout/widget_tamil_clock"
+    android:previewLayout="@layout/widget_tamil_clock"
+    android:description="@string/clock_widget_desc"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />

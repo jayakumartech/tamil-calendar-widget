@@ -97,6 +97,7 @@ public final class RemoteCalendarSync {
                 TamilRasiWidgetProvider.updateAllWidgets(appCtx);
                 MuhurthamCalendarWidgetProvider.updateAllWidgets(appCtx);
                 MonthDualWidgetProvider.updateAllWidgets(appCtx);
+                TamilClockWidgetProvider.updateAllWidgets(appCtx);
 
                 if (cb != null) {
                     mainHandler.post(() -> cb.onResult(true, "✓ Online டேட்டா அப்டேட் ஆனது (" + rev + ")"));

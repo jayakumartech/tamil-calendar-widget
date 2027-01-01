@@ -2077,6 +2077,7 @@ public class MainActivity extends Activity {
                         updateHoraStrip();
                         TamilRasiWidgetProvider.updateAllWidgets(this);
                         MonthDualWidgetProvider.updateAllWidgets(this);
+                        TamilClockWidgetProvider.updateAllWidgets(this);
                         Toast.makeText(this, en ? "தமிழ் தேர்ந்தெடுக்கப்பட்டது" : "English selected", Toast.LENGTH_SHORT).show();
                     } else if (which == 1) {
                         String[] scales = {"சிறியது (Small)", "நடுத்தரம் (Normal)", "பெரியது (Large)"};

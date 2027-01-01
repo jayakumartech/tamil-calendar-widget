@@ -32,13 +32,12 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "8.7" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "8.8" : versionName;
         String body =
-                "• 🕉️ துல்லிய வானியல் பஞ்சாங்கம் (NOAA Sunrise/Sunset + Meeus/Lahiri Tithi, Nakshatra, Yoga, Karana, Chandrashtamam)\n"
-                + "• ⏱️ Live ராகு / எமகண்டம் / குளிகை மீதமுள்ள நேரம் + பிரம்ம/அபிஜித் முகூர்த்தம் + சூலம்/பரிகாரம்\n"
-                + "• 🌆 8 தமிழ்நாடு நகரங்களுக்குத் தனித்தனி சூரிய உதயம்/அஸ்தமனம்\n"
-                + "• 🌙 2027 முழு விரத நாட்கள் பட்டியல் (அமாவாசை, பௌர்ணமி, ஏகாதசி, பிரதோஷம், சஷ்டி, கிருத்திகை, சிவராத்திரி, திருவோணம்)\n"
-                + "• 📅 One-click .ICS Calendar Export (Google / Phone Calendar import)";
+                "• 🕰️ புதிய 5வது விட்ஜெட்: தமிழ் கடிகாரம் (Analog + Digital)\n"
+                + "• 📅 இடதுபுறம்: ஆங்கில தேதி, தமிழ் மாதம், கிழமை & வளர்பிறை/தேய்பிறை முகூர்த்தம்\n"
+                + "• ⏱️ வலதுபுறம்: Analog கடிகாரம் (நொடி முள்ளுடன்) + கீழே Gold Digital கடிகாரம்\n"
+                + "• ⭕ அனைத்து விட்ஜெட்களிலும் முகூர்த்த நாள் வளர்பிறையா / தேய்பிறையா எனத் தெளிவாகக் காட்டும்!";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")
