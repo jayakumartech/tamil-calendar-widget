@@ -46,8 +46,10 @@ public class MainActivity extends Activity {
     private View rootLayout;
     private TextView btnDarkMode;
     private ScrollView mainScroll;
-    private View panelToday, panelMonth, panelViratham, panelRasi, panelTools;
-    private Button tabToday, tabMonth, tabViratham, tabRasi, tabTools;
+    private View panelToday, panelMonth, panelViratham, panelRasi, panelTools, panelWidgets;
+    private Button tabToday, tabMonth, tabViratham, tabRasi, tabTools, tabWidgets;
+    private android.widget.FrameLayout previewClockContainer;
+    private final Button[] clockStyleButtons = new Button[5];
 
     // Daily tear-sheet hero
     private TextView tvHeroMonth, tvHeroDay, tvHeroYear, tvHeroWeekday, tvHeroCountdown;
@@ -179,8 +181,9 @@ public class MainActivity extends Activity {
         renderAllRasis();
         renderRemindersList();
 
+        setupClockWidgetCard();
         int openTab = getIntent().getIntExtra("open_tab", 0);
-        showTab(Math.max(0, Math.min(4, openTab)));
+        showTab(Math.max(0, Math.min(5, openTab)));
 
         View versionBadge = findViewById(R.id.tv_version_badge);
         if (versionBadge != null) {
@@ -215,12 +218,15 @@ public class MainActivity extends Activity {
         panelViratham = findViewById(R.id.panel_viratham);
         panelRasi = findViewById(R.id.panel_rasi);
         panelTools = findViewById(R.id.panel_tools);
+        panelWidgets = findViewById(R.id.panel_widgets);
 
         tabToday = findViewById(R.id.tab_today);
         tabMonth = findViewById(R.id.tab_month);
         tabViratham = findViewById(R.id.tab_viratham);
         tabRasi = findViewById(R.id.tab_rasi);
         tabTools = findViewById(R.id.tab_tools);
+        tabWidgets = findViewById(R.id.tab_widgets);
+        previewClockContainer = findViewById(R.id.preview_clock_container);
 
         tvHeroMonth = findViewById(R.id.tv_hero_month);
         tvHeroDay = findViewById(R.id.tv_hero_day);
@@ -380,6 +386,7 @@ public class MainActivity extends Activity {
         tabViratham.setOnClickListener(v -> showTab(2));
         tabRasi.setOnClickListener(v -> showTab(3));
         tabTools.setOnClickListener(v -> showTab(4));
+        if (tabWidgets != null) tabWidgets.setOnClickListener(v -> showTab(5));
     }
 
     private void showTab(int index) {
@@ -388,14 +395,108 @@ public class MainActivity extends Activity {
         panelViratham.setVisibility(index == 2 ? View.VISIBLE : View.GONE);
         panelRasi.setVisibility(index == 3 ? View.VISIBLE : View.GONE);
         panelTools.setVisibility(index == 4 ? View.VISIBLE : View.GONE);
+        if (panelWidgets != null) panelWidgets.setVisibility(index == 5 ? View.VISIBLE : View.GONE);
 
-        Button[] tabs = {tabToday, tabMonth, tabViratham, tabRasi, tabTools};
+        Button[] tabs = {tabToday, tabMonth, tabViratham, tabRasi, tabTools, tabWidgets};
         for (int i = 0; i < tabs.length; i++) {
+            if (tabs[i] == null) continue;
             boolean active = (i == index);
             tabs[i].setBackgroundResource(active ? R.drawable.bg_nav_active : android.R.color.transparent);
             tabs[i].setTextColor(active ? Color.WHITE : Color.parseColor("#6B7280"));
         }
         if (mainScroll != null) mainScroll.scrollTo(0, 0);
+    }
+
+    private void setupClockWidgetCard() {
+        int[] btnIds = {
+            R.id.btn_clock_style_0, R.id.btn_clock_style_1, R.id.btn_clock_style_2,
+            R.id.btn_clock_style_3, R.id.btn_clock_style_4
+        };
+        for (int i = 0; i < btnIds.length; i++) {
+            final int styleIdx = i;
+            clockStyleButtons[i] = findViewById(btnIds[i]);
+            if (clockStyleButtons[i] != null) {
+                clockStyleButtons[i].setOnClickListener(v -> {
+                    WidgetPrefs.setClockStyle(this, styleIdx);
+                    renderClockPreview();
+                    TamilClockWidgetProvider.updateAllWidgets(this);
+                });
+            }
+        }
+        View btnAddClock = findViewById(R.id.btn_add_clock_widget);
+        if (btnAddClock != null) {
+            btnAddClock.setOnClickListener(v -> {
+                AppWidgetManager mgr = AppWidgetManager.getInstance(this);
+                ComponentName provider = new ComponentName(this, TamilClockWidgetProvider.class);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && mgr.isRequestPinAppWidgetSupported()) {
+                    mgr.requestPinAppWidget(provider, null, null);
+                } else {
+                    new AlertDialog.Builder(this)
+                            .setTitle("🕰️ தமிழ் கடிகாரம் சேர்க்க")
+                            .setMessage("உங்கள் ஹோம் ஸ்கிரீனை அழுத்திப் பிடித்து → Widgets → \"தமிழ் கடிகாரம் (Analog + Digital)\" என்பதைத் தேர்ந்தெடுக்கவும்.")
+                            .setPositiveButton("சரி", null)
+                            .show();
+                }
+            });
+        }
+        renderClockPreview();
+    }
+
+    private void renderClockPreview() {
+        int style = WidgetPrefs.getClockStyle(this);
+        for (int i = 0; i < clockStyleButtons.length; i++) {
+            if (clockStyleButtons[i] != null) {
+                clockStyleButtons[i].setAlpha(i == style ? 1.0f : 0.48f);
+            }
+        }
+        if (previewClockContainer == null) return;
+        previewClockContainer.removeAllViews();
+        View v = getLayoutInflater().inflate(TamilClockWidgetProvider.getClockLayoutRes(style), previewClockContainer, false);
+        previewClockContainer.addView(v);
+
+        Calendar cal = Calendar.getInstance();
+        int year = cal.get(Calendar.YEAR);
+        int month = cal.get(Calendar.MONTH);
+        int day = cal.get(Calendar.DAY_OF_MONTH);
+        boolean en = WidgetPrefs.isEnglish(this);
+        boolean use24h = WidgetPrefs.isUse24Hour(this);
+
+        TextView tvGreg = v.findViewById(R.id.tcw_greg_date);
+        TextView tvTa = v.findViewById(R.id.tcw_tamil_date);
+        TextView tvDow = v.findViewById(R.id.tcw_weekday);
+        TextView tvMuh = v.findViewById(R.id.tcw_muhurtham);
+        TextView tvBrand = v.findViewById(R.id.tcw_brand_label);
+        TextClock tc = v.findViewById(R.id.tcw_digital_clock);
+
+        if (tvGreg != null) tvGreg.setText(String.format(Locale.US, "%02d-%02d-%04d", day, month + 1, year));
+        TamilDateEngine.TamilDate td = TamilDateEngine.fromCalendar(cal);
+        if (tvTa != null) {
+            tvTa.setText(td.verified ? ((en ? td.monthEn : td.monthTa) + " - " + td.day) : "தமிழ் நாட்காட்டி");
+        }
+        if (tvDow != null) tvDow.setText(en ? RasiData.getEnglishDayShort(cal) : RasiData.getTamilDayFull(cal));
+        if (tvBrand != null) tvBrand.setText(en ? "Tamil Calendar" : "தமிழ் நாட்காட்டி");
+        if (tc != null) {
+            String fmt = use24h ? "HH:mm:ss" : "hh:mm:ss a";
+            tc.setFormat12Hour(fmt);
+            tc.setFormat24Hour(fmt);
+        }
+        if (tvMuh != null) {
+            PanchangamData.DayInfo info = PanchangamData.getDayInfo(cal);
+            String todayPirai = FestivalData.getMuhurthamType(year, month, day);
+            if (todayPirai != null) {
+                boolean isValar = "valarpirai".equals(todayPirai);
+                tvMuh.setText(isValar ? "⭕ வளர்பிறை முகூர்த்தம் ✓" : "▫ தேய்பிறை முகூர்த்தம் ✓");
+                tvMuh.setTextColor(isValar ? Color.parseColor("#047857") : Color.parseColor("#334155"));
+            } else if (info.hasMuhurthamData) {
+                String pTag = "valarpirai".equals(info.nextMuhurthamPirai) ? "வளர்பிறை"
+                        : ("theipirai".equals(info.nextMuhurthamPirai) ? "தேய்பிறை" : "");
+                tvMuh.setText("அடுத்து: " + info.nextMuhurthamDateTa + (pTag.isEmpty() ? "" : " (" + pTag + ")"));
+                tvMuh.setTextColor(Color.parseColor("#92400E"));
+            } else {
+                tvMuh.setText("இன்று முகூர்த்தம் இல்லை");
+                tvMuh.setTextColor(Color.parseColor("#64748B"));
+            }
+        }
     }
 
     private void setupShareButton() {

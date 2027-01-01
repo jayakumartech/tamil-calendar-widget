@@ -53,8 +53,17 @@ public class TamilClockWidgetProvider extends AppWidgetProvider {
         }
     }
 
+    public static int getClockLayoutRes(int style) {
+        if (style == 1) return R.layout.widget_tamil_clock_1;
+        if (style == 2) return R.layout.widget_tamil_clock_2;
+        if (style == 3) return R.layout.widget_tamil_clock_3;
+        if (style == 4) return R.layout.widget_tamil_clock_4;
+        return R.layout.widget_tamil_clock;
+    }
+
     public static void updateWidget(Context context, AppWidgetManager manager, int appWidgetId) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_tamil_clock);
+        int style = WidgetPrefs.getClockStyle(context);
+        RemoteViews views = new RemoteViews(context.getPackageName(), getClockLayoutRes(style));
 
         Calendar cal = Calendar.getInstance();
         int year = cal.get(Calendar.YEAR);

@@ -40,6 +40,7 @@ public final class WidgetPrefs {
     private static final String KEY_MUH_THEME = "muh_widget_theme";
     private static final String KEY_MUH_LANGUAGE = "muh_widget_language";
     private static final String KEY_MUH_SHOW_LEGEND = "muh_widget_show_legend";
+    private static final String KEY_CLOCK_STYLE = "clock_widget_style";
     private static final String KEY_IGNORED_UPDATE = "ignored_update_tag";
     private static final String KEY_DAILY_ALERT_ENABLED = "daily_alert_enabled";
     private static final String KEY_DAILY_ALERT_HOUR = "daily_alert_hour";
@@ -171,6 +172,15 @@ public final class WidgetPrefs {
 
     public static void setMuhShowLegend(Context context, boolean show) {
         prefs(context).edit().putBoolean(KEY_MUH_SHOW_LEGEND, show).commit();
+    }
+
+    public static int getClockStyle(Context context) {
+        return Math.max(0, Math.min(4, prefs(context).getInt(KEY_CLOCK_STYLE, 0)));
+    }
+
+    public static void setClockStyle(Context context, int style) {
+        int safe = Math.max(0, Math.min(4, style));
+        prefs(context).edit().putInt(KEY_CLOCK_STYLE, safe).commit();
     }
 
     public static String getIgnoredUpdateTag(Context context) {

@@ -32,12 +32,12 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "8.8" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "8.9" : versionName;
         String body =
-                "• 🕰️ புதிய 5வது விட்ஜெட்: தமிழ் கடிகாரம் (Analog + Digital)\n"
-                + "• 📅 இடதுபுறம்: ஆங்கில தேதி, தமிழ் மாதம், கிழமை & வளர்பிறை/தேய்பிறை முகூர்த்தம்\n"
-                + "• ⏱️ வலதுபுறம்: Analog கடிகாரம் (நொடி முள்ளுடன்) + கீழே Gold Digital கடிகாரம்\n"
-                + "• ⭕ அனைத்து விட்ஜெட்களிலும் முகூர்த்த நாள் வளர்பிறையா / தேய்பிறையா எனத் தெளிவாகக் காட்டும்!";
+                "• 🧩 புதிய தனி \"விட்ஜெட்\" பிரிவு (Widgets Hub) — 5 விட்ஜெட்களும் ஒரே இடத்தில்!\n"
+                + "• 👁️ அனைத்து 5 விட்ஜெட்களுக்கும் Live Preview + \"➕ ஹோம் ஸ்கிரீனில் சேர்\" பட்டன்\n"
+                + "• 🕰️ தமிழ் கடிகாரத்தில் 5 விதமான Style-கள்: Gold, Emerald, Crimson, Neon & Ivory!\n"
+                + "• ✨ இன்று / மாதம் / Tools பிரிவுகள் இனி மிகவும் சுத்தமாக இருக்கும்!";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")
