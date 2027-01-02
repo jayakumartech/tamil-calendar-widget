@@ -175,11 +175,11 @@ public final class WidgetPrefs {
     }
 
     public static int getClockStyle(Context context) {
-        return Math.max(0, Math.min(4, prefs(context).getInt(KEY_CLOCK_STYLE, 0)));
+        return Math.max(0, Math.min(5, prefs(context).getInt(KEY_CLOCK_STYLE, 0)));
     }
 
     public static void setClockStyle(Context context, int style) {
-        int safe = Math.max(0, Math.min(4, style));
+        int safe = Math.max(0, Math.min(5, style));
         prefs(context).edit().putInt(KEY_CLOCK_STYLE, safe).commit();
     }
 

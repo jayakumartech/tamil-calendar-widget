@@ -85,7 +85,7 @@
             android:id="@+id/tcw_analog_clock"
             android:layout_width="88dp"
             android:layout_height="88dp"
-            android:dial="@drawable/clock_dial_emerald"
+            android:dial="@drawable/clock_dial_square"
             android:hand_hour="@drawable/clock_hand_hour"
             android:hand_minute="@drawable/clock_hand_minute"
             android:hand_second="@drawable/clock_hand_second" />

@@ -32,11 +32,12 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "9.0" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "9.1" : versionName;
         String body =
-                "• ⬇️ இனி Google Chrome-க்குப் போகாமல் ஆப்புக்குள்ளேயே அப்டேட் டவுன்லோட் & இன்ஸ்டால்!\n"
-                + "• 📊 Live டவுன்லோட் Progress Bar (KB & %) + நேரடி Android Package Installer\n"
-                + "• 🧩 தனி \"விட்ஜெட்\" பிரிவில் 5 விட்ஜெட்கள் + 5 தமிழ் கடிகார Style-கள்!";
+                "• 🛠️ விட்ஜெட் பேஜ் Scroll & Alignment முழுமையாக சரிசெய்யப்பட்டது!\n"
+                + "• ⏱️ 3 Analog கடிகார Style-கள்: Classic Round, Square Dial & Minimal Dark\n"
+                + "• 🔢 3 Digital கடிகார Style-கள்: Big Bold, Flip Cards & Hero Digital\n"
+                + "• ⬇️ இனி வரும் அனைத்து அப்டேட்களும் ஆப்புக்குள்ளேயே நேரடியாக இன்ஸ்டால் ஆகும்!";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")

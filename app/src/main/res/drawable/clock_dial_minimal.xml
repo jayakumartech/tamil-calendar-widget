@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Minimalist Dark Glass Dial -->
+    <path
+        android:fillColor="#0F172A"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3.5"
+        android:pathData="M60,6 A54,54 0 1,1 59.99,6 Z" />
+    <!-- 4 minimal glowing dots -->
+    <path android:fillColor="#FACC15" android:pathData="M60,13 A3,3 0 1,1 59.99,13 Z" />
+    <path android:fillColor="#38BDF8" android:pathData="M104,57 A3,3 0 1,1 103.99,57 Z" />
+    <path android:fillColor="#38BDF8" android:pathData="M60,101 A3,3 0 1,1 59.99,101 Z" />
+    <path android:fillColor="#38BDF8" android:pathData="M16,57 A3,3 0 1,1 15.99,57 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M60,57 A3,3 0 1,1 59.99,57 Z" />
+</vector>

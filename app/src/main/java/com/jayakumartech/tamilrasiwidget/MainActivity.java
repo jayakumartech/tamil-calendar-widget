@@ -49,7 +49,7 @@ public class MainActivity extends Activity {
     private View panelToday, panelMonth, panelViratham, panelRasi, panelTools, panelWidgets;
     private Button tabToday, tabMonth, tabViratham, tabRasi, tabTools, tabWidgets;
     private android.widget.FrameLayout previewClockContainer;
-    private final Button[] clockStyleButtons = new Button[5];
+    private final Button[] clockStyleButtons = new Button[6];
 
     // Daily tear-sheet hero
     private TextView tvHeroMonth, tvHeroDay, tvHeroYear, tvHeroWeekday, tvHeroCountdown;
@@ -410,7 +410,7 @@ public class MainActivity extends Activity {
     private void setupClockWidgetCard() {
         int[] btnIds = {
             R.id.btn_clock_style_0, R.id.btn_clock_style_1, R.id.btn_clock_style_2,
-            R.id.btn_clock_style_3, R.id.btn_clock_style_4
+            R.id.btn_clock_style_3, R.id.btn_clock_style_4, R.id.btn_clock_style_5
         };
         for (int i = 0; i < btnIds.length; i++) {
             final int styleIdx = i;
@@ -476,9 +476,23 @@ public class MainActivity extends Activity {
         if (tvDow != null) tvDow.setText(en ? RasiData.getEnglishDayShort(cal) : RasiData.getTamilDayFull(cal));
         if (tvBrand != null) tvBrand.setText(en ? "Tamil Calendar" : "தமிழ் நாட்காட்டி");
         if (tc != null) {
-            String fmt = use24h ? "HH:mm:ss" : "hh:mm:ss a";
+            String fmt = (style == 3 || style == 4)
+                    ? (use24h ? "ss" : "ss a")
+                    : (use24h ? "HH:mm:ss" : "hh:mm:ss a");
             tc.setFormat12Hour(fmt);
             tc.setFormat24Hour(fmt);
+        }
+        TextClock tcBigHm = v.findViewById(R.id.tcw_big_hm);
+        if (tcBigHm != null) {
+            String hm = use24h ? "HH:mm" : "hh:mm";
+            tcBigHm.setFormat12Hour(hm);
+            tcBigHm.setFormat24Hour(hm);
+        }
+        TextClock tcFlipHr = v.findViewById(R.id.tcw_flip_hour);
+        if (tcFlipHr != null) {
+            String hf = use24h ? "HH" : "hh";
+            tcFlipHr.setFormat12Hour(hf);
+            tcFlipHr.setFormat24Hour(hf);
         }
         if (tvMuh != null) {
             PanchangamData.DayInfo info = PanchangamData.getDayInfo(cal);

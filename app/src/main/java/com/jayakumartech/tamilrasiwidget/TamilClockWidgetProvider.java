@@ -58,6 +58,7 @@ public class TamilClockWidgetProvider extends AppWidgetProvider {
         if (style == 2) return R.layout.widget_tamil_clock_2;
         if (style == 3) return R.layout.widget_tamil_clock_3;
         if (style == 4) return R.layout.widget_tamil_clock_4;
+        if (style == 5) return R.layout.widget_tamil_clock_5;
         return R.layout.widget_tamil_clock;
     }
 
@@ -118,9 +119,20 @@ public class TamilClockWidgetProvider extends AppWidgetProvider {
 
         views.setTextViewText(R.id.tcw_brand_label, en ? "Tamil Calendar" : "தமிழ் நாட்காட்டி");
 
-        String fmt = use24h ? "HH:mm:ss" : "hh:mm:ss a";
+        String fmt = (style == 3 || style == 4)
+                ? (use24h ? "ss" : "ss a")
+                : (use24h ? "HH:mm:ss" : "hh:mm:ss a");
         views.setCharSequence(R.id.tcw_digital_clock, "setFormat12Hour", fmt);
         views.setCharSequence(R.id.tcw_digital_clock, "setFormat24Hour", fmt);
+        if (style == 3) {
+            String hm = use24h ? "HH:mm" : "hh:mm";
+            views.setCharSequence(R.id.tcw_big_hm, "setFormat12Hour", hm);
+            views.setCharSequence(R.id.tcw_big_hm, "setFormat24Hour", hm);
+        } else if (style == 4) {
+            String hf = use24h ? "HH" : "hh";
+            views.setCharSequence(R.id.tcw_flip_hour, "setFormat12Hour", hf);
+            views.setCharSequence(R.id.tcw_flip_hour, "setFormat24Hour", hf);
+        }
 
         Intent launchIntent = new Intent(context, MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
