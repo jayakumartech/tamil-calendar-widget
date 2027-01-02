@@ -32,12 +32,11 @@ public final class WhatsNewHelper {
     }
 
     public static void showDialog(Activity activity, String versionName) {
-        String ver = (versionName == null || versionName.isEmpty()) ? "8.9" : versionName;
+        String ver = (versionName == null || versionName.isEmpty()) ? "9.0" : versionName;
         String body =
-                "• 🧩 புதிய தனி \"விட்ஜெட்\" பிரிவு (Widgets Hub) — 5 விட்ஜெட்களும் ஒரே இடத்தில்!\n"
-                + "• 👁️ அனைத்து 5 விட்ஜெட்களுக்கும் Live Preview + \"➕ ஹோம் ஸ்கிரீனில் சேர்\" பட்டன்\n"
-                + "• 🕰️ தமிழ் கடிகாரத்தில் 5 விதமான Style-கள்: Gold, Emerald, Crimson, Neon & Ivory!\n"
-                + "• ✨ இன்று / மாதம் / Tools பிரிவுகள் இனி மிகவும் சுத்தமாக இருக்கும்!";
+                "• ⬇️ இனி Google Chrome-க்குப் போகாமல் ஆப்புக்குள்ளேயே அப்டேட் டவுன்லோட் & இன்ஸ்டால்!\n"
+                + "• 📊 Live டவுன்லோட் Progress Bar (KB & %) + நேரடி Android Package Installer\n"
+                + "• 🧩 தனி \"விட்ஜெட்\" பிரிவில் 5 விட்ஜெட்கள் + 5 தமிழ் கடிகார Style-கள்!";
 
         new AlertDialog.Builder(activity)
                 .setTitle("🎉 புதிய அப்டேட் (v" + ver + ")")

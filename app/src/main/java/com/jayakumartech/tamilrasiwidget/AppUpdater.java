@@ -222,7 +222,8 @@ public final class AppUpdater {
                 ch.setDescription("புதிய version அப்டேட் மற்றும் மாற்றங்கள்");
                 nm.createNotificationChannel(ch);
             }
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl));
+            Intent intent = new Intent(activity, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             PendingIntent pi = PendingIntent.getActivity(
                     activity, 9501, intent,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
@@ -243,10 +244,157 @@ public final class AppUpdater {
         } catch (Exception ignored) {}
     }
 
-    private static void openDownload(Activity activity, String url) {
+    private static void openDownload(final Activity activity, final String urlStr) {
+        if (urlStr == null || !urlStr.toLowerCase().contains(".apk")) {
+            openExternalFallback(activity, urlStr);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && !activity.getPackageManager().canRequestPackageInstalls()) {
+            new AlertDialog.Builder(activity)
+                    .setTitle("அனுமதி தேவை")
+                    .setMessage("Google Chrome இல்லாமல் ஆப்புக்குள்ளேயே அப்டேட் இன்ஸ்டால் செய்ய 'Install unknown apps' அனுமதியை ஆன் செய்யவும்.")
+                    .setPositiveButton("அனுமதி கொடு", (d, w) -> {
+                        try {
+                            Intent perm = new Intent(
+                                    android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                    Uri.parse("package:" + activity.getPackageName())
+                            );
+                            activity.startActivity(perm);
+                        } catch (Exception e) {
+                            openExternalFallback(activity, urlStr);
+                        }
+                    })
+                    .setNegativeButton("ரத்து", null)
+                    .show();
+            return;
+        }
+        downloadAndInstallInApp(activity, urlStr);
+    }
+
+    private static void downloadAndInstallInApp(final Activity activity, final String urlStr) {
+        float dp = activity.getResources().getDisplayMetrics().density;
+        int pad = Math.round(18 * dp);
+        android.widget.LinearLayout box = new android.widget.LinearLayout(activity);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setPadding(pad, pad, pad, pad);
+
+        final android.widget.TextView statusTv = new android.widget.TextView(activity);
+        statusTv.setText("அப்டேட் பதிவிறக்கம் செய்யப்படுகிறது...");
+        statusTv.setTextSize(13f);
+        box.addView(statusTv);
+
+        final android.widget.ProgressBar bar = new android.widget.ProgressBar(
+                activity, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setIndeterminate(true);
+        bar.setMax(100);
+        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Math.round(12 * dp);
+        box.addView(bar, lp);
+
+        final boolean[] cancelled = {false};
+        final AlertDialog progressDlg = new AlertDialog.Builder(activity)
+                .setTitle("⬇️ ஆப்புக்குள் அப்டேட் டவுன்லோட்")
+                .setView(box)
+                .setCancelable(false)
+                .setNegativeButton("ரத்து", (d, w) -> cancelled[0] = true)
+                .create();
+        progressDlg.show();
+
+        final Handler mainHandler = new Handler(Looper.getMainLooper());
+        new Thread(() -> {
+            HttpURLConnection conn = null;
+            try {
+                String currentUrl = urlStr;
+                for (int hops = 0; hops < 6; hops++) {
+                    URL u = new URL(currentUrl);
+                    conn = (HttpURLConnection) u.openConnection();
+                    conn.setInstanceFollowRedirects(false);
+                    conn.setConnectTimeout(15000);
+                    conn.setReadTimeout(20000);
+                    conn.setRequestProperty("User-Agent", "TamilCalendar-Android");
+                    int code = conn.getResponseCode();
+                    if (code == HttpURLConnection.HTTP_MOVED_TEMP
+                            || code == HttpURLConnection.HTTP_MOVED_PERM
+                            || code == 307 || code == 308) {
+                        String loc = conn.getHeaderField("Location");
+                        conn.disconnect();
+                        if (loc == null || loc.isEmpty()) break;
+                        currentUrl = loc;
+                    } else {
+                        break;
+                    }
+                }
+
+                if (conn == null || conn.getResponseCode() != HttpURLConnection.HTTP_OK) {
+                    throw new RuntimeException("HTTP " + (conn != null ? conn.getResponseCode() : -1));
+                }
+
+                final int totalBytes = conn.getContentLength();
+                java.io.File outFile = ApkFileProvider.getApkFile(activity);
+                try (java.io.InputStream in = conn.getInputStream();
+                     java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile)) {
+                    byte[] buf = new byte[8192];
+                    int read;
+                    int downloaded = 0;
+                    long lastUiMs = 0L;
+                    while ((read = in.read(buf)) != -1) {
+                        if (cancelled[0]) {
+                            outFile.delete();
+                            return;
+                        }
+                        fos.write(buf, 0, read);
+                        downloaded += read;
+                        long now = System.currentTimeMillis();
+                        if (now - lastUiMs > 120) {
+                            lastUiMs = now;
+                            final int dl = downloaded;
+                            mainHandler.post(() -> {
+                                if (totalBytes > 0) {
+                                    int pct = Math.min(100, (int) ((dl * 100L) / totalBytes));
+                                    bar.setIndeterminate(false);
+                                    bar.setProgress(pct);
+                                    statusTv.setText(pct + "%  •  " + (dl / 1024) + " KB / " + (totalBytes / 1024) + " KB");
+                                } else {
+                                    statusTv.setText("பதிவிறக்கம்: " + (dl / 1024) + " KB...");
+                                }
+                            });
+                        }
+                    }
+                }
+
+                mainHandler.post(() -> {
+                    try { progressDlg.dismiss(); } catch (Exception ignored) {}
+                    launchInAppInstaller(activity);
+                });
+            } catch (Exception e) {
+                mainHandler.post(() -> {
+                    try { progressDlg.dismiss(); } catch (Exception ignored) {}
+                    Toast.makeText(activity, "டவுன்லோட் தோல்வி. மீண்டும் முயற்சிக்கவும்.", Toast.LENGTH_SHORT).show();
+                });
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        }).start();
+    }
+
+    private static void launchInAppInstaller(Activity activity) {
         try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            activity.startActivity(intent);
+            Uri apkUri = ApkFileProvider.getApkUri(activity);
+            Intent install = new Intent(Intent.ACTION_VIEW);
+            install.setDataAndType(apkUri, "application/vnd.android.package-archive");
+            install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(install);
+        } catch (Exception e) {
+            Toast.makeText(activity, "இன்ஸ்டாலர் திறக்க முடியவில்லை: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static void openExternalFallback(Activity activity, String url) {
+        try {
+            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception e) {
             Toast.makeText(activity, "டவுன்லோட் பக்கம் திறக்க முடியவில்லை.", Toast.LENGTH_SHORT).show();
         }
